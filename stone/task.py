@@ -37,6 +37,12 @@ class Task:
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
 
+def make_task(eng,sc,cfg):
+    if cfg.mode=='transfer':
+        from .sequence import Transfer
+        return Transfer(eng,sc,cfg)
+    return Push(eng,sc,cfg)
+
 class Push:
     def __init__(self,eng,sc,cfg):
         self.eng=eng

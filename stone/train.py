@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 from .engine import Engine, Scene
-from .task import Push, Task
+from .task import make_task, Task
 
 def mlp(n,h,out,size):
     blocks=[]
@@ -66,7 +66,7 @@ def run(a):
         vest,head=ref['vest'],ref['head']
     sc=Scene(slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
              dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
-             compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau)
+             compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau,matched=a.matched)
     task=Task(mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release,contact_slip=a.contact_slip,pacing=a.pacing)
@@ -80,7 +80,7 @@ def run(a):
         domain=draw(sc,N,a.slope_span,a.mass_span,a.seed+8801)
         np.savez(path/'domains.npz',slope=domain[0],mass=domain[1])
     engine=Engine(sc,N,dev,a.threads,pressure=bool(task.load_weight),domain=domain)
-    env=Push(engine,sc,task)
+    env=make_task(engine,sc,task)
     print('READY',env.obs_dim,'observations',flush=True)
     model=Net(env.obs_dim,a.width).to(dev)
     opt=torch.optim.Adam([dict(params=model.actor.parameters(),lr=a.lr),dict(params=model.critic.parameters(),lr=a.vlr)],eps=1.e-5)
@@ -110,6 +110,9 @@ def run(a):
     t0=time.time()
     refhash=__import__('hashlib').sha256(Path(__file__).with_name('reference.json').read_bytes()).hexdigest()
     cfg=dict(scene=asdict(sc),task=asdict(task),width=a.width,obs_dim=env.obs_dim,reference_sha256=refhash,args=vars(a))
+    if a.motion:
+        source=Path(__file__).with_name('cycle_'+a.motion+'.json')
+        cfg['motion_sha256']=__import__('hashlib').sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     (path/'args.json').write_text(json.dumps(cfg,indent=2))
     stats=[]
     for step in range(start+1,num_updates+1):
@@ -127,7 +130,7 @@ def run(a):
                 V[t]=val
                 rew,stop,to,inf=env.step(raw,reset=False)
                 # Time limits bootstrap at the last pre-reset state, falls terminate.
-                if (step-start)*T>=task.horizon:
+                if (step-start)*T>=task.horizon and not getattr(env,'terminal_time',False):
                     rew=rew+a.gamma*to*model.critic(env.observe()).squeeze(-1)
                 reward[t]=rew
                 env.reset(stop)
@@ -219,6 +222,7 @@ def main():
                     log_every=10,save_every=30,archive=250,init='').items():
         ap.add_argument('--'+k.replace('_','-'),dest=k,default=v,type=type(v))
     ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--matched',action='store_true')
     ap.add_argument('--torso-mesh',action='store_true')
     run(ap.parse_args())
 if __name__=='__main__':main()

@@ -1,0 +1,192 @@
+"""A single 50 Hz residual policy from hand contact through chest support.
+
+The clock supplies a high-rate controller's reference, with short previews.
+No phase reset or external support is used inside any simulated episode.
+"""
+import torch
+import numpy as np
+from .motion import read
+from .task import e2,norm2
+
+class Transfer:
+    terminal_time=True
+    def __init__(self,eng,sc,cfg):
+        self.eng=eng
+        self.m=m=eng.m
+        self.n=n=eng.n
+        self.sc=sc
+        self.cfg=cfg
+        dev=self.device=eng.device
+        self.mode=cfg.mode
+        self.arr=lambda x:torch.as_tensor(x,device=dev,dtype=torch.float32)
+        z=read(cfg.motion)
+        assert z['meta']['mode']=='transfer'
+        self.refq=self.arr(z['q'])
+        self.refv=self.arr(z['v'])
+        self.refu=self.arr(z['u'])
+        self.loads=self.arr(z['loads'])
+        self.frames=len(self.refq)
+        self.last=self.frames-1
+        self.horizon=cfg.horizon
+        self.initq=self.refq[:1]
+        self.rest=self.refq[0,7:36]
+        self.leg=torch.as_tensor([m.geom(k+'_foot').id for k in ('left','right')],device=dev)
+        self.torso=m.body('torso_link').id
+        self.act_scale=cfg.action_scale*self.arr([.55,.35,.31,.54,.34,.25]*2+[.32,.31,.31]+[.46,.4,.36,.50,.65,.76,.60]*2)
+        self.lower=self.arr(m.actuator_ctrlrange[:,0])
+        self.upper=self.arr(m.actuator_ctrlrange[:,1])
+        self.lo=self.arr(m.jnt_range[1:30,0])
+        self.hi=self.arr(m.jnt_range[1:30,1])
+        self.limits=self.arr(m.jnt_actfrcrange[1:30,1])
+        self.cnt=torch.zeros(n,device=dev,dtype=torch.long)
+        self.phase=self.cnt.clone()
+        self.prev=torch.zeros(n,29,device=dev)
+        def zeros():return torch.zeros(n,device=dev)
+        self.velocity_ema=zeros()
+        self.start=zeros()
+        self.maxpos=zeros()
+        self.x0=zeros()
+        self.returns=zeros()
+        self.reset_all()
+        self.obs_dim=self.observe().shape[-1]
+        self.metrics=['reward','length','progress','vball','vbody','pitch','tracking','height','lateral','action','end']
+
+    def reset_all(self,deterministic=False,shift=0.):
+        self.reset(torch.ones(self.n,device=self.device,dtype=torch.bool),deterministic,shift)
+
+    def reset(self,done,deterministic=False,shift=0.):
+        e=self.eng
+        if deterministic:
+            i=torch.full_like(self.phase,min(self.last,round(self.cfg.start_phase*self.frames)))
+        else:
+            moving=torch.rand(self.n,device=self.device)<self.cfg.moving_init
+            i=torch.randint(max(self.frames-35,1),(self.n,),device=self.device)
+            i=torch.where(moving,i,0)
+        self.phase=torch.where(done,i,self.phase)
+        q=self.refq[i].clone()
+        v=self.refv[i].clone()
+        if deterministic:q[:,37]+=shift
+        elif self.cfg.noise:
+            g=self.cfg.noise
+            a=(torch.rand((self.n,4),device=self.device)*2-1)*g
+            q[:,36]+=a[:,0].abs()
+            q[:,37]+=a[:,1]
+            v[:,0]+=a[:,2]*5
+            v[:,1]+=a[:,3]*5
+        for field,val in ((e.qpos,q),(e.qvel,v),(e.qacc_warmstart,torch.zeros_like(v))):
+            field.copy_(torch.where(done[:,None],val,field))
+        e.time.copy_(torch.where(done,0.,e.time))
+        self.prev=torch.where(done[:,None],0.,self.prev)
+        self.cnt=torch.where(done,0,self.cnt)
+        self.start=torch.where(done,q[:,36],self.start)
+        self.x0=torch.where(done,self.refq[i,36],self.x0)
+        self.maxpos=torch.where(done,q[:,36],self.maxpos)
+        self.velocity_ema=torch.where(done,v[:,35],self.velocity_ema)
+        self.returns=torch.where(done,0.,self.returns)
+
+    def observe(self,qobs=None,vobs=None):
+        e=self.eng
+        q=(e.qpos if qobs is None else qobs).float()
+        v=(e.qvel if vobs is None else vobs).float()
+        i=self.phase.clamp(max=self.last)
+        r=self.refq[i]
+        w=self.refv[i]
+        loc=q[:,36:39]-q[:,:3]
+        goal=r[:,36:39]-r[:,:3]
+        j=(i+4).clamp(max=self.last)
+        k=(i+11).clamp(max=self.last)
+        gap=q[:,36]-self.start-(r[:,36]-self.x0)
+        tick=torch.stack((i.float()/self.last,4.*q[:,1],10.*(q[:,2]-r[:,2]),gap*4.,
+                    self.velocity_ema*3.,w[:,35]*3.,6.*(q[:,37]-r[:,37])),dim=-1)
+        x=torch.cat((tick,(loc-goal)*15.,(q[:,3:7]-r[:,3:7])*7.,
+            (q[:,7:36]-r[:,7:36])*5.,(r[:,7:36]-self.rest)*1.5,
+            2.*(v[:,:3]-w[:,:3]),.7*v[:,3:6],.25*v[:,6:35],
+            2.2*v[:,35:38],v[:,38:41],self.prev,
+            (self.refq[j,7:36]-r[:,7:36])*5.,(self.refq[k,7:36]-r[:,7:36])*3.,
+            self.loads[i,:3]/75.,self.loads[j,:3]/75.,self.loads[i,3:5]/270.),dim=1)
+        return torch.nan_to_num(x).clamp_(-6.,6.)
+
+    def apply(self,raw):
+        j=self.phase.clamp(max=self.last)
+        p=self.cfg
+        filtered=p.smooth*self.prev+(1.-p.smooth)*raw.clamp(-1.8,1.8)
+        self.delta_action=filtered-self.prev
+        self.prev=filtered
+        base=p.prior*self.refu[j]+(1.-p.prior)*self.rest
+        self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
+        self.eng.step()
+
+    def contact(self,i):
+        f=self.eng.gauge.force.clip(0.,1800.)
+        expected=self.loads[i,:3]
+        fn=f[:,:,:18].view(self.n,-1,2,9)
+        palm=fn.sum(-1)
+        portions=fn/palm.unsqueeze(-1).clamp(min=1.)
+        nr=torch.cat((palm,f[:,:,19:20]),dim=-1)
+        mean=nr.mean(1)
+        target=expected.sum(-1)
+        load=nr.sum(-1)
+        ratio=mean/mean.sum(1,keepdim=True).clamp(min=5.)
+        want=expected/target[:,None].clamp(min=5.)
+        share=torch.exp(-3.2*norm2(ratio-want))
+        match=torch.exp(-.00068*norm2(mean-expected))
+        sustain=(load.min(1).values/target.clamp(min=15.)*1.8).clamp(0.,1.)
+        peak=(load.max(1).values-167.).clamp(0.,250.)/95.
+        spread=(1.-portions.square().sum(-1))*(palm/18.).clamp(max=1.)
+        patch=(spread*palm).sum((1,2))/palm.sum((1,2)).clamp(min=25.)
+        unsafe=f[:,:,[18,20,21]].sum(-1).mean(1)
+        slide=f[:,:,24:26].sum((1,2))/f[:,:,22:24].sum((1,2)).clamp(min=75.)
+        return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()
+                -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
+
+    def step(self,raw,reset=True):
+        i=self.phase.clamp(max=self.last)
+        self.apply(raw)
+        e=self.eng
+        cfg=self.cfg
+        q=e.qpos.float()
+        v=e.qvel.float()
+        self.phase+=1
+        self.cnt+=1
+        j=self.phase.clamp(max=self.last)
+        r=self.refq[j]
+        w=self.refv[j]
+        rel=(q[:,36:39]-q[:,:3])-(r[:,36:39]-r[:,:3])
+        diff=q[:,7:36]-r[:,7:36]
+        pos=q[:,1:3]-r[:,1:3]
+        ori=q[:,3:7]-r[:,3:7]
+        bp=v[:,35]
+        self.velocity_ema=.85*self.velocity_ema+.15*bp
+        progress=q[:,36]-self.start
+        gap=progress-(r[:,36]-self.x0)
+        self.maxpos=torch.maximum(self.maxpos,q[:,36])
+        rollback=self.maxpos-q[:,36]
+        lateral=q[:,37]-r[:,37]
+        # Time-indexed goals constrain both the residual policy's approach and
+        # its terminal hold. A stationary pose at the initial state is penalized.
+        track=(1.7*torch.exp(-140.*norm2(pos)-58.*norm2(ori))+
+               1.1*torch.exp(-80.*e2(diff[:,:15]))+.65*torch.exp(-24.*e2(diff[:,15:]))+
+               1.5*torch.exp(-105.*norm2(rel))+.7*torch.exp(-42.*lateral.square()))
+        motion=(1.28*torch.exp(-28.*gap.square())+1.1*torch.exp(-28.*(self.velocity_ema-w[:,35]).square())+
+                .74*torch.exp(-7.*norm2(v[:,:3]-w[:,:3]))+.42*torch.exp(-.55*e2(v[:,6:35]-w[:,6:35])))
+        style=self.contact(i) if cfg.load_weight else 0.
+        penalty=(.38*e2(self.prev)+.60*e2(self.delta_action)+.045*e2(v[:,6:35])+
+                 1.1*rollback.clamp(max=.28)+.6*v[:,36].square())
+        if cfg.risk:
+            margin=torch.minimum(q[:,7:36]-self.lo,self.hi-q[:,7:36])
+            tight=((.054-margin)*16.).clamp(0.,2.)
+            tau=e.qfrc_actuator.float()[:,6:35].abs()/self.limits
+            penalty+=cfg.risk*(.91*norm2(tight)+8.*norm2((tau-.84).clamp(0.,.2)))
+        fail=((pos[:,1].abs()>.13)|(pos[:,0].abs()>.34)|(norm2(ori)>.20)|
+              (rel[:,0].abs()>.23)|(rel[:,1].abs()>.26)|(gap.abs()>.52)|
+              (lateral.abs()>.38)|(rollback>.24)|(q[:,38]<self.sc.radius-.05)|
+              (~torch.isfinite(q).all(1))|(~torch.isfinite(v).all(1)))
+        timeout=((self.cnt>=self.horizon)|(self.phase>=self.frames))&~fail
+        done=timeout|fail
+        reward=(track+cfg.drive*motion+cfg.load_weight*style-penalty-.9).clamp(-7.,17.)*.21-cfg.term*fail
+        reward=torch.nan_to_num(reward,nan=-cfg.term)
+        self.returns+=reward
+        info=torch.stack((reward,self.cnt.float(),progress,bp,v[:,0],2.*q[:,5]+q[:,21],gap,q[:,2],
+                          lateral,e2(self.delta_action),done.float()),dim=1).detach()
+        if reset:self.reset(done)
+        return reward,done,timeout,info

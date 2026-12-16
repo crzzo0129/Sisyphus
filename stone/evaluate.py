@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from dataclasses import asdict
 from .model import Scene, build
-from .task import Task, Push
+from .task import Task, make_task
 from .train import mlp
 from .engine import Single
 
@@ -17,6 +17,10 @@ def policy(fn):
     ref=Path(__file__).with_name('reference.json').read_bytes().replace(b'\r\n',b'\n')
     if saved['reference_sha256'] not in (hashlib.sha256(ref).hexdigest(),hashlib.sha256(ref.replace(b'\n',b'\r\n')).hexdigest()):
         raise RuntimeError('reference.json differs from policy reference')
+    if saved.get('motion_sha256'):
+        path=Path(__file__).with_name('cycle_'+saved['task']['motion']+'.json')
+        if hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=saved['motion_sha256']:
+            raise ValueError('Motion hash mismatch')
     return saved,actor
 
 def export(saved,dest):
@@ -38,7 +42,7 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
     cfg.start_phase=phase
     m=build(sim)
     eng=Single(m,sim.dt,pressure=bool(cfg.load_weight))
-    env=Push(eng,scene,cfg)
+    env=make_task(eng,scene,cfg)
     env.reset_all(True,dy)
     eng.d.qpos[36]+=dx
     rng=np.random.default_rng(seed)

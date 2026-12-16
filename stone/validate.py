@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from .model import Scene
 from .engine import Engine
-from .task import Push,Task
+from .task import make_task,Task
 from .evaluate import policy
 
 def setup(n,seed,scale=1.):
@@ -29,7 +29,7 @@ def setup(n,seed,scale=1.):
 def group(sc,task,actor,seconds,threads,n,seed,scale,required,ytol,reverse,stationary):
     cfg=replace(task,horizon=round(seconds/.02),load_weight=0.,slip_weight=0.,min_speed=0.)
     eng=Engine(sc,n,'cpu',threads=threads)
-    p=Push(eng,sc,cfg)
+    p=make_task(eng,sc,cfg)
     p.reset_all(True)
     dq,dv=setup(n,seed,scale)
     dq[0]=0.
