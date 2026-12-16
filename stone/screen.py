@@ -100,11 +100,14 @@ def drop(x,dt):return round(1000.*longest(x<10.,dt),3)
 
 @torch.inference_mode()
 def evaluate(args):
-    path,slope,mass,branch,seed,n,row,scale,expected,ytol,reverse,velmax=args
+    path,slope,mass,branch,seed,n,row,scale,expected,ytol,reverse,velmax,*extra=args
     saved,act=actor_for(path)
     s=replace(Scene(**saved['scene']),slope=slope,mass=mass,dt=.002,collision='shell',
               sole_tau=.006,ball_tau=.016)
     task=replace(Task(**saved['task']),branch=max(0,branch))
+    if extra and extra[0]:
+        if task.inputs!='robot':raise ValueError('Robot actor required for zero-shot odometry')
+        task.inputs='kinematic'
     if task.mode!='transfer' or (branch and not task.alternate):raise ValueError('Bad task or branch')
     m=build(s)
     e=Recording(m,s.dt,task.horizon)
@@ -212,13 +215,14 @@ def main():
     for k,v in dict(n=5,seed=39429,rows=0,threads=2,scale=1.,goal=2.6,ylim=.10,rollback=.03,velmax=.03).items():
         p.add_argument('--'+k,default=v,type=type(v))
     p.add_argument('--test',action='store_true')
+    p.add_argument('--leg-odometry',action='store_true')
     a=p.parse_args()
     if a.test:return test_meter()
     if a.rows>a.n or a.threads<1:raise ValueError('invalid rows or threads')
     path=Path(a.out)
     path.parent.mkdir(exist_ok=True,parents=True)
     path.with_suffix('.config.json').write_text(json.dumps(vars(a),indent=2))
-    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax)
+    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax,a.leg_odometry)
           for s in a.slope for w in a.mass for b in a.branch for j in range(a.rows or a.n)]
     with ProcessPoolExecutor(max_workers=a.threads) as pool,path.with_suffix('.csv').open('w',newline='') as stream:
         out=None;hits=0;passed=0

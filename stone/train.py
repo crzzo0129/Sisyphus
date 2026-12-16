@@ -244,7 +244,7 @@ def main():
                     log_every=10,save_every=30,archive=250,init='').items():
         ap.add_argument('--'+k.replace('_','-'),dest=k,default=v,type=type(v))
     ap.add_argument('--alternate',default='')
-    ap.add_argument('--inputs',choices=['full','robot','inertial','tactile'],default='full')
+    ap.add_argument('--inputs',choices=['full','robot','inertial','tactile','kinematic'],default='full')
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--fresh-touch',action='store_true')
     ap.add_argument('--matched',action='store_true')

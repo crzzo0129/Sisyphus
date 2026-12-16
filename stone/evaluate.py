@@ -109,6 +109,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--export')
     ap.add_argument('--shoulder-gate',type=float)
+    ap.add_argument('--leg-odometry',action='store_true')
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
     for k in ['slope','mass','dt']:
@@ -133,6 +134,9 @@ def main():
             assert len(args.checkpoints)==1
             export(s,args.export)
         if args.seconds<=0: continue
+        if args.leg_odometry:
+            if s['task']['inputs']!='robot':raise ValueError('This experiment requires a robot-only actor')
+            s['task']['inputs']='kinematic'
         if args.branch:
             if not s['task'].get('alternate'):raise ValueError('No alternate')
             s['task']['branch']=args.branch

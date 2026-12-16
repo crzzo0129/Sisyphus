@@ -82,6 +82,10 @@ class Transfer:
         self.maxpos=zeros()
         self.x0=zeros()
         self.returns=zeros()
+        self.estimate=None
+        if cfg.inputs=='kinematic':
+            from .leg_state import Estimate
+            self.estimate=Estimate(self)
         self.tactile=(cfg.inputs=='tactile')
         if self.tactile:
             if self.eng.gauge is None:
@@ -132,6 +136,7 @@ class Transfer:
         for field,val in ((e.qpos,q),(e.qvel,v),(e.qacc_warmstart,torch.zeros_like(v))):
             field.copy_(torch.where(done[:,None],val,field))
         e.time.copy_(torch.where(done,0.,e.time))
+        if self.estimate is not None:self.estimate.reset(done,q,i)
         if self.tactile:
             self.touch=torch.where(done[:,None],0.,self.touch)
             self.slow=torch.where(done[:,None],0.,self.slow)
@@ -174,7 +179,7 @@ class Transfer:
         off=(loc-goal)*15.
         base_v=2.*(v[:,:3]-w[:,:3])
         ball_v=v[:,35:41]
-        if self.cfg.inputs in ('inertial','robot','tactile'):
+        if self.cfg.inputs in ('inertial','robot','tactile','kinematic'):
             # Preserve dimensionality for transfer of the actor. Remove ball position,
             # velocity, orientation, integrated progress and all derived observations.
             tick[:,3:5]=0.
@@ -186,6 +191,10 @@ class Transfer:
             # The motion clock and its fixed reference do not sense the world.
             tick[:,1:3]=0.
             base_v=torch.zeros_like(base_v)
+        if self.estimate is not None:
+            tick[:,1]=(r[:,1]+self.estimate.delta[:,1])*4.
+            tick[:,2]=10.*self.estimate.delta[:,2]
+            base_v=2.*self.estimate.rate
         if self.tactile:
             # Reuse 17 masked scalars. The clock and future reference are
             # unchanged. The pressure channels do not include sphere pose.
@@ -259,6 +268,7 @@ class Transfer:
         j=self.offset_of(self.phase.clamp(max=self.last))
         r=self.refq[j]
         w=self.refv[j]
+        if self.estimate is not None:self.estimate.update(q,i,j)
         rel=(q[:,36:39]-q[:,:3])-(r[:,36:39]-r[:,:3])
         diff=q[:,7:36]-r[:,7:36]
         pos=q[:,1:3]-r[:,1:3]

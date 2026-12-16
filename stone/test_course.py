@@ -27,7 +27,7 @@ def check(name='ramp16',n=0):
     a=make_task(cpu,cfg,task)
     a.reset_all(True)
     # Change every coordinate withheld from each actor. No masked channel may leak.
-    for mode in ['robot','inertial','tactile']:
+    for mode in ['robot','inertial','tactile','kinematic']:
         task.inputs=mode
         a=make_task(cpu,cfg,task)
         a.reset_all(True)
@@ -66,6 +66,20 @@ def check(name='ramp16',n=0):
             print('abs CPU/GPU',qe,re,'force',np.abs(p1-p2).max(),'candidates/world',float(gpu.ncandidates[0])/n)
             assert gpu.check()
             assert qe<.0015 and re<.05
+    if n:
+        task.inputs='kinematic'
+        a,b=make_task(cpu,cfg,task),make_task(gpu,cfg,task)
+        for phase in (0.,.39,.57,.78):
+            task.start_phase=phase
+            a.reset_all(True)
+            b.reset_all(True)
+            for k in range(4):
+                a.step(torch.zeros(1,29),False)
+                b.step(torch.zeros(n,29,device='cuda'),False)
+            de=abs(a.estimate.delta-b.estimate.delta.cpu()).max().item()
+            ve=abs(a.estimate.rate-b.estimate.rate.cpu()).max().item()
+            print('leg odometry',phase,de,ve)
+            assert de<.0015 and ve<.06 and gpu.check()
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--name',default='ramp16')

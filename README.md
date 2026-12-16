@@ -116,6 +116,12 @@ Branch 0 gives the palm-to-chest reference, 1 keeps the palms, and −1 decides 
 
 The native screen distinguishes path success, uninterrupted support from the first physical sample and continuous support following an initial catch within 50 ms. The last score only exempts an initial air gap between palms and ball. Neither the ground contacts nor the rest of the episode are given a grace period. After capture the full support, end-speed, joint, collision and contact-mode checks apply. Torque saturation is a separate column. Five test rows reuse one nominal state and four perturbations at every mass/grade pair. A grid is a paired stress test, not 125 independent draws from a deployment distribution.
 
+### Leg odometry
+
+The kinematic option estimates position and velocity offsets from the prescribed stance and measured leg kinematics. Six joint rotations and fixed link transforms give the sole center relative to the pelvis. Planned foot loads weight the left and right stance estimates. The previous estimate is integrated in the lateral direction. Support slip, incorrect timing and attitude drift can bias it. It uses an ideal attitude expressed in the starting ramp frame.
+
+Run `python -m stone.test_leg` to compare the leg calculation with native MuJoCo. Add `--leg-odometry` to the evaluation or screen of a robot-input actor to estimate translation with no further training. The recipes `kin16` and `robot16plus` fine tune from the same robot16 checkpoint using the same settings except for estimation. The actor and the assessor are separate. Neither estimation nor the policy is a hardware validation.
+
 ## Additional whole-body feedback experiments
 
 Run the following commands in their indicated directories. They regenerate continuous dynamic trajectories from initial conditions and then audit the commands. Choose a fresh output prefix for the stepping tests.
@@ -124,6 +130,7 @@ Run the following commands in their indicated directories. They regenerate conti
 cd brace/pivot
 python run_controls.py upper180 upper180low palm90
 python run_steps.py twofeet
+python run_chain.py --centered-control
 cd ../../gait_seed
 python restart.py release pause_trial --index 2
 python validate_steep.py pause_trial
@@ -134,7 +141,7 @@ python hand_margin.py margin_trial --floor 36 --stress --compound
 python stress_review.py margin_trial_load margin_trial_compound
 ```
 
-[Chest, shoulder and back](brace/pivot/README.md) and [moving both feet](brace/pivot/STEPS.md) document different episodes with a freely moving sphere. The steep pause uses the original head geometry. The upper-body rotation uses an initially headless collision model throughout.
+[Continuous palm, feet, torso and back transfer](brace/pivot/CHAIN.md) starts with the feet pointing uphill. Repeat the control with the sphere centered to test sensitivity to its initial lateral offset. [Chest, shoulder and back](brace/pivot/README.md) and [moving both feet](brace/pivot/STEPS.md) document different episodes with a freely moving sphere. The steep pause uses the original head geometry. The upper-body rotation uses an initially headless collision model throughout.
 
 ## 中文入口
 
