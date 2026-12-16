@@ -10,7 +10,7 @@ def test(n=64,shape="sphere"):
     sc=Scene(pad_shape=shape,iterations=10,compliance=.018,sole_tau=.012,ball_tau=.016)
     cpu=Single(build(sc),sc.dt,True)
     gpu=Engine(sc,n,'cuda',pressure=True)
-    cfg=Task(load_weight=1.4,slip_weight=3.)
+    cfg=Task(load_weight=1.4,slip_weight=3.,contact_slip=7.,pacing=1.)
     a,b=Push(cpu,sc,cfg),Push(gpu,sc,cfg)
     for phase in (0.,.20,.42,.5):
         cfg.start_phase=phase

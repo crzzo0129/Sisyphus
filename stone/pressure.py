@@ -19,12 +19,22 @@ class CpuGauge:
     def __init__(self,m,dec):
         self.stone=m.geom('stone').id
         self.labels=label_map(m)
-        self.out=np.zeros((1,dec,22),dtype=np.float32)
+        self.floor=m.geom('floor').id
+        self.foot={m.geom(s+'_foot').id:22+i for i,s in enumerate(['left','right'])}
+        self.out=np.zeros((1,dec,27),dtype=np.float32)
         self.force=torch.from_numpy(self.out)
         self.tmp=np.empty(6)
     def sense(self,m,d,k):
         for i,c in enumerate(d.contact):
             a,b=c.geom
+            if self.floor in (a,b):
+                j=self.foot.get(b if a==self.floor else a)
+                if j is not None and c.efc_address>=0:
+                    mj.mj_contactForce(m,d,i,self.tmp)
+                    self.out[0,k,j]+=self.tmp[0]
+                    start=c.efc_address+1
+                    self.out[0,k,j+2]+=self.tmp[0]*np.linalg.norm(d.efc_vel[start:start+2])
+                continue
             if self.stone==a:g=b
             elif self.stone==b:g=a
             else: continue
@@ -32,6 +42,9 @@ class CpuGauge:
             if j>=0:
                 mj.mj_contactForce(m,d,i,self.tmp)
                 self.out[0,k,j]+=self.tmp[0]
+                if j<18 and c.efc_address>=0:
+                    start=c.efc_address+1
+                    self.out[0,k,26]+=self.tmp[0]*np.linalg.norm(d.efc_vel[start:start+2])
 
 def init_gpu_gauge(eng):
     from .wp_gauge import WarpGauge

@@ -31,6 +31,8 @@ class Task:
     min_speed: float=0.
     risk: float=0.
     release: float=0.
+    contact_slip: float=0.
+    pacing: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
@@ -225,13 +227,20 @@ class Push:
             reward+=.68*phase_match
             reward+=.42*(minload/(.41*target)).clamp(max=1.)
             reward-=.81*((peak/target-2.05).clamp(0.,3.)**2)
-            unplanned=force[:,:,18:].sum(-1)
+            unplanned=force[:,:,18:22].sum(-1)
         else:
             idx=20 if self.mode=='shoulder' else 19
             force_on_target=force[:,:,idx]
             reward=1.65*(force_on_target/(target*.75)).clamp(max=1.).mean(1)
             reward+=.62*(force_on_target.min(1).values/(target*.33)).clamp(max=1.)
             reward-=.48*((force_on_target.max(1).values/target-2.35).clamp(0.,3.)**2)
+        if cfg.contact_slip:
+            foot_speed=force[:,:,24:26].sum((1,2))/force[:,:,22:24].sum((1,2)).clamp(min=50.)
+            cost=foot_speed.clamp(max=.35)
+            if self.hand:
+                hand_speed=force[:,:,26].sum(1)/load.sum(1).clamp(min=15.)
+                cost=cost+.4*hand_speed.clamp(max=.30)
+            reward-=cfg.contact_slip*cost
         reward-=1.5*(unplanned.mean(1)/target).clamp(max=2.)
         return reward
     def step(self,raw,reset=True):
@@ -297,6 +306,11 @@ class Push:
         connected=torch.exp(-28.*(rel[:,0]-target_gap-.05).clamp(min=0.))
         alive=1.1*height+.8*rorient+.55*center+.55*matchgap
         motion=cfg.drive*connected*(1.5*track+1.1*follow+1.8*bp.clamp(-.35,.65)+2.2*vx.clamp(-.35,.65))
+        if cfg.pacing:
+            # Above command speed a full body push should stop accelerating.
+            motion+=cfg.pacing*(1.6*torch.exp(-48.*dv.square())+
+                       .9*torch.exp(-22.*(vx-cfg.speed).square())-
+                       2.1*(dv.clamp(-.35,.45).abs()+(vx-cfg.speed).abs().clamp(max=.45)))
         posture=e2(q[:,7:22]-target[:,7:22])
         body_ref=torch.exp(-18.*posture)
         gait=cfg.gait*(.6*feet_r+.45*body_ref)
