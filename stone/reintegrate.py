@@ -34,7 +34,9 @@ def from_file(name):
     s=meta['scene']
     if 'mu_sole' in s:
         from gait_seed.scene import make,Scene
-        m=make(Scene(**s))
+        if meta.get('pad',{}).get('family')=='tile':
+            m=mj.MjModel.from_xml_path(str(Path(name).with_suffix('.xml')))
+        else:m=make(Scene(**s))
     else:
         from .model import build,Scene
         m=build(Scene(**s))

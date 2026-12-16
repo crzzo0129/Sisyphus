@@ -5,9 +5,9 @@ from .task import Task,Push
 import numpy as np
 import torch
 
-def test(n=64):
+def test(n=64,shape="sphere"):
     torch.set_num_threads(1)
-    sc=Scene(iterations=10,compliance=.018,sole_tau=.012,ball_tau=.016)
+    sc=Scene(pad_shape=shape,iterations=10,compliance=.018,sole_tau=.012,ball_tau=.016)
     cpu=Single(build(sc),sc.dt,True)
     gpu=Engine(sc,n,'cuda',pressure=True)
     cfg=Task(load_weight=1.4,slip_weight=3.)

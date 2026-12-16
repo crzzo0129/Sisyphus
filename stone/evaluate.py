@@ -26,13 +26,14 @@ def export(saved,dest):
 
 @torch.inference_mode()
 def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt=None,
-            out=None,do_audit=False,noise=0.,seed=0):
+            out=None,do_audit=False,noise=0.,seed=0,overrides=None):
     scene=Scene(**saved['scene'])
     cfg=Task(**saved['task'])
     train_slope,train_mass=scene.slope,scene.mass
     # Keep task and initialization fixed during all perturbations.
     from dataclasses import replace
     sim=replace(scene,slope=slope or scene.slope,mass=mass or scene.mass,dt=dt or scene.dt)
+    if overrides:sim=replace(sim,**overrides)
     cfg.horizon=max(1,round(seconds*50))
     cfg.start_phase=phase
     m=build(sim)
@@ -90,6 +91,13 @@ def main():
         ap.add_argument('--'+k,type=float,default=0.)
     ap.add_argument('--seed',type=int,default=0)
     ap.add_argument('--audit',action='store_true')
+    ap.add_argument('--shell',action='store_true')
+    ap.add_argument('--pad-shape',choices=('sphere','tile'))
+    ap.add_argument('--sole-tau',type=float)
+    ap.add_argument('--ball-tau',type=float)
+    ap.add_argument('--body-tau',type=float)
+    ap.add_argument('--pad-tau',type=float)
+    ap.add_argument('--hand-mu',type=float)
     args=ap.parse_args()
     torch.set_num_threads(1)
     for fn in args.checkpoints:
@@ -101,6 +109,9 @@ def main():
         for phase in args.phase:
             out=args.out
             if out: assert len(args.phase)==len(args.checkpoints)==1
-            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed)
+            overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
+            if args.shell: overrides['collision']='shell'
+            if args.pad_tau:overrides['compliance']=args.pad_tau
+            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides)
             print(json.dumps(result),flush=True)
 if __name__=='__main__':main()

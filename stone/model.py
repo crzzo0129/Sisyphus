@@ -37,6 +37,8 @@ class Scene:
     self_contact: bool = True
     visual: bool = False
     collision: str = 'simple'
+    pad_shape: str = 'sphere'
+    body_tau: float = .012
 
 def assets_path():
     if 'G1_ASSETS' in os.environ:
@@ -54,6 +56,9 @@ def dims(m):
     return m
 
 def scene_xml(cfg):
+    if cfg.collision=='shell':
+        from dataclasses import replace
+        cfg=replace(cfg,visual=True)
     assets = assets_path()
     root = ET.parse(assets/'playground_g1/xmls/g1_mjx_feetonly.xml').getroot()
     root.set("model","sisyphus")
@@ -125,7 +130,7 @@ def scene_xml(cfg):
         else: attrs['fromto']=fmt([*x,*y])
         if style: attrs.update(style)
         ET.SubElement(link(body),'geom',**attrs)
-        pair(name,'stone',cfg.body_mu)
+        pair(name,'stone',cfg.body_mu,3,cfg.body_tau)
         pair(name,'floor',.5)
     proxy('pelvis','guard_pelvis',(0,-.035,-.079),.059,(0,.035,-.079))
     proxy('torso_link','guard_waist',(0,0,.035),.055,(0,0,.14))
@@ -176,6 +181,12 @@ def scene_xml(cfg):
     if cfg.self_contact:
         pair('left_mount','right_mount',dim=1)
         pair('left_shin','right_shin',dim=1)
+    if cfg.pad_shape=='tile':
+        from .shell import retile
+        retile(root,cfg)
+    if cfg.collision=='shell':
+        from .shell import replace_proxies
+        replace_proxies(root,cfg,pair)
     return ET.tostring(root,encoding='unicode')
 
 def build(cfg):
