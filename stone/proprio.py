@@ -28,6 +28,9 @@ class Proprio:
         from dataclasses import replace
         m=build(replace(Scene(**record['scene']),course=None))
         self.robot=Legs(m,'cpu')
+        self.kp=torch.tensor(m.actuator_gainprm[:,0],dtype=torch.float32)
+        self.kd=torch.tensor(-m.actuator_biasprm[:,2],dtype=torch.float32)
+        self.cap=torch.tensor(m.jnt_actfrcrange[1:30,1],dtype=torch.float32)
         self.lower=torch.tensor(m.actuator_ctrlrange[:,0],dtype=torch.float32)
         self.upper=torch.tensor(m.actuator_ctrlrange[:,1],dtype=torch.float32)
         self.scale=cfg.action_scale*torch.tensor([.55,.35,.31,.54,.34,.25]*2+[.32,.31,.31]+[.46,.4,.36,.50,.65,.76,.60]*2)
@@ -94,11 +97,12 @@ class Proprio:
             support=torch.minimum(loads[k-1,3:5],loads[k,3:5]).clamp(min=0.)
             w=(support+.5)/(support.sum()+1.)
             inc=((error-self.error)*w[:,None]).sum(0)
-            self.delta+=inc
+            step=inc.clone()
             if self.cfg.lateral_power:
                 load=(loads[k-1,3:5].clamp(min=0.)/125.)**self.cfg.lateral_power
                 influence=(load+.004)/(load.sum()+.008)
-                self.delta[1]+=((error-self.error)[:,1]*influence).sum()-inc[1]
+                step[1]=((error-self.error)[:,1]*influence).sum()
+            self.delta+=step
             self.delta[2]=(error[:,2]*w).sum()
             self.error=error
         self.estimated.append(self.delta.clone())
@@ -117,12 +121,19 @@ class Proprio:
         p=self.cfg
         self.prev=p.smooth*self.prev+(1-p.smooth)*raw.clamp(-1.8,1.8)
         command=p.prior*ref['u'][k]+(1-p.prior)*self.rest+self.prev[0]*self.scale
+        if p.reserve:
+            command=command.clamp(self.lower,self.upper)
+            req=self.kp*(command-position)-self.kd*rate
+            limit=self.cap*(1.-p.reserve)
+            command+=(req.clamp(-limit,limit)-req)/self.kp
         self.k+=1
         return command.clamp(self.lower,self.upper).numpy().copy()
 
-def verify(model,trajectory,pressure):
+def verify(model,trajectory,pressure,lateral_power=None,reserve=None):
     torch.set_num_threads(1)
     actor=Proprio(model)
+    if lateral_power is not None:actor.cfg.lateral_power=lateral_power
+    if reserve is not None:actor.cfg.reserve=reserve
     z=np.load(trajectory)
     a=np.load(pressure)
     q=z['qpos'][::10]
@@ -155,5 +166,7 @@ if __name__=='__main__':
     ap.add_argument('model')
     ap.add_argument('trajectory')
     ap.add_argument('pressure')
+    ap.add_argument('--lateral-power',type=int,choices=range(5))
+    ap.add_argument('--reserve',type=float)
     opt=ap.parse_args()
-    verify(opt.model,opt.trajectory,opt.pressure)
+    verify(opt.model,opt.trajectory,opt.pressure,opt.lateral_power,opt.reserve)

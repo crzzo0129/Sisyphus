@@ -77,7 +77,8 @@ class Transfer:
         self.lo=self.arr(m.jnt_range[1:30,0])
         self.hi=self.arr(m.jnt_range[1:30,1])
         self.limits=self.arr(m.jnt_actfrcrange[1:30,1])
-        if cfg.assurance:
+        if cfg.assurance or cfg.reserve:
+            if not 0.<=cfg.reserve<.5:raise ValueError("Invalid fractional torque reserve")
             # All transmission ratios are +1. The command is held for 10 physics
             # steps, the largest PD request often occurs at its leading edge.
             np.testing.assert_array_equal(m.actuator_gear[:,0],1.)
@@ -245,9 +246,17 @@ class Transfer:
         self.prev=filtered
         base=p.prior*self.refu[j]+(1.-p.prior)*self.rest
         self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
-        if p.assurance:
-            req=self.kp*(self.eng.ctrl.float()-self.eng.qpos[:,7:36].float())-self.kd*self.eng.qvel[:,6:35].float()
+        if p.assurance or p.reserve:
+            u=self.eng.ctrl.float()
+            req=self.kp*(u-self.eng.qpos[:,7:36].float())-self.kd*self.eng.qvel[:,6:35].float()
             self.request=req.abs()/self.limits
+            if p.reserve:
+                # Project only the requested position at the leading control edge.
+                # The actuator and all ten integration steps are left unchanged.
+                # The reward still penalizes the original request.
+                bound=(1.-p.reserve)*self.limits
+                fix=(req.clamp(-bound,bound)-req)/self.kp
+                self.eng.ctrl.copy_((u+fix).clamp(self.lower,self.upper))
         self.eng.step()
 
     def contact(self,i):

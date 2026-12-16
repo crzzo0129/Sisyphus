@@ -99,7 +99,7 @@ def dmax(x):return float(np.max(x))
 def drop(x,dt):return round(1000.*longest(x<10.,dt),3)
 
 @torch.inference_mode()
-def evaluate(args):
+def evaluate(args,inspect=None):
     path,slope,mass,branch,seed,n,row,scale,expected,ytol,reverse,velmax,*extra=args
     saved,act=actor_for(path)
     s=replace(Scene(**saved['scene']),slope=slope,mass=mass,dt=.002,collision='shell',
@@ -111,6 +111,7 @@ def evaluate(args):
     if len(extra)>=2 and extra[1] is not None:
         if task.inputs!='kinematic':raise ValueError('need kinematic inputs')
         task.lateral_power=int(extra[1])
+    if len(extra)>=3 and extra[2] is not None:task.reserve=float(extra[2])
     if s.course and s.course.get("kind")=="arc_crest":raise ValueError("Scheduled release requires the summit auditor")
     if task.mode!='transfer' or (branch and not task.alternate):raise ValueError('Bad task or branch')
     m=build(s)
@@ -130,6 +131,7 @@ def evaluate(args):
         reward,end,timeout,_=p.step(act(p.observe()),reset=False)
         if end.item():break
     q,v,f,tau=e.finish()
+    if inspect is not None:inspect(m,s,p,q,v,f,tau)
     dt=s.dt
     duration=e.i*dt
     x=q[:,36]-q[0,36]
@@ -220,6 +222,7 @@ def main():
         p.add_argument('--'+k,default=v,type=type(v))
     p.add_argument('--test',action='store_true')
     p.add_argument('--leg-odometry',action='store_true')
+    p.add_argument('--reserve',type=float)
     p.add_argument('--lateral-power',type=int,choices=range(5))
     a=p.parse_args()
     if a.test:return test_meter()
@@ -227,7 +230,7 @@ def main():
     path=Path(a.out)
     path.parent.mkdir(exist_ok=True,parents=True)
     path.with_suffix('.config.json').write_text(json.dumps(vars(a),indent=2))
-    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax,a.leg_odometry,a.lateral_power)
+    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax,a.leg_odometry,a.lateral_power,a.reserve)
           for s in a.slope for w in a.mass for b in a.branch for j in range(a.rows or a.n)]
     with ProcessPoolExecutor(max_workers=a.threads) as pool,path.with_suffix('.csv').open('w',newline='') as stream:
         out=None;hits=0;passed=0

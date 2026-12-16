@@ -121,6 +121,7 @@ def main():
     ap.add_argument('--deck-start',type=float,default=70.40)
     ap.add_argument('--deck-blend',type=float,default=.08)
     ap.add_argument('--leg-odometry',action='store_true')
+    ap.add_argument('--reserve',type=float)
     ap.add_argument('--lateral-power',type=int,choices=range(5))
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
@@ -149,6 +150,9 @@ def main():
         if args.leg_odometry:
             if s['task']['inputs']!='robot':raise ValueError('This experiment requires a robot-only actor')
             s['task']['inputs']='kinematic'
+        if args.reserve is not None:
+            if s['task']['mode']!='transfer':raise ValueError('Requires a transfer actor')
+            s['task']['reserve']=args.reserve
         if args.lateral_power is not None:
             if s['task']['inputs']!='kinematic':raise ValueError('requires kinematic inputs')
             s['task']['lateral_power']=args.lateral_power
