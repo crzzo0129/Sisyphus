@@ -36,6 +36,7 @@ class Task:
     inputs: str='full'
     alternate: str=''
     branch: int=0
+    assurance: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)

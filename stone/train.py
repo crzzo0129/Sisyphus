@@ -77,7 +77,9 @@ def run(a):
         raise ValueError('A contact gauge must be enabled')
     if a.alternate and a.mode!='transfer':
         raise ValueError('paired references require a transfer sequence')
-    task=Task(alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
+    if a.assurance and (not a.load_weight or a.mode!='transfer' or a.assurance<0):
+        raise ValueError('assurance needs a transfer task and pressure sensing')
+    task=Task(assurance=a.assurance,alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release,contact_slip=a.contact_slip,pacing=a.pacing)
     path=Path(a.out).resolve()
@@ -111,6 +113,12 @@ def run(a):
     elif a.init:
         old=torch.load(a.init,map_location=dev,weights_only=True)
         model.load_state_dict(old['model'])
+        if a.fresh_touch:
+            if a.inputs!='tactile' or old['task']['inputs']!='inertial':
+                raise ValueError('fresh touch requires an inertial parent')
+            from .sequence import zero_tactile
+            zero_tactile(model.actor)
+            zero_tactile(model.critic)
         print('TRANSFER',a.init,flush=True)
     def buf(*shape):return torch.empty((T,N,*shape),device=dev)
     obs,A,old_mu,old_lps,V,reward,done,adv,extras=buf(env.obs_dim),buf(29),buf(29),buf(),buf(),buf(),buf(),buf(),buf(11)
@@ -230,7 +238,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
-                    motion='',drive=1.,min_speed=0.,risk=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
+                    motion='',drive=1.,min_speed=0.,risk=0.,assurance=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():
@@ -238,6 +246,7 @@ def main():
     ap.add_argument('--alternate',default='')
     ap.add_argument('--inputs',choices=['full','robot','inertial','tactile'],default='full')
     ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--fresh-touch',action='store_true')
     ap.add_argument('--matched',action='store_true')
     ap.add_argument('--torso-mesh',action='store_true')
     run(ap.parse_args())

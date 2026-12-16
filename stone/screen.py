@@ -152,10 +152,21 @@ def evaluate(args):
     mode_ok=bool(share>=.50 if not chosen and s.vest else dmax(torso)<2.)
     continuous=bool(gap>=10.)
     passes=bool(path_ok and jmin>=0. and peak_other<1e-3 and continuous and end_speed<=velmax and mode_ok)
+    # Jittered trials can deliberately start with an air gap. Preserve the
+    # strict score, report first catch and any *subsequent* release separately.
+    first=np.flatnonzero(push>=10.)
+    catch=int(first[0]) if len(first) else len(push)
+    regained=bool(len(first) and catch*dt<=.050+1e-9)
+    sustain=float(push[catch:].min()) if len(first) else 0.
+    continued=bool(regained and sustain>=10. and feet.min()>=10. and sphere.min()>=10.)
+    engaged=bool(path_ok and jmin>=0. and peak_other<1e-3 and continued and end_speed<=velmax and mode_ok)
     shoulder=tau[:,[15,16,17,22,23,24]]
     work=dt*np.maximum(0.,tau*.5*(v[:-1,6:35]+v[1:,6:35])).sum()
     ratio=np.max(f[:,0:18].reshape(-1,2,9),axis=2)
     return dict(policy=Path(path).stem,inputs=task.inputs,branch=branch,id=row,seed=seed,slope=slope,mass=mass,
+          first_catch_ms=round(catch*1000.*dt,3) if len(first) else None,post_min_push_N=sustain,
+          supported_after_catch=continued,after_catch=engaged,
+          longest_relapse_ms=drop(push[catch:],dt) if len(first) else None,
           selected=chosen,shoulder_rms_fraction=decision['max_fraction'] if decision else None,
           seconds=round(duration,4),survived=done,ok=path_ok,supported=continuous,mode_ok=mode_ok,strict=passes,
           x=float(x[-1]),max_y=peak_y,rollback=rollback,peak_y_500hz=dmax(abs(y)),

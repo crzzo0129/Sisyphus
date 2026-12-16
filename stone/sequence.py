@@ -8,6 +8,14 @@ import numpy as np
 from .motion import read
 from .task import e2,norm2
 
+# The tactile features occupy exactly these masked inputs. Zero their weights
+# only for the new tactile run, retaining its inertial parent's initial policy.
+@torch.no_grad()
+def zero_tactile(net):
+    assert net[0].weight.shape[1]==208
+    idx=[1,2,3,4,6,7,8,9,72,73,74,*range(107,113)]
+    net[0].weight[:,idx]=0.
+
 class Transfer:
     terminal_time=True
     def __init__(self,eng,sc,cfg):
@@ -58,6 +66,13 @@ class Transfer:
         self.lo=self.arr(m.jnt_range[1:30,0])
         self.hi=self.arr(m.jnt_range[1:30,1])
         self.limits=self.arr(m.jnt_actfrcrange[1:30,1])
+        if cfg.assurance:
+            # All transmission ratios are +1. The command is held for 10 physics
+            # steps, the largest PD request often occurs at its leading edge.
+            np.testing.assert_array_equal(m.actuator_gear[:,0],1.)
+            np.testing.assert_allclose(m.actuator_biasprm[:,1],-m.actuator_gainprm[:,0])
+            self.kp=self.arr(m.actuator_gainprm[:,0])
+            self.kd=self.arr(-m.actuator_biasprm[:,2])
         self.cnt=torch.zeros(n,device=dev,dtype=torch.long)
         self.phase=self.cnt.clone()
         self.prev=torch.zeros(n,29,device=dev)
@@ -196,6 +211,9 @@ class Transfer:
         self.prev=filtered
         base=p.prior*self.refu[j]+(1.-p.prior)*self.rest
         self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
+        if p.assurance:
+            req=self.kp*(self.eng.ctrl.float()-self.eng.qpos[:,7:36].float())-self.kd*self.eng.qvel[:,6:35].float()
+            self.request=req.abs()/self.limits
         self.eng.step()
 
     def contact(self,i):
@@ -218,7 +236,14 @@ class Transfer:
         patch=(spread*palm).sum((1,2))/palm.sum((1,2)).clamp(min=25.)
         unsafe=f[:,:,[18,20,21]].sum(-1).mean(1)
         slide=f[:,:,24:26].sum((1,2))/f[:,:,22:24].sum((1,2)).clamp(min=75.)
-        return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()
+        support=0.
+        if self.cfg.assurance:
+            # Worst substep within each 20 ms policy interval, including handoffs.
+            low=load.amin(1)
+            feet=f[:,:,22:24].sum(-1).amin(1)
+            support=self.cfg.assurance*(.68*((low-10.)/14.).clamp(0.,1.)
+                     -1.8*((18.-low)/18.).clamp(0.,1.)-.65*((60.-feet)/60.).clamp(0.,1.))
+        return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()+support
                 -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
 
     def step(self,raw,reset=True):
@@ -260,6 +285,11 @@ class Transfer:
             tight=((.054-margin)*16.).clamp(0.,2.)
             tau=e.qfrc_actuator.float()[:,6:35].abs()/self.limits
             penalty+=cfg.risk*(.91*norm2(tight)+8.*norm2((tau-.84).clamp(0.,.2)))
+        if cfg.assurance:
+            stop=(self.phase>=self.frames-36).float()
+            fast=norm2(v[:,35:38]).clamp(max=.015)
+            penalty+=cfg.assurance*(12.*norm2((self.request-.87).clamp(0.,.45))+
+                     1.8*stop*(1.-torch.exp(-730.*fast)))
         fail=((pos[:,1].abs()>.13)|(pos[:,0].abs()>.34)|(norm2(ori)>.20)|
               (rel[:,0].abs()>.23)|(rel[:,1].abs()>.26)|(gap.abs()>.52)|
               (lateral.abs()>.38)|(rollback>.24)|(q[:,38]<self.sc.radius-.05)|
