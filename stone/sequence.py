@@ -67,6 +67,12 @@ class Transfer:
         self.maxpos=zeros()
         self.x0=zeros()
         self.returns=zeros()
+        self.tactile=(cfg.inputs=='tactile')
+        if self.tactile:
+            if self.eng.gauge is None:
+                raise ValueError('Tactile feedback needs substep contact gauges, use stone.screen for native tests')
+            self.touch=torch.zeros(n,9,device=dev)
+            self.slow=self.touch.clone()
         self.reset_all()
         self.obs_dim=self.observe().shape[-1]
         self.metrics=['reward','length','progress','vball','vbody','pitch','tracking','height','lateral','action','end']
@@ -111,6 +117,9 @@ class Transfer:
         for field,val in ((e.qpos,q),(e.qvel,v),(e.qacc_warmstart,torch.zeros_like(v))):
             field.copy_(torch.where(done[:,None],val,field))
         e.time.copy_(torch.where(done,0.,e.time))
+        if self.tactile:
+            self.touch=torch.where(done[:,None],0.,self.touch)
+            self.slow=torch.where(done[:,None],0.,self.slow)
         self.prev=torch.where(done[:,None],0.,self.prev)
         self.cnt=torch.where(done,0,self.cnt)
         self.start=torch.where(done,q[:,36],self.start)
@@ -118,6 +127,19 @@ class Transfer:
         self.maxpos=torch.where(done,q[:,36],self.maxpos)
         self.velocity_ema=torch.where(done,v[:,35],self.velocity_ema)
         self.returns=torch.where(done,0.,self.returns)
+
+    def sense(self):
+        """Only normal loads in the completed 20 ms interval, no future reads."""
+        f=self.eng.gauge.force.clip(0.,1500.).mean(1)
+        cells=f[:,:18].reshape(self.n,2,3,3)
+        total=cells.sum((2,3))
+        # Normalized horizontal and vertical centre-of-pressure offsets for each
+        # 3 by 3 palm. The 10 N denominator floor attenuates unloaded cells.
+        y=cells[:,:,2,:].sum(-1)-cells[:,:,0,:].sum(-1)
+        z=cells[:,:,:,2].sum(-1)-cells[:,:,:,0].sum(-1)
+        cop=torch.stack((y,z),dim=-1)/total.clamp(min=10.).unsqueeze(-1)
+        self.touch=torch.cat((total/75.,f[:,19:20]/85.,f[:,22:24]/300.,cop.flatten(1)*3.),dim=1)
+        self.slow=.82*self.slow+.18*self.touch
 
     def observe(self,qobs=None,vobs=None):
         e=self.eng
@@ -137,18 +159,27 @@ class Transfer:
         off=(loc-goal)*15.
         base_v=2.*(v[:,:3]-w[:,:3])
         ball_v=v[:,35:41]
-        if self.cfg.inputs in ('inertial','robot'):
+        if self.cfg.inputs in ('inertial','robot','tactile'):
             # Preserve dimensionality for transfer of the actor. Remove ball position,
             # velocity, orientation, integrated progress and all derived observations.
             tick[:,3:5]=0.
             tick[:,6]=0.
             off=torch.zeros_like(off)
             ball_v=torch.zeros_like(ball_v)
-        if self.cfg.inputs=='inertial':
+        if self.cfg.inputs in ('inertial','tactile'):
             # Ideal IMU attitude, body angular velocity and 29 joint encoders.
             # The motion clock and its fixed reference do not sense the world.
             tick[:,1:3]=0.
             base_v=torch.zeros_like(base_v)
+        if self.tactile:
+            # Reuse 17 masked scalars. The clock and future reference are
+            # unchanged. The pressure channels do not include sphere pose.
+            tick[:,1:5]=self.touch[:,:4]
+            tick[:,6]=self.touch[:,4]
+            off=self.touch[:,5:8]
+            base_v=torch.cat((self.touch[:,8:],self.slow[:,:2]),dim=1)
+            ball_v=torch.cat((self.slow[:,2:3]/2.2,self.slow[:,3:5]/2.2,
+                              self.slow[:,5:7],self.slow[:,7:8]-self.slow[:,8:]),dim=1)
         x=torch.cat((tick,off,(q[:,3:7]-r[:,3:7])*7.,
             (q[:,7:36]-r[:,7:36])*5.,(r[:,7:36]-self.rest)*1.5,
             base_v,.7*v[:,3:6],.25*v[:,6:35],
@@ -193,6 +224,7 @@ class Transfer:
     def step(self,raw,reset=True):
         i=self.offset_of(self.phase.clamp(max=self.last))
         self.apply(raw)
+        if self.tactile:self.sense()
         e=self.eng
         cfg=self.cfg
         q=e.qpos.float()

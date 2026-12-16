@@ -73,6 +73,8 @@ def run(a):
     sc=Scene(course=course,slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
              dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
              compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau,matched=a.matched)
+    if a.inputs=='tactile' and not a.load_weight:
+        raise ValueError('A contact gauge must be enabled')
     if a.alternate and a.mode!='transfer':
         raise ValueError('paired references require a transfer sequence')
     task=Task(alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
@@ -234,7 +236,7 @@ def main():
                     log_every=10,save_every=30,archive=250,init='').items():
         ap.add_argument('--'+k.replace('_','-'),dest=k,default=v,type=type(v))
     ap.add_argument('--alternate',default='')
-    ap.add_argument('--inputs',choices=['full','robot','inertial'],default='full')
+    ap.add_argument('--inputs',choices=['full','robot','inertial','tactile'],default='full')
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--matched',action='store_true')
     ap.add_argument('--torso-mesh',action='store_true')

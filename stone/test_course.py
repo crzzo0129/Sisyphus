@@ -27,18 +27,24 @@ def check(name='ramp16',n=0):
     a=make_task(cpu,cfg,task)
     a.reset_all(True)
     # Change every coordinate withheld from each actor. No masked channel may leak.
-    for mode in ['robot','inertial']:
+    for mode in ['robot','inertial','tactile']:
         task.inputs=mode
+        a=make_task(cpu,cfg,task)
+        a.reset_all(True)
+        if mode=='tactile':
+            a.step(torch.zeros(1,29),False)
+            assert float(a.touch.abs().sum())>0
         x=a.observe().clone()
         q,v=cpu.qpos.clone(),cpu.qvel.clone()
         q[:,36:]+=1.
         v[:,35:]+=1.
         a.velocity_ema+=1.
-        if mode=='inertial':
+        if mode!='robot':
             q[:,:3]+=1.
             v[:,:3]+=1.
         assert torch.equal(x,a.observe(q,v)),mode
     task.inputs='full'
+    a=make_task(cpu,cfg,task)
     print('observation masks pass',a.obs_dim,'geometry',cpu.m.ngeom,'pairs',cpu.m.npair)
     if n:
         gpu=Engine(cfg,n,'cuda',pressure=True)
