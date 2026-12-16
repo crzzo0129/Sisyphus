@@ -164,6 +164,10 @@ class Climb:
         D.rectangle((1503,36,1878,155),fill=(*INK,232))
         label='全身反馈控制'
         if self.learned:label='残差强化学习' if self.finish is None or t<self.finish else '终点平衡控制'
+        if self.learned and self.meta['rollout'].get('reflex',{}).get('model_min_N'):
+            label='残差策略 + 预测'
+        elif self.learned and self.meta.get('task',{}).get('inputs')=='kinematic':
+            label='本体残差策略'
         text(D,1533,68,label,24,FAINT)
         text(D,1846,68,f'{t:05.2f} s',26,WHITE,True,'rm')
         text(D,1533,118,'球心升高',26,WHITE,True)
