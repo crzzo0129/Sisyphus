@@ -25,12 +25,16 @@ class Engine:
             self.stream=wp.stream_from_torch(self.ts)
             wp.set_stream(self.stream)
             self.wm=mw.put_model(self.m)
+            # Replace per-world GPU printf with the aggregate diagnostic in train.py.
+            # Keep all memory/contact/constraint overflow errors enabled.
+            self.wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
             self.d=mw.make_data(self.m,nworld=n,nconmax=34,njmax=168)
             fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xquat','qfrc_actuator','time']
             for k in fields:
                 setattr(self,k,wp.to_torch(getattr(self.d,k)))
             self.ncon=wp.to_torch(self.d.nacon)
             self.nefc=wp.to_torch(self.d.nefc)
+            self.solver_niter=wp.to_torch(self.d.solver_niter)
             # Compile on a valid state before capturing. Training will reset all rows.
             from .model import nominal
             d0=nominal(self.m,cfg)

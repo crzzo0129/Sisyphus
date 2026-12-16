@@ -18,6 +18,7 @@ def run(n=1024,dt=.004,pads=9,iterations=6,rad=.72):
     print('BENCH',n,dt,pads,iterations,wp.__version__,mj.__version__,flush=True)
     t=perf_counter()
     wm=mw.put_model(m)
+    wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
     wd=mw.put_data(m,d,nworld=n,nconmax=32,njmax=156)
     q0=wp.clone(wd.qpos)
     v0=wp.clone(wd.qvel)

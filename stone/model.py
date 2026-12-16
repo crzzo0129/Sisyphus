@@ -57,7 +57,7 @@ def scene_xml(cfg):
     root.set("model","sisyphus")
     beta = math.radians(cfg.slope)
     opt = root.find('option')
-    opt.attrib.update(timestep=str(cfg.dt),iterations=str(cfg.iterations),ls_iterations='8',
+    opt.attrib.update(timestep=str(cfg.dt),iterations=str(cfg.iterations),ls_iterations='14',
                       integrator='Euler', cone='elliptic', solver='Newton', jacobian='dense',
                       gravity=fmt([-9.81*math.sin(beta),0,-9.81*math.cos(beta)]))
     for child in list(opt):

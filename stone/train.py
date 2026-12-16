@@ -171,6 +171,9 @@ def run(a):
             wall=time.time()-t0
             row=dict(it=step,steps=B*step,ctrl_s=int((step-start)*B/wall),wall=round(wall,1),
                      std=round(std,4),kl=round(kl,5),lr=round(lr,8),mse=round(vals.item()/nupdate,4))
+            if engine.cuda:
+                row['solver_cap_fraction_last_substep']=round(float((engine.solver_niter>=sc.iterations).float().mean().item()),5)
+                row['max_nefc_last_substep']=int(engine.nefc.max().item())
             for i,name in enumerate(env.metrics):
                 row[name]=round(float(report[i]),5)
             row.update(done_length=round(float(report[12]),2),done_progress=round(float(report[13]),4),n_done=round(float(report[-1]),1))
@@ -191,7 +194,7 @@ def run(a):
 def main():
     ap=argparse.ArgumentParser()
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
-                    slope=12.,mass=30.,dt=.004,physics_iters=6,speed=.27,period=.88,horizon=600,
+                    slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
