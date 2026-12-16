@@ -62,17 +62,22 @@ def run(a):
     if a.inputs!='full' and not a.motion:
         raise ValueError('measurement ablations require a transfer sequence')
     course=None
+    pivot=None
     if a.motion:
         from .motion import read
         ref=read(a.motion)['meta']
         a.mode,a.period=ref['mode'],ref['period']
         vest,head=ref['vest'],ref['head']
         course=ref.get('grade')
+        if ref.get('task')=='pivot':
+            pivot=ref['plant']
+            if a.alternate or a.handover or a.landing or a.deck_weight or a.inputs=='tactile':
+                raise ValueError('Pivot has its own contact identities and support rewards')
         if course and course.get('kind')=='arc_crest' and a.slope_span:
             raise ValueError('Varying gravity would tilt the platform')
         if a.inputs!='full' and a.mode!='transfer':
             raise ValueError('measurement ablations require transfer mode')
-    sc=Scene(course=course,slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
+    sc=Scene(course=course,pivot=pivot,slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
              dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
              compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau,matched=a.matched)
     if a.inputs=='tactile' and not a.load_weight:

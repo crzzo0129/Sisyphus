@@ -72,6 +72,12 @@ class Proprio:
         self.delta=torch.zeros(3)
         self.error=torch.zeros((2,3))
         self.estimated=[]
+        # Precompute the whole reference as in training. Vector and scalar
+        # float32 pow kernels can disagree in the least significant bit.
+        for ref in self.records:
+            if self.cfg.lateral_power:
+                weights=(ref['loads'][:,3:5].clamp(min=0.)/125.)**self.cfg.lateral_power
+                ref['weights']=(weights+.004)/(weights.sum(1,keepdims=True)+.008)
     @torch.inference_mode()
     def act(self,attitude,omega,position,rate,prev_shoulder):
         k=self.k
@@ -104,8 +110,9 @@ class Proprio:
             inc=((error-self.error)*w[:,None]).sum(0)
             step=inc.clone()
             if self.cfg.lateral_power:
-                load=(loads[k-1,3:5].clamp(min=0.)/125.)**self.cfg.lateral_power
-                influence=(load+.004)/(load.sum()+.008)
+                if 'weights' not in ref:
+                    raise RuntimeError('Call reset after configuring lateral power')
+                influence=ref['weights'][k-1]
                 step[1]=((error-self.error)[:,1]*influence).sum()
             self.delta+=step
             self.delta[2]=(error[:,2]*w).sum()
@@ -142,6 +149,7 @@ def verify(model,trajectory,pressure,lateral_power=None,reserve=None):
     actor=Proprio(model)
     if lateral_power is not None:actor.cfg.lateral_power=lateral_power
     if reserve is not None:actor.cfg.reserve=reserve
+    actor.reset()
     z=np.load(trajectory)
     a=np.load(pressure)
     q=z['qpos'][::10]

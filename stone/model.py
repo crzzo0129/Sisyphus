@@ -44,6 +44,7 @@ class Scene:
     shear_tau: float = 0.
     matched: bool = False
     course: dict | None = None
+    pivot: dict | None = None
 
 def assets_path():
     if 'G1_ASSETS' in os.environ:
@@ -240,6 +241,9 @@ def course_grade(cfg):
     return g
 
 def build(cfg):
+    if cfg.pivot:
+        from .pivot import build as turn
+        return turn(cfg)
     if cfg.course and cfg.course.get('kind')=='arc_crest':
         from .crest_scene import build as crest
         return crest(cfg)

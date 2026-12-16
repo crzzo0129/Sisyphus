@@ -25,6 +25,10 @@ class Engine:
             torch.cuda.set_stream(self.ts)
             self.stream=wp.stream_from_torch(self.ts)
             wp.set_stream(self.stream)
+            if cfg.pivot:
+                # GPU training only. The native pivot plant retains 55 Newton
+                # iterations and the original shoulder collision hulls.
+                self.m.opt.iterations=cfg.iterations
             self.wm=mw.put_model(self.m)
             if domain is not None:
                 from .ensemble import assign
@@ -34,7 +38,7 @@ class Engine:
             self.wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
             # An 18-plane incline produces many broad-phase candidates even
             # with only one load-bearing plane. Allocate for both passes.
-            self.contacts,self.constraints=(128,256) if cfg.course else (48,192)
+            self.contacts,self.constraints=(128,256) if cfg.course or cfg.pivot else (48,192)
             self.d=mw.make_data(self.m,nworld=n,nconmax=self.contacts,njmax=self.constraints)
             fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xquat','qfrc_actuator','time']
             for k in fields:

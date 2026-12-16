@@ -291,6 +291,9 @@ class Transfer:
         self.eng.step()
 
     def contact(self,i):
+        if self.sc.pivot:
+            from .pivot import contact_score
+            return contact_score(self,i)
         f=self.eng.gauge.force.clip(0.,1800.)
         expected=self.loads[i,:3]
         fn=f[:,:,:18].view(self.n,-1,2,9)

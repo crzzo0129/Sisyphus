@@ -1,0 +1,1416 @@
+{
+  "y_mm": [
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 24.18680412783285,
+      "force_max": 124.86553029677756,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 146.49189921408384,
+      "min_margin": 0.007723706280791831,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2466657688597453,
+      "dy_net_mm": -40.65541830328412,
+      "end_speed_mm_s": 1.2770560547710283,
+      "final_heading_deg": 180.10474178470278,
+      "feet_abs_deg": [
+        179.82752407491913,
+        179.76636006458355
+      ],
+      "clearance_mm_20ms": 6.026513630735662,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 90.77251181797119,
+      "dual_load_s": 6.182,
+      "dual_fraction_entry": 0.8715909090909091,
+      "failures": [],
+      "success": true,
+      "offset": 0.0
+    },
+    {
+      "offsets": [
+        -0.25,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 15.962261425989347,
+      "force_max": 131.51968464481968,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 68.63403880288803,
+      "min_margin": 0.0012514119345753971,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2467048008882755,
+      "dy_net_mm": -40.40081967868501,
+      "end_speed_mm_s": 1.282566071207577,
+      "final_heading_deg": 180.10602755755434,
+      "feet_abs_deg": [
+        179.84989128963082,
+        179.78840658033585
+      ],
+      "clearance_mm_20ms": 6.091813783751933,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 89.83078916558918,
+      "dual_load_s": 6.186,
+      "dual_fraction_entry": 0.8723484848484848,
+      "failures": [],
+      "success": true,
+      "offset": -0.25
+    },
+    {
+      "offsets": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 25.13383753920447,
+      "force_max": 123.82705280921813,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 64.3530576179378,
+      "min_margin": 0.007199785296898298,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2466657688585614,
+      "dy_net_mm": -40.90541345198164,
+      "end_speed_mm_s": 1.2770559584023935,
+      "final_heading_deg": 180.10474167750297,
+      "feet_abs_deg": [
+        179.8275244157072,
+        179.76635992042426
+      ],
+      "clearance_mm_20ms": 5.770139388942882,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 91.71291547775651,
+      "dual_load_s": 6.172,
+      "dual_fraction_entry": 0.8696969696969697,
+      "failures": [],
+      "success": true,
+      "offset": 0.25
+    },
+    {
+      "offsets": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "ticks": 17360,
+      "duration": 34.72,
+      "force_min": 0.0,
+      "force_max": 440.5719619493493,
+      "first_low_s": 33.7,
+      "free_ms": 122,
+      "max_free_ms": 50,
+      "impulse_other_Ns": 22.657042990390824,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.06789916119191874,
+      "tau_ratio": 1.0,
+      "dx_m": 0.025115775466052925,
+      "dy_net_mm": -78.45670443214735,
+      "end_speed_mm_s": 102.00843960753959,
+      "final_heading_deg": 188.97513974509437,
+      "feet_abs_deg": [
+        57.50252323067545,
+        148.21677220577126
+      ],
+      "clearance_mm_20ms": -0.14942358642742032,
+      "nearest_pair": [
+        "left_foot",
+        "right_foot"
+      ],
+      "approach_dx_mm": 88.78347721849966,
+      "dual_load_s": 6.184,
+      "dual_fraction_entry": 0.871969696969697,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -0.5
+    },
+    {
+      "offsets": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 25.196860522560836,
+      "force_max": 124.42965305943414,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 64.29168494327706,
+      "min_margin": 0.006918604532638484,
+      "tau_ratio": 1.0,
+      "dx_m": 3.246665768859726,
+      "dy_net_mm": -41.15541708282279,
+      "end_speed_mm_s": 1.277056031334557,
+      "final_heading_deg": 180.10474175642213,
+      "feet_abs_deg": [
+        179.82752416332224,
+        179.76636002730865
+      ],
+      "clearance_mm_20ms": 4.462051297791485,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 92.64254918035242,
+      "dual_load_s": 6.158,
+      "dual_fraction_entry": 0.8670454545454546,
+      "failures": [],
+      "success": true,
+      "offset": 0.5
+    },
+    {
+      "offsets": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 14980,
+      "duration": 29.96,
+      "force_min": 0.0,
+      "force_max": 209.62419500932108,
+      "first_low_s": 29.54,
+      "free_ms": 64,
+      "max_free_ms": 24,
+      "impulse_other_Ns": 27.382542366998678,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.017808074384233624,
+      "tau_ratio": 1.0,
+      "dx_m": 0.014401088837922016,
+      "dy_net_mm": -20.02528934860072,
+      "end_speed_mm_s": 77.01033800644284,
+      "final_heading_deg": -40.31136797128149,
+      "feet_abs_deg": [
+        18.858279848982995,
+        151.9241297505965
+      ],
+      "clearance_mm_20ms": -0.5500329047343906,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 87.21229787987706,
+      "dual_load_s": 6.2,
+      "dual_fraction_entry": 0.875,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -1.0
+    },
+    {
+      "offsets": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 18.678278414742465,
+      "force_max": 154.50366427292025,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 73.68053078518808,
+      "min_margin": 0.0037252449641601015,
+      "tau_ratio": 1.0,
+      "dx_m": 3.24666576885839,
+      "dy_net_mm": -41.65541264611516,
+      "end_speed_mm_s": 1.2770559423835235,
+      "final_heading_deg": 180.10474165970336,
+      "feet_abs_deg": [
+        179.82752447230135,
+        179.7663598964869
+      ],
+      "clearance_mm_20ms": 0.5757258961640688,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 96.11974321180594,
+      "dual_load_s": 6.222,
+      "dual_fraction_entry": 0.8670454545454546,
+      "failures": [],
+      "success": true,
+      "offset": 1.0
+    },
+    {
+      "offsets": [
+        -2.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 14530,
+      "duration": 29.060000000000002,
+      "force_min": 0.0,
+      "force_max": 511.7711821235962,
+      "first_low_s": 28.16,
+      "free_ms": 590,
+      "max_free_ms": 332,
+      "impulse_other_Ns": 22.650449478226484,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.03844240293014811,
+      "tau_ratio": 1.0,
+      "dx_m": -0.013652976294512564,
+      "dy_net_mm": -35.64224960981661,
+      "end_speed_mm_s": 332.7754195882235,
+      "final_heading_deg": -396.7418003705382,
+      "feet_abs_deg": [
+        63.189820971244394,
+        15.338168706794443
+      ],
+      "clearance_mm_20ms": -0.5386042604915677,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 84.74500628604731,
+      "dual_load_s": 6.188,
+      "dual_fraction_entry": 0.8727272727272727,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -2.0
+    },
+    {
+      "offsets": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 15260,
+      "duration": 30.52,
+      "force_min": 0.0,
+      "force_max": 1154.9065154508685,
+      "first_low_s": 20.6,
+      "free_ms": 640,
+      "max_free_ms": 118,
+      "impulse_other_Ns": 98.00276555500233,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.06315182864050162,
+      "tau_ratio": 1.0,
+      "dx_m": 0.13441256128697243,
+      "dy_net_mm": -120.3552565079938,
+      "end_speed_mm_s": 309.26526654587923,
+      "final_heading_deg": 78.76800113663445,
+      "feet_abs_deg": [
+        1.2827205333085925,
+        16.900180211651865
+      ],
+      "clearance_mm_20ms": -0.09229289342709993,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 105.7000555100751,
+      "dual_load_s": 6.386,
+      "dual_fraction_entry": 0.8647727272727272,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 2.0
+    },
+    {
+      "offsets": [
+        -4.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 14320,
+      "duration": 28.64,
+      "force_min": 0.0,
+      "force_max": 948.6816491705653,
+      "first_low_s": 28.132,
+      "free_ms": 378,
+      "max_free_ms": 232,
+      "impulse_other_Ns": 5.586040498431917,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.04189503960418417,
+      "tau_ratio": 1.0,
+      "dx_m": 0.02202285410489102,
+      "dy_net_mm": -19.9861047106017,
+      "end_speed_mm_s": 147.65730794848093,
+      "final_heading_deg": -235.73628937016966,
+      "feet_abs_deg": [
+        5.780342892099996,
+        8.192483169921385
+      ],
+      "clearance_mm_20ms": -0.7005216559481178,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 81.84131269188266,
+      "dual_load_s": 6.3580000000000005,
+      "dual_fraction_entry": 0.9049242424242424,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -4.0
+    },
+    {
+      "offsets": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 1590,
+      "duration": 3.18,
+      "force_min": 0.0,
+      "force_max": 770.226735337195,
+      "first_low_s": 2.692,
+      "free_ms": 96,
+      "max_free_ms": 60,
+      "impulse_other_Ns": 18.335751143714567,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.10010553987494158,
+      "tau_ratio": 1.0,
+      "dx_m": 0.18578355661129065,
+      "dy_net_mm": 4.481158607876413,
+      "end_speed_mm_s": 255.8965749369998,
+      "final_heading_deg": 38.11012352031126,
+      "feet_abs_deg": [
+        127.29454898912529,
+        36.27107475727409
+      ],
+      "clearance_mm_20ms": -22.465352448089916,
+      "nearest_pair": [
+        "torso_link",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 185.78355661129063,
+      "dual_load_s": 1.982,
+      "dual_fraction_entry": 0.6232704402515723,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 4.0
+    }
+  ],
+  "mass_kg": [
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 24.18680412783285,
+      "force_max": 124.86553029677756,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 146.49189921408384,
+      "min_margin": 0.007723706280791831,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2466657688597453,
+      "dy_net_mm": -40.65541830328412,
+      "end_speed_mm_s": 1.2770560547710283,
+      "final_heading_deg": 180.10474178470278,
+      "feet_abs_deg": [
+        179.82752407491913,
+        179.76636006458355
+      ],
+      "clearance_mm_20ms": 6.026513630735662,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 90.77251181797119,
+      "dual_load_s": 6.182,
+      "dual_fraction_entry": 0.8715909090909091,
+      "failures": [],
+      "success": true,
+      "offset": 0.0
+    },
+    {
+      "offsets": [
+        0.0,
+        -0.05,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 25.038914927223317,
+      "force_max": 125.15194315877471,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 75.3595989645443,
+      "min_margin": 0.005971580239229168,
+      "tau_ratio": 1.0,
+      "dx_m": 3.246795577078221,
+      "dy_net_mm": -40.72186227991426,
+      "end_speed_mm_s": 1.2794404571583031,
+      "final_heading_deg": 180.12134845178028,
+      "feet_abs_deg": [
+        179.82597885658123,
+        179.8030126293154
+      ],
+      "clearance_mm_20ms": 5.972461371792255,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 91.06531760950953,
+      "dual_load_s": 6.188,
+      "dual_fraction_entry": 0.8727272727272727,
+      "failures": [],
+      "success": true,
+      "offset": -0.05
+    },
+    {
+      "offsets": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 21.09959631109896,
+      "force_max": 126.36775442184546,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 54.65906021548423,
+      "min_margin": 0.006116434157111328,
+      "tau_ratio": 1.0,
+      "dx_m": 3.246610897783285,
+      "dy_net_mm": -40.665485922919316,
+      "end_speed_mm_s": 1.2799992352758913,
+      "final_heading_deg": 180.09766785543994,
+      "feet_abs_deg": [
+        179.84388898298636,
+        179.7608824958504
+      ],
+      "clearance_mm_20ms": 6.065053044961112,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 90.09377652306627,
+      "dual_load_s": 6.174,
+      "dual_fraction_entry": 0.8700757575757576,
+      "failures": [],
+      "success": true,
+      "offset": 0.05
+    },
+    {
+      "offsets": [
+        0.0,
+        -0.1,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 26.013652192027696,
+      "force_max": 124.77864310618358,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 86.33767965026178,
+      "min_margin": 0.006706760029345338,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2468241996461535,
+      "dy_net_mm": -40.72704497794409,
+      "end_speed_mm_s": 1.270126494423508,
+      "final_heading_deg": 180.1234669265675,
+      "feet_abs_deg": [
+        179.81703707596284,
+        179.80751632294263
+      ],
+      "clearance_mm_20ms": 5.918345814856154,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 91.37559477010315,
+      "dual_load_s": 6.192,
+      "dual_fraction_entry": 0.8734848484848485,
+      "failures": [],
+      "success": true,
+      "offset": -0.1
+    },
+    {
+      "offsets": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 14.566490313863277,
+      "force_max": 141.0585824703633,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 67.43140546887055,
+      "min_margin": -0.0023463633037931753,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2466250378171204,
+      "dy_net_mm": -40.63129630918853,
+      "end_speed_mm_s": 1.2942088955675202,
+      "final_heading_deg": 180.1087974014068,
+      "feet_abs_deg": [
+        179.8631577611174,
+        179.79993924344964
+      ],
+      "clearance_mm_20ms": 6.110294561056162,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 89.73900233337129,
+      "dual_load_s": 6.164,
+      "dual_fraction_entry": 0.8681818181818182,
+      "failures": [
+        "limit"
+      ],
+      "success": false,
+      "offset": 0.1
+    },
+    {
+      "offsets": [
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 24.615186330606598,
+      "force_max": 126.00808870938566,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 156.52556571224193,
+      "min_margin": 0.004542790754802906,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2469645166959773,
+      "dy_net_mm": -40.76527824453232,
+      "end_speed_mm_s": 1.2601030429819595,
+      "final_heading_deg": 180.1292684230972,
+      "feet_abs_deg": [
+        179.77306548382572,
+        179.78885500683484
+      ],
+      "clearance_mm_20ms": 4.648128524621861,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 93.27675502951394,
+      "dual_load_s": 6.192,
+      "dual_fraction_entry": 0.8734848484848485,
+      "failures": [],
+      "success": true,
+      "offset": -0.25
+    },
+    {
+      "offsets": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "ticks": 15360,
+      "duration": 30.72,
+      "force_min": 0.0,
+      "force_max": 1171.5018562007094,
+      "first_low_s": 30.102,
+      "free_ms": 308,
+      "max_free_ms": 122,
+      "impulse_other_Ns": 16.668548410477058,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.19108128652294532,
+      "tau_ratio": 1.0,
+      "dx_m": 0.023328911606924185,
+      "dy_net_mm": -37.63582596885719,
+      "end_speed_mm_s": 136.69081300557175,
+      "final_heading_deg": -41.73020876304971,
+      "feet_abs_deg": [
+        49.73139823157024,
+        171.37527442398547
+      ],
+      "clearance_mm_20ms": -1.6165548251049604,
+      "nearest_pair": [
+        "left_foot",
+        "right_foot"
+      ],
+      "approach_dx_mm": 88.46141675092144,
+      "dual_load_s": 6.154,
+      "dual_fraction_entry": 0.8662878787878788,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.25
+    },
+    {
+      "offsets": [
+        0.0,
+        -0.5,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 28.397530423402106,
+      "force_max": 123.74383760037422,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 122.47356181491016,
+      "min_margin": -0.0007784034296790532,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2472759277953895,
+      "dy_net_mm": -40.770247747620765,
+      "end_speed_mm_s": 1.2799346698837262,
+      "final_heading_deg": 180.13573348829726,
+      "feet_abs_deg": [
+        179.74942721173488,
+        179.77935098643388
+      ],
+      "clearance_mm_20ms": 2.2638189060901146,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 96.10443122899848,
+      "dual_load_s": 6.212,
+      "dual_fraction_entry": 0.8772727272727273,
+      "failures": [
+        "limit"
+      ],
+      "success": false,
+      "offset": -0.5
+    },
+    {
+      "offsets": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "ticks": 14810,
+      "duration": 29.62,
+      "force_min": 0.0,
+      "force_max": 508.0805164506352,
+      "first_low_s": 28.162,
+      "free_ms": 368,
+      "max_free_ms": 128,
+      "impulse_other_Ns": 28.12231016468262,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.03006990941671639,
+      "tau_ratio": 1.0,
+      "dx_m": 0.007771011653271875,
+      "dy_net_mm": -40.721524223860264,
+      "end_speed_mm_s": 92.72698868938335,
+      "final_heading_deg": 24.034476513013153,
+      "feet_abs_deg": [
+        49.43329584178545,
+        138.92361643497736
+      ],
+      "clearance_mm_20ms": -0.9223334825230723,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 86.24594886144487,
+      "dual_load_s": 6.152,
+      "dual_fraction_entry": 0.865909090909091,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.5
+    },
+    {
+      "offsets": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "ticks": 14120,
+      "duration": 28.240000000000002,
+      "force_min": 0.0,
+      "force_max": 229.25809083549734,
+      "first_low_s": 20.62,
+      "free_ms": 180,
+      "max_free_ms": 138,
+      "impulse_other_Ns": 11.569687185476928,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.04973937181282362,
+      "tau_ratio": 1.0,
+      "dx_m": -0.10886813786403482,
+      "dy_net_mm": -325.4122518741076,
+      "end_speed_mm_s": 534.2030020463776,
+      "final_heading_deg": -54.45283768668759,
+      "feet_abs_deg": [
+        93.17416012314374,
+        107.38387712597228
+      ],
+      "clearance_mm_20ms": -0.38291702440567177,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 107.00511893869114,
+      "dual_load_s": 6.47,
+      "dual_fraction_entry": 0.8886363636363637,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -1.0
+    },
+    {
+      "offsets": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "ticks": 14380,
+      "duration": 28.76,
+      "force_min": 0.0,
+      "force_max": 1377.4105111809527,
+      "first_low_s": 28.108,
+      "free_ms": 500,
+      "max_free_ms": 350,
+      "impulse_other_Ns": 0.03788605575816277,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.06374806568401076,
+      "tau_ratio": 1.0,
+      "dx_m": -0.011534785838132944,
+      "dy_net_mm": -31.574297496077904,
+      "end_speed_mm_s": 358.9292252093949,
+      "final_heading_deg": 138.9089605938479,
+      "feet_abs_deg": [
+        28.36675735447578,
+        142.45114800202862
+      ],
+      "clearance_mm_20ms": -6.892184073348158,
+      "nearest_pair": [
+        "left_hip_yaw_link",
+        "right_hip_yaw_link"
+      ],
+      "approach_dx_mm": 82.51831631677953,
+      "dual_load_s": 6.11,
+      "dual_fraction_entry": 0.8553030303030303,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 1.0
+    }
+  ],
+  "slope_deg": [
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 24.18680412783285,
+      "force_max": 124.86553029677756,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 146.49189921408384,
+      "min_margin": 0.007723706280791831,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2466657688597453,
+      "dy_net_mm": -40.65541830328412,
+      "end_speed_mm_s": 1.2770560547710283,
+      "final_heading_deg": 180.10474178470278,
+      "feet_abs_deg": [
+        179.82752407491913,
+        179.76636006458355
+      ],
+      "clearance_mm_20ms": 6.026513630735662,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 90.77251181797119,
+      "dual_load_s": 6.182,
+      "dual_fraction_entry": 0.8715909090909091,
+      "failures": [],
+      "success": true,
+      "offset": 0.0
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        -0.025
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 24.93764865610498,
+      "force_max": 126.98499083749888,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 107.4191775204389,
+      "min_margin": 0.003250570196150271,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2468450129969564,
+      "dy_net_mm": -40.75788745284004,
+      "end_speed_mm_s": 1.2675776752252028,
+      "final_heading_deg": 180.12514541787152,
+      "feet_abs_deg": [
+        179.81148371235622,
+        179.80256425285054
+      ],
+      "clearance_mm_20ms": 5.88422761752995,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 91.64490962780137,
+      "dual_load_s": 6.186,
+      "dual_fraction_entry": 0.8723484848484848,
+      "failures": [],
+      "success": true,
+      "offset": -0.025
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 3.1359791944072835,
+      "force_max": 154.450661157472,
+      "first_low_s": 39.778,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 51.001672484562434,
+      "min_margin": -0.004695729638476032,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2465165982386943,
+      "dy_net_mm": -40.73420235921585,
+      "end_speed_mm_s": 1.2850667980992223,
+      "final_heading_deg": 180.10886513579416,
+      "feet_abs_deg": [
+        179.84779413345143,
+        179.81578497983088
+      ],
+      "clearance_mm_20ms": 6.14556851856244,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 89.65967883344118,
+      "dual_load_s": 6.16,
+      "dual_fraction_entry": 0.8674242424242424,
+      "failures": [
+        "pressure",
+        "limit"
+      ],
+      "success": false,
+      "offset": 0.025
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        -0.05
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 27.92470566570072,
+      "force_max": 125.57199858788914,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 94.20112359804565,
+      "min_margin": 0.0036242712114629705,
+      "tau_ratio": 1.0,
+      "dx_m": 3.246971729188283,
+      "dy_net_mm": -40.705977114195406,
+      "end_speed_mm_s": 1.2607277799868355,
+      "final_heading_deg": 180.1184705060539,
+      "feet_abs_deg": [
+        179.8025735995153,
+        179.77147929862704
+      ],
+      "clearance_mm_20ms": 5.204670330883086,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 92.96222509422547,
+      "dual_load_s": 6.198,
+      "dual_fraction_entry": 0.8746212121212121,
+      "failures": [],
+      "success": true,
+      "offset": -0.05
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "ticks": 15170,
+      "duration": 30.34,
+      "force_min": 0.0,
+      "force_max": 286.09084627707426,
+      "first_low_s": 29.454,
+      "free_ms": 242,
+      "max_free_ms": 240,
+      "impulse_other_Ns": 27.77604485980982,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.07471120228701256,
+      "tau_ratio": 1.0,
+      "dx_m": -0.03738750175841532,
+      "dy_net_mm": -30.955168248830937,
+      "end_speed_mm_s": 314.40226176706005,
+      "final_heading_deg": -46.80307521809566,
+      "feet_abs_deg": [
+        71.49841938476334,
+        111.24940298463045
+      ],
+      "clearance_mm_20ms": -10.866071637318882,
+      "nearest_pair": [
+        "left_hip_yaw_link",
+        "right_hip_yaw_link"
+      ],
+      "approach_dx_mm": 88.26352217670564,
+      "dual_load_s": 6.152,
+      "dual_fraction_entry": 0.865909090909091,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.05
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        -0.1
+      ],
+      "ticks": 32010,
+      "duration": 64.02,
+      "force_min": 28.92080461402015,
+      "force_max": 124.15494800446756,
+      "first_low_s": null,
+      "free_ms": 0,
+      "max_free_ms": 0,
+      "impulse_other_Ns": 0.0,
+      "external": false,
+      "foot_min_N": 107.92658037845695,
+      "min_margin": -0.0003491016289848825,
+      "tau_ratio": 1.0,
+      "dx_m": 3.2472786152543116,
+      "dy_net_mm": -40.78605681312537,
+      "end_speed_mm_s": 1.291966860796052,
+      "final_heading_deg": 180.1139021681112,
+      "feet_abs_deg": [
+        179.78596180418631,
+        179.7288459494472
+      ],
+      "clearance_mm_20ms": 2.253395538069523,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 96.11525190795733,
+      "dual_load_s": 6.232,
+      "dual_fraction_entry": 0.8772727272727273,
+      "failures": [
+        "limit"
+      ],
+      "success": false,
+      "offset": -0.1
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "ticks": 14850,
+      "duration": 29.7,
+      "force_min": 0.0,
+      "force_max": 644.3714095741452,
+      "first_low_s": 28.162,
+      "free_ms": 340,
+      "max_free_ms": 128,
+      "impulse_other_Ns": 27.579401327538342,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.05045797358852644,
+      "tau_ratio": 1.0,
+      "dx_m": 0.0001148992161159601,
+      "dy_net_mm": -52.770445719758975,
+      "end_speed_mm_s": 152.3261209236572,
+      "final_heading_deg": 1.0097442278697293,
+      "feet_abs_deg": [
+        35.60518322160429,
+        158.14075871086172
+      ],
+      "clearance_mm_20ms": -0.41877993395070495,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 86.48188390298573,
+      "dual_load_s": 6.13,
+      "dual_fraction_entry": 0.8617424242424242,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.1
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "ticks": 8940,
+      "duration": 17.88,
+      "force_min": 0.0,
+      "force_max": 955.8671150323258,
+      "first_low_s": 17.634,
+      "free_ms": 142,
+      "max_free_ms": 68,
+      "impulse_other_Ns": 6.601117082033767,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.07212961732360679,
+      "tau_ratio": 1.0,
+      "dx_m": 0.16294661879138306,
+      "dy_net_mm": -0.7308522064942357,
+      "end_speed_mm_s": 131.09778592874764,
+      "final_heading_deg": 41.797222878721115,
+      "feet_abs_deg": [
+        156.3346605525438,
+        48.35548799199509
+      ],
+      "clearance_mm_20ms": -0.36589496974925934,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 112.601775842736,
+      "dual_load_s": 6.6240000000000006,
+      "dual_fraction_entry": 0.8977272727272727,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -0.25
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "ticks": 12900,
+      "duration": 25.8,
+      "force_min": 0.0,
+      "force_max": 1230.1269113593155,
+      "first_low_s": 25.458000000000002,
+      "free_ms": 164,
+      "max_free_ms": 134,
+      "impulse_other_Ns": 43.94153252384082,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.06411992914662737,
+      "tau_ratio": 1.0,
+      "dx_m": 0.02421945524268776,
+      "dy_net_mm": -37.64316168706117,
+      "end_speed_mm_s": 70.83114093428266,
+      "final_heading_deg": 62.82700710049317,
+      "feet_abs_deg": [
+        76.31981057567641,
+        87.4680756888135
+      ],
+      "clearance_mm_20ms": -0.6408197202393756,
+      "nearest_pair": [
+        "left_hip_roll_link",
+        "left_palm"
+      ],
+      "approach_dx_mm": 80.87050668341989,
+      "dual_load_s": 5.948,
+      "dual_fraction_entry": 0.825,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.25
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "ticks": 1490,
+      "duration": 2.98,
+      "force_min": 0.0,
+      "force_max": 916.5311219169898,
+      "first_low_s": 2.58,
+      "free_ms": 50,
+      "max_free_ms": 22,
+      "impulse_other_Ns": 12.246437113880296,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.1787239819600736,
+      "tau_ratio": 1.0,
+      "dx_m": 0.15185645103994827,
+      "dy_net_mm": -3.28243568017498,
+      "end_speed_mm_s": 395.0660665492398,
+      "final_heading_deg": 42.5026349408849,
+      "feet_abs_deg": [
+        138.07621028493185,
+        115.56479122431304
+      ],
+      "clearance_mm_20ms": -0.4591353379950192,
+      "nearest_pair": [
+        "left_palm",
+        "right_palm"
+      ],
+      "approach_dx_mm": 151.85645103994827,
+      "dual_load_s": 2.0380000000000003,
+      "dual_fraction_entry": 0.6838926174496645,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": -0.5
+    },
+    {
+      "offsets": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "ticks": 9000,
+      "duration": 18.0,
+      "force_min": 0.0,
+      "force_max": 163.86356036325003,
+      "first_low_s": 13.934000000000001,
+      "free_ms": 370,
+      "max_free_ms": 224,
+      "impulse_other_Ns": 3.583663764146489,
+      "external": false,
+      "foot_min_N": 0.0,
+      "min_margin": -0.06718763060589694,
+      "tau_ratio": 1.0,
+      "dx_m": 0.2271017608371213,
+      "dy_net_mm": 236.98997769211692,
+      "end_speed_mm_s": 254.5480778757428,
+      "final_heading_deg": -47.591254563687336,
+      "feet_abs_deg": [
+        124.53699452875735,
+        10.173425011459441
+      ],
+      "clearance_mm_20ms": -34.664733042413545,
+      "nearest_pair": [
+        "chest_pad",
+        "left_shoulder_yaw_link"
+      ],
+      "approach_dx_mm": 71.19364316151588,
+      "dual_load_s": 5.614,
+      "dual_fraction_entry": 0.7609848484848485,
+      "failures": [
+        "tracking",
+        "pressure",
+        "contact",
+        "support",
+        "limit",
+        "clearance",
+        "entry",
+        "progress",
+        "stop"
+      ],
+      "success": false,
+      "offset": 0.5
+    }
+  ]
+}

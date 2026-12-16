@@ -13,6 +13,16 @@ def label_map(m):
         elif 'chest' in name or 'sternum' in name or 'torso' in name or name=='shell_logo_link':label[j]=19
         elif 'shoulder' in name or 'deltoid' in name:label[j]=20
         elif name!='floor' and not name.startswith('grade_'):label[j]=21
+    # The loaded pivot uses an unchanged, headless turning model. Channel
+    # 18 is then the dorsal pad and 20 only the intended shoulder hulls.
+    if mj.mj_name2id(m,mj.mjtObj.mjOBJ_GEOM,'back_guard')>=0:
+        for j in range(m.ngeom):
+            name=m.geom(j).name
+            if label[j]<18:continue
+            if name=='back_guard':label[j]=18
+            elif name=='chest_pad':label[j]=19
+            elif name in ('right_shoulder_roll_link','right_shoulder_yaw_link'):label[j]=20
+            else:label[j]=21
     return label
 
 class CpuGauge:
