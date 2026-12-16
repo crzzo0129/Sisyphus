@@ -46,7 +46,9 @@ def from_file(name):
         else:m=make(Scene(**s))
     else:
         from .model import build,Scene
-        if meta.get('grade'):
+        if meta.get('grade',{}).get('kind')=='arc_crest':
+            m=build(Scene(**s))
+        elif meta.get('grade'):
             from .hill import make
             m,_=make(Scene(**s),meta['grade'])
         else:m=build(Scene(**s))

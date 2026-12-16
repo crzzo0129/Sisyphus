@@ -21,9 +21,15 @@ def pair(name):
 def check(name='ramp16',n=0):
     torch.set_num_threads(1)
     cfg,task=pair(name)
+    if n and cfg.course.get('kind')=='arc_crest':
+        from .crest_scene import training_facets
+        cfg=training_facets(cfg)
+        print('Both engines use the training ground for this check',cfg.course['warp_training'])
     cpu=Single(build(cfg),cfg.dt,True)
     labels=label_map(cpu.m)
-    assert int((labels<0).sum())==cfg.course['chords']+2
+    crest=cfg.course.get('kind')=='arc_crest'
+    expected=len(cfg.course['shapes']) if crest else cfg.course['chords']+2
+    assert int((labels<0).sum())==expected
     a=make_task(cpu,cfg,task)
     a.reset_all(True)
     # Change every coordinate withheld from each actor. No masked channel may leak.

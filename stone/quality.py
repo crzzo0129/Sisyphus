@@ -84,8 +84,8 @@ def analyze(name,save=None):
     ground_count=0
     axis_min=1.
     if grade:
-        from .hill import Grade,Surface
-        surface=Surface(Grade(**grade))
+        from .hill import profile_for
+        surface=profile_for(grade)
         stations=np.array([surface.project(p0) for p0 in q[:,36:39]])
         angles=np.array([surface.angle(s) for s in stations])
         tangents=np.stack([np.cos(angles),np.zeros(len(q)),np.sin(angles)],axis=-1)
@@ -136,7 +136,12 @@ def analyze(name,save=None):
                 g=g1 if g2==floor else g2
                 ground_count+=1
                 C=c.frame.reshape(3,3)
-                axis_min=min(axis_min,abs(C[0]@d.geom_xmat[floor].reshape(3,3)[:,2]))
+                if grade and grade.get('kind')=='arc_crest':
+                    station=surface.project(c.pos)
+                    normal=surface.frame(station)[1][:,2]
+                    axis_min=min(axis_min,(1. if g1==floor else -1.)*(C[0]@normal))
+                else:
+                    axis_min=min(axis_min,abs(C[0]@d.geom_xmat[floor].reshape(3,3)[:,2]))
                 if g==ball:
                     key='ball_ground'
                     ballz[i]+=cf[0]

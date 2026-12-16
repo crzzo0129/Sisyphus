@@ -163,7 +163,8 @@ def main():
         from terrain import Grade,Surface
         header=(json.loads(str(a['meta'])) if 'meta' in a else
                 json.loads(Path(args.trajectory).with_suffix('.json').read_text(encoding='utf8')))
-        profile=Surface(Grade(**header['grade']))
+        from .hill import profile_for
+        profile=profile_for(header['grade'])
         stations=np.array([profile.project(q[36:39]) for q in Q])
         local_angles=np.array([profile.angle(s) for s in stations])
         stations-=.72*local_angles

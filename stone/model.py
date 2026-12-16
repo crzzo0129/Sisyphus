@@ -231,12 +231,18 @@ def scene_xml(cfg):
 def course_grade(cfg):
     if not cfg.course:return None
     g=cfg.course.copy()
+    if g['kind']=='arc_crest':
+        if cfg.slope!=g['initial_deg']:raise ValueError('The summit requires a horizontal deck')
+        return g
     delta=g['final_deg']-g['initial_deg']
     # A gravity-randomized trial rotates the entire incline, preserving rise.
     g.update(initial_deg=cfg.slope,final_deg=cfg.slope+delta)
     return g
 
 def build(cfg):
+    if cfg.course and cfg.course.get('kind')=='arc_crest':
+        from .crest_scene import build as crest
+        return crest(cfg)
     if cfg.course:
         from .hill import make
         return make(cfg,course_grade(cfg))[0]

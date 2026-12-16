@@ -34,6 +34,7 @@ class Transfer:
         self.refu=self.arr(z['u'])
         self.loads=self.arr(z['loads'])
         self.frames=len(self.refq)
+        self.summit=z['meta'].get('task')=='summit'
         self.last=self.frames-1
         self.offset=torch.zeros(n,device=dev,dtype=torch.long)
         self.choice_deadline=0
@@ -252,6 +253,12 @@ class Transfer:
             feet=f[:,:,22:24].sum(-1).amin(1)
             support=self.cfg.assurance*(.68*((low-10.)/14.).clamp(0.,1.)
                      -1.8*((18.-low)/18.).clamp(0.,1.)-.65*((60.-feet)/60.).clamp(0.,1.))
+        if self.summit:
+            # Release is the goal once the ball coasts on the deck. A policy
+            # must never be paid for chasing the ball with force at this point.
+            free=(target<2.).float()
+            sustain=sustain*(1.-free)
+            support=support*(1.-free)-free*(load.amax(1)/22.).clamp(max=3.)
         return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()+support
                 -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
 
@@ -300,9 +307,10 @@ class Transfer:
             fast=norm2(v[:,35:38]).clamp(max=.015)
             penalty+=cfg.assurance*(12.*norm2((self.request-.87).clamp(0.,.45))+
                      1.8*stop*(1.-torch.exp(-730.*fast)))
+        low_z=(r[:,38]-.1 if self.summit else self.sc.radius-.05)
         fail=((pos[:,1].abs()>.13)|(pos[:,0].abs()>.34)|(norm2(ori)>.20)|
               (rel[:,0].abs()>.23)|(rel[:,1].abs()>.26)|(gap.abs()>.52)|
-              (lateral.abs()>.38)|(rollback>.24)|(q[:,38]<self.sc.radius-.05)|
+              (lateral.abs()>.38)|(rollback>.24)|(q[:,38]<low_z)|
               (~torch.isfinite(q).all(1))|(~torch.isfinite(v).all(1)))
         timeout=((self.cnt>=self.horizon)|(self.phase>=self.frames))&~fail
         done=timeout|fail

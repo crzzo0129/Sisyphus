@@ -74,8 +74,14 @@ def arc(surface,p,radius=.72):
 def arcs(surface,points,radius=.72):
     return np.asarray([arc(surface,p,radius) for p in points])
 
+def profile_for(grade):
+    if grade.get('kind')=='arc_crest':
+        from .crest_scene import profile
+        return profile(grade)
+    return Surface(Grade(**grade))
+
 def terrain_metrics(grade,q,end,radius):
-    surface=Surface(Grade(**grade))
+    surface=profile_for(grade)
     pts=np.vstack([q[:,36:39],end[36:39]])
     x=arcs(surface,pts,radius)
     arc=x-x[0]

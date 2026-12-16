@@ -68,6 +68,8 @@ def run(a):
         a.mode,a.period=ref['mode'],ref['period']
         vest,head=ref['vest'],ref['head']
         course=ref.get('grade')
+        if course and course.get('kind')=='arc_crest' and a.slope_span:
+            raise ValueError('Varying gravity would tilt the platform')
         if a.inputs!='full' and a.mode!='transfer':
             raise ValueError('measurement ablations require transfer mode')
     sc=Scene(course=course,slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
@@ -91,7 +93,12 @@ def run(a):
         from .ensemble import draw
         domain=draw(sc,N,a.slope_span,a.mass_span,a.seed+8801)
         np.savez(path/'domains.npz',slope=domain[0],mass=domain[1])
-    engine=Engine(sc,N,dev,a.threads,pressure=bool(task.load_weight),domain=domain)
+    training_scene=sc
+    if course and course.get('kind')=='arc_crest' and str(dev).startswith('cuda'):
+        from .crest_scene import training_facets
+        training_scene=training_facets(sc)
+        print('Warp-only static chord approximation',training_scene.course['warp_training'],flush=True)
+    engine=Engine(training_scene,N,dev,a.threads,pressure=bool(task.load_weight),domain=domain)
     env=make_task(engine,sc,task)
     print('READY',env.obs_dim,'observations',flush=True)
     model=Net(env.obs_dim,a.width).to(dev)
@@ -128,6 +135,8 @@ def run(a):
     t0=time.time()
     refhash=__import__('hashlib').sha256(Path(__file__).with_name('reference.json').read_bytes()).hexdigest()
     cfg=dict(scene=asdict(sc),task=asdict(task),width=a.width,obs_dim=env.obs_dim,reference_sha256=refhash,args=vars(a))
+    if training_scene is not sc:
+        cfg['warp_training']=training_scene.course['warp_training']
     if a.motion:
         source=Path(__file__).with_name('cycle_'+a.motion+'.json')
         cfg['motion_sha256']=__import__('hashlib').sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
