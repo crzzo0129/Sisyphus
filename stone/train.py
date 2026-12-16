@@ -73,7 +73,9 @@ def run(a):
     sc=Scene(course=course,slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
              dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
              compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau,matched=a.matched)
-    task=Task(inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
+    if a.alternate and a.mode!='transfer':
+        raise ValueError('paired references require a transfer sequence')
+    task=Task(alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release,contact_slip=a.contact_slip,pacing=a.pacing)
     path=Path(a.out).resolve()
@@ -120,6 +122,9 @@ def run(a):
         source=Path(__file__).with_name('cycle_'+a.motion+'.json')
         cfg['motion_sha256']=__import__('hashlib').sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     (path/'args.json').write_text(json.dumps(cfg,indent=2))
+    if a.alternate:
+        source=Path(__file__).with_name('cycle_'+a.alternate+'.json')
+        cfg['alternate_sha256']=__import__('hashlib').sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     stats=[]
     for step in range(start+1,num_updates+1):
         fraction=(step-1)/num_updates
@@ -227,6 +232,7 @@ def main():
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():
         ap.add_argument('--'+k.replace('_','-'),dest=k,default=v,type=type(v))
+    ap.add_argument('--alternate',default='')
     ap.add_argument('--inputs',choices=['full','robot','inertial'],default='full')
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--matched',action='store_true')

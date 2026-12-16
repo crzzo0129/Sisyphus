@@ -1,4 +1,7 @@
 .dev/
+/assets/
+SISYPHUS_STAGE3.html
+RESULTS_CN.md
 .dev*/
 .venv*/
 __pycache__/

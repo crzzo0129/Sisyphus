@@ -249,6 +249,7 @@ def designs(label):
     raise KeyError(label)
 
 def sweep(label,name,flat=False,duration=None,workers=2,keep=True,stride=1,indices=None):
+    OUT.mkdir(parents=True,exist_ok=True)
     path=OUT/f'{name}.jsonl'
     if path.exists():raise FileExistsError(path)
     jobs=[(f'{name}_{i:02d}',p,flat,duration,keep) for i,p in enumerate(designs(label)) if indices is None or i in indices]

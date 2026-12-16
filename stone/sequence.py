@@ -27,6 +27,26 @@ class Transfer:
         self.loads=self.arr(z['loads'])
         self.frames=len(self.refq)
         self.last=self.frames-1
+        self.offset=torch.zeros(n,device=dev,dtype=torch.long)
+        self.choice_deadline=0
+        if cfg.alternate:
+            # Two full references with identical start and scene. A decision may
+            # change *only* reference indices. No simulator states are copied.
+            other=read(cfg.alternate)
+            for k in ('mode','head','vest','grade','seconds','mass','slope','period'):
+                if z['meta'].get(k)!=other['meta'].get(k):
+                    raise ValueError('Incompatible alternatives: '+k)
+            first=self.frames
+            for field,key in (('refq','q'),('refv','v'),('refu','u'),('loads','loads')):
+                a=getattr(self,field)
+                b=self.arr(other[key])
+                assert a.shape==b.shape
+                diff=torch.nonzero(torch.any(a!=b,dim=1)).reshape(-1)
+                if diff.numel():first=min(first,int(diff[0]))
+                setattr(self,field,torch.cat((a,b),dim=0))
+            # 11 frames of preview are visible, so commit before they diverge.
+            self.choice_deadline=first-11
+            if self.choice_deadline<1:raise ValueError('The references have no common lead-in')
         self.horizon=cfg.horizon
         self.initq=self.refq[:1]
         self.rest=self.refq[0,7:36]
@@ -51,6 +71,16 @@ class Transfer:
         self.obs_dim=self.observe().shape[-1]
         self.metrics=['reward','length','progress','vball','vbody','pitch','tracking','height','lateral','action','end']
 
+    def choose(self,other):
+        """Commit a branch before the preview can reveal any future choice."""
+        if not self.cfg.alternate or bool((self.phase>self.choice_deadline).any()):
+            raise ValueError('outside the common lead-in of two references')
+        sel=torch.as_tensor(other,device=self.device,dtype=torch.bool).expand(self.n)
+        self.offset=sel.long()*self.frames
+
+    def offset_of(self,i):
+        return i+self.offset if self.cfg.alternate else i
+
     def reset_all(self,deterministic=False,shift=0.):
         self.reset(torch.ones(self.n,device=self.device,dtype=torch.bool),deterministic,shift)
 
@@ -63,6 +93,11 @@ class Transfer:
             i=torch.randint(max(self.frames-35,1),(self.n,),device=self.device)
             i=torch.where(moving,i,0)
         self.phase=torch.where(done,i,self.phase)
+        if self.cfg.alternate:
+            route=(torch.full_like(self.phase,self.cfg.branch) if deterministic
+                   else torch.randint(2,(self.n,),device=self.device))
+            self.offset=torch.where(done,route*self.frames,self.offset)
+            i=self.offset_of(i)
         q=self.refq[i].clone()
         v=self.refv[i].clone()
         if deterministic:q[:,37]+=shift
@@ -88,15 +123,16 @@ class Transfer:
         e=self.eng
         q=(e.qpos if qobs is None else qobs).float()
         v=(e.qvel if vobs is None else vobs).float()
-        i=self.phase.clamp(max=self.last)
+        clock=self.phase.clamp(max=self.last)
+        i=self.offset_of(clock)
         r=self.refq[i]
         w=self.refv[i]
         loc=q[:,36:39]-q[:,:3]
         goal=r[:,36:39]-r[:,:3]
-        j=(i+4).clamp(max=self.last)
-        k=(i+11).clamp(max=self.last)
+        j=self.offset_of((clock+4).clamp(max=self.last))
+        k=self.offset_of((clock+11).clamp(max=self.last))
         gap=q[:,36]-self.start-(r[:,36]-self.x0)
-        tick=torch.stack((i.float()/self.last,4.*q[:,1],10.*(q[:,2]-r[:,2]),gap*4.,
+        tick=torch.stack((clock.float()/self.last,4.*q[:,1],10.*(q[:,2]-r[:,2]),gap*4.,
                     self.velocity_ema*3.,w[:,35]*3.,6.*(q[:,37]-r[:,37])),dim=-1)
         off=(loc-goal)*15.
         base_v=2.*(v[:,:3]-w[:,:3])
@@ -122,7 +158,7 @@ class Transfer:
         return torch.nan_to_num(x).clamp_(-6.,6.)
 
     def apply(self,raw):
-        j=self.phase.clamp(max=self.last)
+        j=self.offset_of(self.phase.clamp(max=self.last))
         p=self.cfg
         filtered=p.smooth*self.prev+(1.-p.smooth)*raw.clamp(-1.8,1.8)
         self.delta_action=filtered-self.prev
@@ -155,7 +191,7 @@ class Transfer:
                 -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
 
     def step(self,raw,reset=True):
-        i=self.phase.clamp(max=self.last)
+        i=self.offset_of(self.phase.clamp(max=self.last))
         self.apply(raw)
         e=self.eng
         cfg=self.cfg
@@ -163,7 +199,7 @@ class Transfer:
         v=e.qvel.float()
         self.phase+=1
         self.cnt+=1
-        j=self.phase.clamp(max=self.last)
+        j=self.offset_of(self.phase.clamp(max=self.last))
         r=self.refq[j]
         w=self.refv[j]
         rel=(q[:,36:39]-q[:,:3])-(r[:,36:39]-r[:,:3])

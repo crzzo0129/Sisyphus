@@ -138,9 +138,10 @@ python validate_steep.py check18_01
 ```
 
 ```powershell
-python steep_ablate.py lateral --cases no_lead position_only velocity_only no_double_palm_bias position_only_no_bias
+python steep_ablate.py lateral --cases no_lead position_only velocity_only no_double_palm_bias position_only_no_bias position_17
 python steep_robust.py check17_01 load vary17 --workers 1
 python steep_robust.py check18_01 load vary18 --workers 1
+python steep_robust.py lateral_position_17 load vary17lead --workers 1
 ```
 
 沿坡变陡时，控制器逐渐将额外掌横向目标引入到上段。在上段，增量为横向位置误差的 0.55 倍加横向速度误差乘 0.10 s。误差按观测值减参考值定义。模型中已有的球位跟随项单独保留。下表固定名义 30 kg 物理参数并只改指定项，位移统一用初始坐标系 x 分量。

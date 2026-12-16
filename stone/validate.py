@@ -80,6 +80,9 @@ def main(a):
     ckpt,actor=policy(a.model)
     base=Scene(**ckpt['scene'])
     task=Task(**ckpt['task'])
+    if a.branch:
+        if not task.alternate:raise ValueError('No alternate')
+        task=replace(task,branch=1)
     output=Path(a.out)
     output.parent.mkdir(exist_ok=True,parents=True)
     base=replace(base,dt=a.dt or base.dt,collision='shell' if a.shell else base.collision,
@@ -114,6 +117,7 @@ if __name__=='__main__':
     ap.add_argument('--cases',nargs='+')
     for key,val in dict(n=9,threads=3,seed=20261217,seconds=24.,scale=1.,goal=6.,ylim=.25,rollback=.05).items():
         ap.add_argument('--'+key,default=val,type=type(val))
+    ap.add_argument('--branch',type=int,choices=[0,1],default=0)
     ap.add_argument('--stationary',action='store_true')
     ap.add_argument('--shell',action='store_true')
     ap.add_argument('--pad-shape')

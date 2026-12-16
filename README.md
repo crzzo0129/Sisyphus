@@ -1,7 +1,87 @@
 # Sisyphus
 
-Whole-body uphill rolling experiments with a floating-base, 29-actuator G1 in MuJoCo.
-The scene uses slope-aligned coordinates with gravity rotated into the model.
-The robot and the sphere have independent free joints. No root forces or prescribed ball motion.
+A floating-base G1 pushes a 1.44 m sphere uphill. Both bodies have free joints. The only control input is a vector of 29 position targets. Gravity is fixed throughout every rollout. A variable-grade course uses the upper envelope of adjacent incline planes in the lower slope frame.
 
-Code in development. External G1 assets, training checkpoints and experiment logs are kept outside this repository.
+## Reproduce a result without a GPU
+
+Commands below use PowerShell from the repository root. The CPU experiments used Python 3.12.1. The asset manifest refers to public G1 files from [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) and [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). Review the upstream licenses for those assets. The fetcher checks each file against a SHA-256 digest and leaves conflicting files untouched. You can also point it at a local copy and omit `--fetch`.
+
+```powershell
+python -m pip install -r gait_seed/requirements.txt
+python -m stone.assets ./assets --fetch
+$env:G1_ASSETS=(Resolve-Path ./assets).Path
+$env:SISYPHUS_ASSETS=$env:G1_ASSETS
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+python -B hand_reach/replay_grade.py ramp_chest_15b
+python -B hand_reach/transfer_check.py rerun_ramp_chest_15b
+python -B -m stone.quality hand_reach/outputs/transfer/rerun_ramp_chest_15b.npz
+```
+
+On Linux set `G1_ASSETS` and `SISYPHUS_ASSETS` to the same absolute asset directory and export the three thread variables before running the Python commands. Keep the generated XML, JSON and NPZ together. Generated outputs may include absolute local mesh paths. The small, portable input recipe lives in [hand_reach/recipes](hand_reach/recipes).
+
+This reconstructs a 37.8 s closed-loop 12° to 15° ascent. A rule based on known terrain, measured loads and gait phase triggers a hand-to-chest approach. At the nominal 30 kg, the sphere rises 1.69 m over approximately 7 m. A second pass integrates the logged commands from the initial state, including 18,900 physics steps. Inspect `results/checks/rerun_ramp_chest_15b.json` and the corresponding files under `hand_reach/outputs/transfer`. Small numerical differences across machines can change contacts.
+
+To continue with an arm-only counterfactual, run the following with the same environment.
+
+```powershell
+python -B hand_reach/grade_controls.py rerun_ramp_chest_15b rerun_grade_hands_15
+python -B hand_reach/transfer_check.py rerun_grade_hands_15 --paired rerun_ramp_chest_15b
+python -B hand_reach/transfer_clearance.py rerun_ramp_chest_15b rerun_grade_hands_15
+python -B hand_reach/compare_transfer.py rerun_ramp_chest_15b rerun_grade_hands_15 rerun_shared_work_15
+```
+
+The two branches have the same state, actions and forces through the decision. On the upper incline, eight gait cycles at closely matched speed show lower peak shoulder torque with chest support (23.44 to 10.41 N·m) and higher total positive work per meter (698.6 to 726.7 J/m). This comparison does not demonstrate lower battery use or prove the need to change posture.
+
+## Other controllers
+
+| Trial | Command | Further checks |
+| --- | --- | --- |
+| Two palms, intact head, 12° to 15° | From the root run `python -m gait_seed ramp_run1` | [Recipe and audit](gait_seed/REPRODUCE.md) |
+| Two palms, intact head, 12° to 18° | Inside `gait_seed` run `python steep.py aim18 run18 --indices 1 --workers 1` followed by `python validate_steep.py run18_01` | [Raw meshes, ablations and support](gait_seed/STEEP_RESULTS.md) |
+| Chest/hand, 40 kg and 45 kg | Inside `brace` run `python reproduce.py chest14 chest15` | [Control references](brace/REPRODUCE.md) |
+| Back support | Inside `brace` run `python reproduce.py back12 back14 back22 back22soft back22preload back22precision back22hold20` | [Contact models](brace/BACK22.md) and [numerical sensitivity](brace/NUMERICS.md) |
+
+The head is removed before the start of the chest-support and steep back-support tasks. The aggregate trunk inertia is retained. Back support begins with the robot facing downhill. The 22° rollouts use a 22 kg sphere and selected cases change contact compliance, preload and friction impedance. The simulated stone has a specified mass and solid-ball inertia. Its texture is decorative. No strength, friction or durability claim is made for the physical hardware.
+
+## Render a replay
+
+Install FFmpeg, ModernGL and Pillow, then use an OpenGL 3.3 context. Headless systems with EGL can set `STONE_GL_BACKEND=egl`. For the on-screen labels set `STONE_FONT_CN` to a CJK font file and `STONE_FONT` to a Latin font file, or use the system defaults for Windows or Linux. Use `--raw` for an unlabelled frame.
+
+```powershell
+python -m pip install moderngl==5.13.0 Pillow==13.0.0
+python -m stone.movie hand_reach/outputs/transfer/rerun_ramp_chest_15b.npz replay.mp4 --source wbc --cam lead
+```
+
+Use `--frames 1 27.8 33` to save still frames. The renderer draws saved joint positions and sphere orientation, with no pose interpolation. Only camera motion is smoothed. The default replay speed is 1×. For plate forces add `--pads --audit results/checks/rerun_ramp_chest_15b.npz`.
+
+## Residual reinforcement learning
+
+PPO trains a single 50 Hz actor with all 29 joint outputs. The training scenes use MuJoCo Warp. Native replay uses a shell model with a 2 ms simulation step. The real-time whole-body feedback controller above is a separate comparator and can generate a prior. A transfer prior contains joint targets, nominal postures, velocities and contact targets at 20 ms intervals. At test time the reference does not write to the physics state after initialization. It supplies the timing of the transition.
+
+Training has been run using Python 3.11, PyTorch 2.11.0+cu128, NumPy 2.4.4, MuJoCo and MuJoCo Warp 4.1.0, and Warp 1.20.1. Install the matching GPU builds in a separate environment. With the assets set as above, this example trains on the 12° hand-to-chest reference on **one** visible CUDA GPU.
+
+```bash
+python -m stone.train --out runs/transfer12 --mode transfer --motion transfer12 --torso-mesh --matched \
+  --slope 12 --mass 30 --speed .2 --period .76 --moving .82 --mu .28 --body-mu .18 \
+  --pad-shape tile --pad-tau .018644495991675683 --sole-tau .006 --ball-tau .016 \
+  --shear-tau .15 --body-tau .018 --dt .002 --horizon 850 --load-weight 1.20 \
+  --contact-slip 5 --smooth .25 --scale .42 --risk .85 --sigma .185 --end-sigma .03 \
+  --drive 1.0 --epochs 3 --lr .00025 --minlr .000004 --maxlr .00059 --seed 301 --noise .0035 \
+  --worlds 2048 --mb 8192 --steps 98304000
+python -m stone.evaluate runs/transfer12/iter00750.pt --seconds 17 --dt .002 --shell --out results/handoff
+python -m stone.quality results/handoff.npz
+python -m stone.validate runs/transfer12/iter00750.pt results/tests/starts --threads 3 --n 65 \
+  --seed 995371 --seconds 17 --dt .002 --shell --goal 2.6 --ylim .1 --rollback .03
+```
+
+The trajectory screen checks duration, final displacement, lateral drift and rollback. A physical audit should always follow a passing screen. The nominal actor sees the simulated ball state. `--inputs robot` withholds ball observations and `--inputs inertial` additionally withholds global translation and base linear velocity. Both retain the clock and previews. `python -m stone.test_course --gpu 64` compares sensor loads and short dynamics between native and Warp backends on a fixed ramp. A CPU-only diagnostic can omit `--gpu 64`.
+
+Learned-policy checkpoints, videos, proprietary assets and machine-specific logs are excluded from this repository. A seed and a training recipe do not guarantee identical learned weights across hardware.
+
+## 中文入口
+
+[变坡手胸交接和同速对照](hand_reach/TRANSFER.md) · [上陡坡与消融](gait_seed/STEEP_RESULTS.md)
+
+九块曲面掌垫分别计算接触。报告中的二维承压比例按法向冲量加权，不能折算成真实皮肤接触面积。按步积分与重放可以发现不合理外力、关节超限或接触误差，但无法证明真机可靠性。

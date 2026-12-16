@@ -1,0 +1,47 @@
+"""An ablation must be paired in physics as well as in its nominal reference."""
+from dataclasses import replace
+import torch
+from .test_course import pair
+from .model import build
+from .engine import Single
+from .task import make_task
+
+def test():
+    torch.set_num_threads(1)
+    sc,task=pair('ramp16')
+    settings=[task,replace(task,motion='hands16'),replace(task,alternate='hands16')]
+    def create(t):
+        return make_task(Single(build(sc),sc.dt,True),sc,t)
+    a,b,mix=map(create,settings)
+    print('last causal tick',mix.choice_deadline,mix.choice_deadline*.02,flush=True)
+    assert 739<=mix.choice_deadline<750
+    for phase in (0.,.35,.42,.65,.78,.98):
+        for k,src in enumerate([a,b]):
+            mix.cfg.branch=k
+            mix.cfg.start_phase=src.cfg.start_phase=phase
+            mix.reset_all(True)
+            src.reset_all(True)
+            for env in (src,mix):
+                env.velocity_ema.fill_(.21)
+            assert torch.equal(src.observe(),mix.observe())
+            for t in range(3):
+                u=torch.cos(.2*t+torch.arange(29)[None])*.01
+                r0=src.step(u,reset=False)[0]
+                r1=mix.step(u,reset=False)[0]
+                assert torch.equal(r0,r1)
+                assert torch.equal(src.eng.qpos,mix.eng.qpos)
+                assert torch.equal(src.observe(),mix.observe())
+    mix.cfg.start_phase=.0
+    mix.reset_all(True)
+    mix.phase.fill_(mix.choice_deadline-1)
+    def snap():
+        return (mix.eng.qpos.clone(),mix.eng.qvel.clone(),mix.prev.clone(),mix.observe())
+    x=snap()
+    mix.choose(False)
+    assert all(torch.equal(u,v) for u,v in zip(x,snap()))
+    mix.phase.fill_(mix.choice_deadline+1)
+    try:mix.choose(True)
+    except ValueError:pass
+    else:raise AssertionError('late branch switch allowed')
+    print('Paired and single-reference commands, sensor signals and dynamics agree.')
+if __name__=='__main__':test()

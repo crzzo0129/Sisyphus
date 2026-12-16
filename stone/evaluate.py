@@ -21,6 +21,10 @@ def policy(fn):
         path=Path(__file__).with_name('cycle_'+saved['task']['motion']+'.json')
         if hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=saved['motion_sha256']:
             raise ValueError('Motion hash mismatch')
+    if saved.get('alternate_sha256'):
+        path=Path(__file__).with_name('cycle_'+saved['task']['alternate']+'.json')
+        if hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=saved['alternate_sha256']:
+            raise ValueError('Alternate motion hash mismatch')
     return saved,actor
 
 def export(saved,dest):
@@ -96,6 +100,7 @@ def main():
     ap.add_argument('--seconds',type=float,default=18.)
     ap.add_argument('--out')
     ap.add_argument('--export')
+    ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
     for k in ['slope','mass','dt']:
         ap.add_argument('--'+k,type=float)
@@ -119,6 +124,9 @@ def main():
             assert len(args.checkpoints)==1
             export(s,args.export)
         if args.seconds<=0: continue
+        if args.branch:
+            if not s['task'].get('alternate'):raise ValueError('No alternate')
+            s['task']['branch']=args.branch
         for phase in args.phase:
             out=args.out
             if out: assert len(args.phase)==len(args.checkpoints)==1
