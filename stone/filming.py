@@ -158,7 +158,9 @@ class Stage:
                 self.R=float(sz[0])
                 prog['radius'].value=self.R
                 add(circ(self.R,N=122),1,PALE,j)
-            elif name=='chest_pad':
+            elif name in ('left_guard','right_guard') and typ==mj.mjtGeom.mjGEOM_SPHERE:
+                add(circ(sz[0],N=40),5,TEAL,j)
+            elif name in ('chest_pad','back_guard'):
                 radius,half=sz[:2]
                 panel=circ(radius,half)
                 left=circ(radius,N=32)

@@ -11,7 +11,7 @@ from .pressure import label_map
 
 def pair(name):
     z=read(name)
-    cfg=Scene(head=False,torso_mesh=True,vest=True,matched=True,slope=12.,mass=30.,dt=.002,
+    cfg=Scene(head=z['meta']['head'],torso_mesh=True,vest=z['meta']['vest'],matched=True,slope=12.,mass=30.,dt=.002,
               hand_mu=.28,body_mu=.18,pad_shape='tile',compliance=.018644495991675683,
               sole_tau=.006,ball_tau=.016,shear_tau=.15,body_tau=.018,iterations=10,
               course=z['meta']['grade'])

@@ -31,6 +31,7 @@ def load(path):
             from .model import build,Scene
             m=build(Scene(**{**sc,'visual':True}))
         mode=meta.get('task',{}).get('mode','hands')
+        if mode=='transfer' and (meta.get('task',{}).get('branch')==1 or not sc.get('vest',True)):mode='hands'
     else:
         from brace.model import Case,build
         if 'case' in a.files:
@@ -73,7 +74,7 @@ def make_hud(w,h,scene,mode,speed,source,total,pads=None,brace_force=None):
     mats={'hands':'双掌交替','both':'双掌推行','chest':'上胸顶推','shoulder':'侧肩顶推','back':'背顶倒行','free':'自由策略','transfer':'手推转胸推'}
     mode_name=mats.get(mode,mode)
     speed_tag='1×' if speed==1 else f'{speed:g}×'
-    label={'wbc':'全身反馈控制','tvlqr':'轨迹跟踪控制','rl':'强化学习','test':'仿真复查'}.get(source,source)
+    label={'wbc':'全身反馈控制','tvlqr':'轨迹跟踪控制','rl':'强化学习','ppo':'残差强化学习','test':'仿真复查'}.get(source,source)
     def text(d,x,y,s,size,b=False,zh=False,col=white,anchor='lm'):
         d.text((p(x),p(y)),s,font=face(max(9,p(size)),b,zh),fill=col,anchor=anchor)
     def rect(d,x,y,X,Y,c):

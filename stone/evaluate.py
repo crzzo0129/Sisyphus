@@ -34,7 +34,7 @@ def export(saved,dest):
 
 @torch.inference_mode()
 def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt=None,
-            out=None,do_audit=False,noise=0.,seed=0,overrides=None):
+            out=None,do_audit=False,noise=0.,seed=0,overrides=None,shoulder_gate=None):
     scene=Scene(**saved['scene'])
     cfg=Task(**saved['task'])
     train_slope,train_mass=scene.slope,scene.mass
@@ -58,8 +58,13 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
         def record(d):
             states.append((d.time,d.qpos.copy(),d.qvel.copy(),d.ctrl.copy()))
         eng.callback=record
+    gate=None
+    if shoulder_gate is not None:
+        from .supervise import ShoulderWindow
+        gate=ShoulderWindow(env,shoulder_gate)
     hist=[]
     for step in range(cfg.horizon):
+        if gate:gate.observe(env)
         mu=actor(env.observe())
         rew,stop,to,info=env.step(mu,reset=False)
         hist.append(eng.d.qpos.copy())
@@ -73,6 +78,9 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
             distance_body_m=round(float(q[-1,0]-initial[0]),6),
             peak_rollback_m=round(float((np.maximum.accumulate(x)-x).max()),6),
             s3_time=float((np.argmax(x>=3)+1)*.02) if x.max()>=3 else None)
+    if gate:
+        row['shoulder_gate']=gate.summary()
+        if gate.choice:cfg.branch=gate.choice['branch']
     grade=None
     if sim.course:
         from .model import course_grade
@@ -100,6 +108,7 @@ def main():
     ap.add_argument('--seconds',type=float,default=18.)
     ap.add_argument('--out')
     ap.add_argument('--export')
+    ap.add_argument('--shoulder-gate',type=float)
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
     for k in ['slope','mass','dt']:
@@ -133,6 +142,6 @@ def main():
             overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
             if args.shell: overrides['collision']='shell'
             if args.pad_tau:overrides['compliance']=args.pad_tau
-            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides)
+            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate)
             print(json.dumps(result),flush=True)
 if __name__=='__main__':main()
