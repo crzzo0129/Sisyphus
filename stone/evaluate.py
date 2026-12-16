@@ -34,7 +34,7 @@ def export(saved,dest):
 
 @torch.inference_mode()
 def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt=None,
-            out=None,do_audit=False,noise=0.,seed=0,overrides=None,shoulder_gate=None,deck_gains=None,deck_start=70.4,deck_blend=.08):
+            out=None,do_audit=False,noise=0.,seed=0,overrides=None,shoulder_gate=None,deck_gains=None,deck_start=70.4,deck_blend=.08,knee_gain=0.,preview_N=0.):
     scene=Scene(**saved['scene'])
     cfg=Task(**saved['task'])
     train_slope,train_mass=scene.slope,scene.mass
@@ -53,6 +53,12 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
         if phase or not getattr(env,'summit',False):raise ValueError('deck control requires a summit from rest')
         deck=Deck(m,deck_gains,cfg.motion,deck_start,deck_blend)
         eng.target_filter=deck.command
+    guard=None
+    if knee_gain or preview_N:
+        from .reflex import Reflex
+        if deck_gains or not getattr(env,'summit',False):raise ValueError("Reflex requires one summit policy")
+        guard=Reflex(eng,sim,knee_gain,preview_N,cfg.reserve)
+        eng.target_filter=guard.command
     eng.d.qpos[36]+=dx
     rng=np.random.default_rng(seed)
     if noise:
@@ -86,6 +92,7 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
     if deck_gains:
         row['deck_control']=dict(start=deck_start,blend=deck_blend,
                                  gain_sha256=hashlib.sha256(Path(deck_gains).read_bytes()).hexdigest())
+    if guard:row['reflex']=guard.stats()
     if gate:
         row['shoulder_gate']=gate.summary()
         if gate.choice:cfg.branch=gate.choice['branch']
@@ -120,6 +127,8 @@ def main():
     ap.add_argument('--deck-gains')
     ap.add_argument('--deck-start',type=float,default=70.40)
     ap.add_argument('--deck-blend',type=float,default=.08)
+    ap.add_argument('--knee-gain',type=float,default=0.)
+    ap.add_argument('--preview-N',type=float,default=0.)
     ap.add_argument('--leg-odometry',action='store_true')
     ap.add_argument('--reserve',type=float)
     ap.add_argument('--single-ccd',action='store_true')
@@ -174,6 +183,6 @@ def main():
                 overrides['course']=dict(g,single_ccd=True)
             if args.shell: overrides['collision']='shell'
             if args.pad_tau:overrides['compliance']=args.pad_tau
-            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate,args.deck_gains,args.deck_start,args.deck_blend)
+            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate,args.deck_gains,args.deck_start,args.deck_blend,args.knee_gain,args.preview_N)
             print(json.dumps(result),flush=True)
 if __name__=='__main__':main()

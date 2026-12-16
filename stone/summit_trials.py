@@ -149,7 +149,8 @@ def toward_ok(rollback,lateral):
 
 @torch.inference_mode()
 def trial(item,inspect=None):
-    name,mass,resist,seed,reserve,single,branch,gate=item
+    name,mass,resist,seed,reserve,single,branch,gate,*opt=item
+    gain,minimum=opt or (0.,0.)
     record,net=actor_for(name)
     scene=Scene(**record['scene'])
     cfg=Task(**record['task'])
@@ -170,6 +171,11 @@ def trial(item,inspect=None):
         r.d.qpos[:]+=dq[1]
         r.d.qvel[:]+=dv[1]
     assert cfg.horizon==p.frames
+    guard=None
+    if gain or minimum:
+        from .reflex import Reflex
+        guard=Reflex(r,test,gain,minimum,cfg.reserve)
+        r.target_filter=guard.command
     sup=None
     if cfg.alternate:
         from .supervise import ShoulderWindow
@@ -188,6 +194,10 @@ def trial(item,inspect=None):
         planned=bool(trace[2][:,19].max()<2.)
         for k in ['chest_task','path','loaded','engaged','clean']:
             out[k]=out[k] and planned
+    if opt:
+        out.update(knee_gain=gain,preview_N=minimum,knee_samples=guard.hits if guard else 0,
+                   model_samples=len(guard.fixes) if guard else 0,
+                   model_misses=sum(row['after']<10. for row in guard.fixes) if guard else 0)
     decision=sup.summary() if sup else None
     q,v,F,tau=trace
     shoulder=tau[:,[15,16,17,22,23,24]]
@@ -211,11 +221,15 @@ def main():
     p.add_argument('--single',type=int,nargs='+',choices=[0,1],default=[0])
     p.add_argument('--branch',type=int,nargs='+',choices=[-1,0,1],default=[0])
     p.add_argument('--gate',type=float,default=.5)
+    p.add_argument('--knee-gain',type=float,nargs='+')
+    p.add_argument('--preview-N',type=float,nargs='+')
     p.add_argument('--threads',type=int,default=2)
     o=p.parse_args()
     assert all(z>0. for z in o.mass+o.rolling)
     o.out.parent.mkdir(parents=True,exist_ok=True)
     jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve,o.single,o.branch,[o.gate]))
+    if o.knee_gain or o.preview_N:
+        jobs=[base+extra for base in jobs for extra in product(o.knee_gain or [0.],o.preview_N or [0.])]
     meta=dict(cases=jobs,sha256=[sha256(Path(k).read_bytes()).hexdigest() for k in o.models],version=mj.__version__)
     j=o.out.with_suffix('.json')
     if j.exists():assert json.loads(j.read_text())==json.loads(json.dumps(meta))

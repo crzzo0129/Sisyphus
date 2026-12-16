@@ -77,6 +77,8 @@ class Recording(Single):
         self.va=np.empty((n*self.dec+1,m.nv))
     def step(self):
         d=self.d
+        if self.target_filter is not None:
+            d.ctrl[:]=self.target_filter(round(d.time/.02),d.qpos,d.qvel,d.ctrl)
         for k in range(self.dec):
             i=self.i
             self.qa[i]=d.qpos

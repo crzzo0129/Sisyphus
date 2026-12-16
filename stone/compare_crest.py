@@ -11,7 +11,7 @@ from .filming import Stage
 class Twin:
     scale=1.
     fps=50
-    def __init__(self,p,h,start=12.,stop=32.,rate=1):
+    def __init__(self,p,h,start=12.,stop=32.,rate=1,report=None):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'gait_seed'/'crest'))
         from summit import Summit,Hill
         assert rate in [1,2,5]
@@ -48,12 +48,19 @@ class Twin:
         # The plotted peak is across all 500 Hz samples in the PRECEDING
         # gait period, not just the currently visible frame.
         self.peaks=np.zeros((2,len(self.t),2))
+        metrics=json.loads(report.read_text(encoding='utf8')) if report else None
         for j,z in enumerate([a,b]):
             for i,idx in enumerate(([15,16,17,22,23,24],list(range(12)))):
                 arr=np.max(abs(z['tau'][:,idx]),axis=1)
                 self.peaks[j,:,i]=np.lib.stride_tricks.sliding_window_view(arr,380)[self.k-379].max(1)
                 peak=arr[9890:12550].max()
-                assert abs(peak-((23.5,70.83),(14.03,102.52))[j][i])<.01,peak
+                if metrics:
+                    row=metrics[('control','relay')[j]]
+                    assert row['qhash']==json.loads(str(z['meta']))['qhash']
+                    assert (row['start_s'],row['stop_exclusive_s'])==(19.78,25.10)
+                    exp=row['joint_metrics'][('shoulders','legs')[i]]['peak_abs_Nm']
+                    np.testing.assert_allclose(peak,exp,atol=1.e-7)
+                else:assert abs(peak-((23.5,70.83),(14.03,102.52))[j][i])<.01,peak
         self.chart=Image.new('RGB',(1920,1080),INK)
         D=ImageDraw.Draw(self.chart)
         text(D,35,42,'西西弗斯     /     17° 陡坡    ·    30 kg',30,WHITE,True)
@@ -90,8 +97,9 @@ if __name__=='__main__':
     p.add_argument('out',type=Path)
     p.add_argument('--slow',type=int,default=1)
     p.add_argument('--frames',type=float,nargs='+')
+    p.add_argument('--report',type=Path)
     o=p.parse_args()
-    film=Twin(o.hands,o.chest,rate=o.slow)
+    film=Twin(o.hands,o.chest,rate=o.slow,report=o.report)
     if o.frames:
         for t in o.frames:
             k=int(np.argmin(abs(film.t-t)))

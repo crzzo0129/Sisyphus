@@ -6,10 +6,14 @@ from .model import build
 from .engine import Single
 from .task import make_task
 
-def test(summit=False):
+def test(summit=False,gentle=False):
     torch.set_num_threads(1)
     sc,task=pair('relay17' if summit else 'ramp16')
     alternate='summit_palm17' if summit else 'hands16'
+    if gentle:
+        assert summit
+        sc,task=pair('soft17')
+        alternate='softPalm'
     if summit:task=replace(task,landing=.75,reserve=.035,mobility=1.35)
     settings=[task,replace(task,motion=alternate),replace(task,alternate=alternate)]
     def create(t):
@@ -49,3 +53,4 @@ def test(summit=False):
 if __name__=='__main__':
     test()
     test(True)
+    test(True,True)
