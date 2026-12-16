@@ -19,7 +19,16 @@ def draw(cfg,n,slope_span,mass_span,seed):
     slopes[0],masses[0]=cfg.slope,cfg.mass
     return slopes,masses
 
-def clone_fields(m,slopes,masses):
+def resistance(cfg,n,span_mm,seed):
+    """Stratified rolling-friction length in metres, fixed per world."""
+    d=.001*span_mm
+    if not 0.<d<cfg.rolling:raise ValueError("Roll length must stay positive")
+    rng=np.random.default_rng(seed)
+    r=cfg.rolling+d*(2.*(rng.permutation(n)+rng.random(n))/n-1.)
+    r[0]=cfg.rolling
+    return r
+
+def clone_fields(m,slopes,masses,rolling=None):
     g=np.radians(slopes)
     gravity=-9.81*np.stack([np.sin(g),np.zeros_like(g),np.cos(g)],axis=-1)
     b=m.body('boulder').id
@@ -36,19 +45,34 @@ def clone_fields(m,slopes,masses):
         if key=='body_subtreemass':
             x[:,0]+=masses-m.body_mass[b]
         out[key]=x
+    if rolling is not None:
+        # In this model the only 6-D contact pairs are sphere vs each
+        # segment of static ground, including all Warp training facets.
+        ids=np.flatnonzero(m.pair_dim==6)
+        ball=m.geom('stone').id
+        assert len(ids)>0 and len(rolling)==len(masses)
+        for j in ids:
+            a,b=m.pair_geom1[j],m.pair_geom2[j]
+            ground=b if a==ball else a
+            assert ball in (a,b) and m.geom_bodyid[ground]==0
+            assert m.geom(ground).name=='floor' or m.geom(ground).name.startswith('grade_')
+        x=np.broadcast_to(m.pair_friction,(len(rolling),m.npair,5)).copy()
+        x[:,ids,3:5]=rolling[:,None,None]
+        out['pair_friction']=x
     return out
 
 def assign(eng,domain):
     """Install arrays before recording the CUDA graph."""
     wp,wm=eng.wp,eng.wm
-    slopes,masses=domain
+    slopes,masses,*extra=domain
     assert len(slopes)==eng.n==len(masses)
-    for name,a in clone_fields(eng.m,slopes,masses).items():
+    for name,a in clone_fields(eng.m,slopes,masses,*extra).items():
         dst=wm.opt if name=='gravity' else wm
         old=getattr(dst,name)
         array=wp.array(np.ascontiguousarray(a,np.float32),dtype=old.dtype,device=old.device)
         assert array.shape==(eng.n,)+old.shape[1:],(name,array.shape,old.shape)
         setattr(dst,name,array)
+    if extra:print('DOMAINS rolling (m)',extra[0].min(),extra[0].max(),flush=True)
     print('DOMAINS slope',slopes.min(),slopes.max(),'mass',masses.min(),masses.max(),flush=True)
 
 def check():
@@ -56,9 +80,10 @@ def check():
     cfg=Scene(slope=13.,mass=31.)
     m=build(cfg)
     slopes,masses=draw(cfg,13,4,8,644)
-    values=clone_fields(m,slopes,masses)
+    rolling=resistance(cfg,13,3.,648)
+    values=clone_fields(m,slopes,masses,rolling)
     for i,(s,w) in enumerate(zip(slopes,masses)):
-        target=build(replace(cfg,slope=s,mass=w))
+        target=build(replace(cfg,slope=s,mass=w,rolling=rolling[i]))
         for name,field in values.items():
             ref=target.opt.gravity if name=='gravity' else getattr(target,name)
             np.testing.assert_allclose(ref,field[i],rtol=5.e-10,atol=5.e-10)

@@ -300,6 +300,16 @@ class Transfer:
             feet=f[:,:,22:24].sum(-1).amin(1)
             support=self.cfg.assurance*(.68*((low-10.)/14.).clamp(0.,1.)
                      -1.8*((18.-low)/18.).clamp(0.,1.)-.65*((60.-feet)/60.).clamp(0.,1.))
+        if self.cfg.handover:
+            # Concentrate pressure redistribution on the planned vest interval.
+            # Keep the hands active, penalize support loss at every substep.
+            active=((expected[:,2]-8.)/24.).clamp(0.,1.)
+            fraction=ratio[:,2]
+            shape=torch.exp(-19.*(fraction-.635).square())
+            low_chest=((28.-mean[:,2])/28.).clamp(0.,1.)
+            absent=((12.-palm.sum(-1).mean(1))/12.).clamp(0.,1.)
+            drop=((19.-load.amin(1))/19.).clamp(0.,1.)
+            support+=self.cfg.handover*(active*(1.3*shape-.85*low_chest-.48*absent)-.84*drop)
         if self.cfg.mobility and self.summit:
             # At least one hand should still carry load in the inclination phase.
             # A heel strike must not leave the other foot unloaded too early.
