@@ -149,11 +149,13 @@ def toward_ok(rollback,lateral):
 
 @torch.inference_mode()
 def trial(item):
-    name,mass,resist,seed,reserve,single=item
+    name,mass,resist,seed,reserve,single,branch,gate=item
     record,net=actor_for(name)
     scene=Scene(**record['scene'])
     cfg=Task(**record['task'])
     if reserve is not None:cfg.reserve=reserve
+    if branch and not cfg.alternate:raise ValueError("Need a paired policy")
+    cfg.branch=max(0,branch)
     assert scene.course.get('kind')=='arc_crest' and 'warp_training' not in scene.course
     s=profile_for(scene.course)
     test=replace(scene,mass=mass,rolling=.001*resist,dt=.002,collision='shell',sole_tau=.006,ball_tau=.016)
@@ -168,11 +170,28 @@ def trial(item):
         r.d.qpos[:]+=dq[1]
         r.d.qvel[:]+=dv[1]
     assert cfg.horizon==p.frames
+    sup=None
+    if cfg.alternate:
+        from .supervise import ShoulderWindow
+        sup=ShoulderWindow(p,gate)
     for t in range(cfg.horizon):
+        if sup:sup.observe(p,change=branch==-1)
         _,stop,end,_=p.step(net(p.observe()),reset=False)
         if stop.item():break
     done=bool(end.item() and t+1==cfg.horizon)
-    out=metrics(m,s,*r.finish(),test.dt,done,test.vest and bool((p.loads[:p.frames,2]>10.).any()))
+    base=int(p.offset.item())
+    relay=test.vest and bool((p.loads[base:base+p.frames,2]>10.).any())
+    trace=r.finish()
+    out=metrics(m,s,*trace,test.dt,done,relay)
+    if test.vest and not relay:
+        planned=bool(trace[2][:,19].max()<2.)
+        for k in ['chest_task','path','loaded','engaged','clean']:
+            out[k]=out[k] and planned
+    decision=sup.summary() if sup else None
+    q,v,F,tau=trace
+    shoulder=tau[:,[15,16,17,22,23,24]]
+    out.update(branch=branch,selected=int(base>0),shoulder_rms=decision['max_fraction'] if decision else None,
+               shoulder_peak=float(abs(shoulder).max()),shoulder_total=float((shoulder**2).sum()*test.dt))
     out.update(normal_L=g.max_error[0],normal_R=g.max_error[1],normal_ball=g.max_error[2],
                bad_ms=round(1000.*test.dt*g.frames,3),bad_peak=g.peak,bad_impulse=g.impulse,
                curved_impulse=g.total,pass_normals=bool(g.max_error.max()<2.),
@@ -189,11 +208,13 @@ def main():
     p.add_argument('--reserve',type=float,nargs='+',default=[None])
     p.add_argument('--seeds',type=int,nargs='+',default=[0])
     p.add_argument('--single',type=int,nargs='+',choices=[0,1],default=[0])
+    p.add_argument('--branch',type=int,nargs='+',choices=[-1,0,1],default=[0])
+    p.add_argument('--gate',type=float,default=.5)
     p.add_argument('--threads',type=int,default=2)
     o=p.parse_args()
     assert all(z>0. for z in o.mass+o.rolling)
     o.out.parent.mkdir(parents=True,exist_ok=True)
-    jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve,o.single))
+    jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve,o.single,o.branch,[o.gate]))
     meta=dict(cases=jobs,sha256=[sha256(Path(k).read_bytes()).hexdigest() for k in o.models],version=mj.__version__)
     j=o.out.with_suffix('.json')
     if j.exists():assert json.loads(j.read_text())==json.loads(json.dumps(meta))

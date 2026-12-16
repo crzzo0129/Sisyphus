@@ -6,15 +6,17 @@ from .model import build
 from .engine import Single
 from .task import make_task
 
-def test():
+def test(summit=False):
     torch.set_num_threads(1)
-    sc,task=pair('ramp16')
-    settings=[task,replace(task,motion='hands16'),replace(task,alternate='hands16')]
+    sc,task=pair('relay17' if summit else 'ramp16')
+    alternate='summit_palm17' if summit else 'hands16'
+    if summit:task=replace(task,landing=.75,reserve=.035,mobility=1.35)
+    settings=[task,replace(task,motion=alternate),replace(task,alternate=alternate)]
     def create(t):
         return make_task(Single(build(sc),sc.dt,True),sc,t)
     a,b,mix=map(create,settings)
     print('last causal tick',mix.choice_deadline,mix.choice_deadline*.02,flush=True)
-    assert 739<=mix.choice_deadline<750
+    assert (mix.choice_deadline==763 if summit else 739<=mix.choice_deadline<750)
     for phase in (0.,.35,.42,.65,.78,.98):
         for k,src in enumerate([a,b]):
             mix.cfg.branch=k
@@ -44,4 +46,6 @@ def test():
     except ValueError:pass
     else:raise AssertionError('late branch switch allowed')
     print('Paired and single-reference commands, sensor signals and dynamics agree.')
-if __name__=='__main__':test()
+if __name__=='__main__':
+    test()
+    test(True)
