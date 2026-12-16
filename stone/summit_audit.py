@@ -61,7 +61,12 @@ def replay(path):
     err=np.zeros((n,2))
     forces=np.zeros((n,2,9))
     with_vest=bool(scene.get('vest'))
-    relay=with_vest and (meta['task']['motion']=='relay17' and meta['task'].get('branch',0)==0)
+    relay=False
+    if with_vest:
+        from .motion import read
+        task=meta['task']
+        selected=task['alternate'] if task.get('branch',0) else task['motion']
+        relay=bool(np.max(np.asarray(read(selected)['loads'])[:,2])>10.)
     chest=m.geom('chest_pad').id if with_vest else -1
     chest_N=np.zeros(n)
     wrench=np.zeros((n,5,6))

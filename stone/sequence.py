@@ -44,6 +44,12 @@ class Transfer:
             self.relax=int(np.flatnonzero(force[:,:2].sum(1)>2.)[-1])+1
             if not self.relax<=self.both<self.frames-120:raise ValueError('No settling interval')
             self.up=self.arr(-m.opt.gravity/9.81)
+            if cfg.exchange:
+                brace=np.flatnonzero(force[:,2]>10.)
+                if not len(brace):raise ValueError("Missing vest interval")
+                self.engage=int(brace[0])
+                self.exit=int(brace[-1])
+                assert 125<self.engage<self.exit<self.relax-175
             print('Stance curriculum',self.both*.02,'s, release',self.relax*.02,'s',flush=True)
         self.last=self.frames-1
         if cfg.landing:
@@ -136,7 +142,15 @@ class Transfer:
                 # Guarantee a substantial number of last-step transitions during
                 # learning. Full native tests launch only from frame zero.
                 landing=torch.randint(self.relax-275,self.both+90,(self.n,),device=self.device)
-                i=torch.where(torch.rand(self.n,device=self.device)<.44,landing,i)
+                u=torch.rand(self.n,device=self.device)
+                if self.cfg.exchange:
+                    # Shortened starts for training only. Balance samples around
+                    # both ends of the nominal brace, not only the final stance.
+                    shift=torch.randint(-118,46,(self.n,),device=self.device)
+                    i=torch.where(u<.29,landing,i)
+                    i=torch.where((u>=.29)&(u<.44),self.engage+shift,i)
+                    i=torch.where((u>=.44)&(u<.67),self.exit+shift,i)
+                else:i=torch.where(u<.44,landing,i)
             i=torch.where(moving,i,0)
         self.phase=torch.where(done,i,self.phase)
         if self.cfg.alternate:
@@ -313,6 +327,15 @@ class Transfer:
             absent=((12.-palm.sum(-1).mean(1))/12.).clamp(0.,1.)
             drop=((19.-load.amin(1))/19.).clamp(0.,1.)
             support+=self.cfg.handover*(active*(1.3*shape-.85*low_chest-.48*absent)-.84*drop)
+        if self.cfg.exchange:
+            # Penalize weak peaks as well as missed contact at any one of the
+            # ten solver steps. Weight by reference, so release remains free.
+            need=((target-9.)/23.).clamp(0.,1.)
+            low=((31.-load.amin(1))/23.).clamp(0.,1.35)
+            ripple=(load.amax(1)-load.amin(1)-34.).clamp(0.,160.)/55.
+            span=(self.phase-self.exit).abs()
+            near=((span<115)|((self.phase-self.engage).abs()<85)).float()
+            support-=self.cfg.exchange*need*((1.25+1.6*near)*low.square()+.28*ripple.square())
         if self.cfg.mobility and self.summit:
             # At least one hand should still carry load in the inclination phase.
             # A heel strike must not leave the other foot unloaded too early.
@@ -395,6 +418,14 @@ class Transfer:
                         .77*norm2(((.193-knees)*16.).clamp(0.,1.2)))
             penalty+=cfg.mobility*(margin_cost(q[:,7:36])+
                          .65*margin_cost(q[:,7:36]+.012*v[:,6:35]))
+        if cfg.exchange:
+            # Constant-velocity preview is a loss only. Keep a reserve before
+            # the knee straightens during the switch back to the palms.
+            knees=q[:,10:17:6]
+            rates=v[:,9:16:6]
+            clearance=knees+.027*rates.clamp(max=0.)
+            h=((.226-clearance)*13.).clamp(0.,1.65)
+            penalty+=cfg.exchange*(1.43*norm2(h))
         if cfg.assurance:
             stop=(self.phase>=self.frames-36).float()
             fast=norm2(v[:,35:38]).clamp(max=.015)

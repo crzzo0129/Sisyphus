@@ -148,7 +148,7 @@ def toward_ok(rollback,lateral):
     return rollback<.02 and lateral<.1
 
 @torch.inference_mode()
-def trial(item):
+def trial(item,inspect=None):
     name,mass,resist,seed,reserve,single,branch,gate=item
     record,net=actor_for(name)
     scene=Scene(**record['scene'])
@@ -182,6 +182,7 @@ def trial(item):
     base=int(p.offset.item())
     relay=test.vest and bool((p.loads[base:base+p.frames,2]>10.).any())
     trace=r.finish()
+    if inspect is not None:inspect(m,test,cfg,*trace)
     out=metrics(m,s,*trace,test.dt,done,relay)
     if test.vest and not relay:
         planned=bool(trace[2][:,19].max()<2.)

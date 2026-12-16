@@ -44,6 +44,7 @@ class Task:
     mobility: float=0.
     landing: float=0.
     handover: float=0.
+    exchange: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
