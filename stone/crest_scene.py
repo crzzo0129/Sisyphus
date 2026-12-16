@@ -26,11 +26,17 @@ def extract(filename,name):
     q=z['qpos'].copy()
     q[:,39:43]=[1,0,0,0]
     assert np.max(abs(z['qvel'][0]))==0.
-    loads=np.c_[z['pressure_N'].sum(2),np.zeros(len(q)),z['ground_N'][:,:2]]
+    relay='chest_normal_N' in z.files
+    if relay:
+        assert 'chest_N' in a and tree.find(".//geom[@name='chest_pad']") is not None
+        assert tree.find(".//geom[@mesh='head_link']") is None
+        assert np.allclose(z['chest_normal_N'],a['chest_N'][:10*len(q)].reshape(-1,10).mean(1))
+    chest=z['chest_normal_N'] if relay else np.zeros(len(q))
+    loads=np.c_[z['pressure_N'].sum(2),chest,z['ground_N'][:,:2]]
     course=dict(kind='arc_crest',initial_deg=specs['hill']['initial_deg'],shapes=geoms,hill=meta['hill'])
     desc=dict(mode='transfer',task='summit',slope=meta['scene']['slope'],mass=meta['scene']['mass'],
-              head=True,vest=False,period=specs['period_s'],seconds=.02*len(q),teacher_hz=500,ctrl_hz=50,
-              grade=course,qpos_sha256=meta['qhash'],deck_s=proof['ball_first_on_deck_s'])
+              head=not relay,vest=relay,period=specs['period_s'],seconds=.02*len(q),teacher_hz=500,ctrl_hz=50,
+              grade=course,qpos_sha256=meta['qhash'],deck_s=proof['plateau_time_s' if relay else 'ball_first_on_deck_s'])
     target=Path(__file__).with_name('cycle_'+name+'.json')
     obj=dict(meta=desc,q=q.round(8).tolist(),v=z['qvel'].round(7).tolist(),
              u=z['ctrl_mean'].round(7).tolist(),loads=loads.round(5).tolist())
@@ -97,6 +103,10 @@ def build(cfg):
             contact.append(obj)
     root.find('option').attrib.update(ccd_tolerance=str(grade['hill']['ccd']),ccd_iterations='100')
     m=dims(mj.MjModel.from_xml_string(ET.tostring(root,encoding='unicode')))
+    if grade.get('single_ccd',False):
+        if grade.get('warp_training'):raise ValueError('Native summit check only')
+        # Native solver ablation. Retain the cylinder, all pairs and foot sizes.
+        m.opt.disableflags|=int(mj.mjtDisableBit.mjDSBL_MULTICCD)
     if grade.get("warp_training"):
         m.opt.disableflags|=int(mj.mjtDisableBit.mjDSBL_NATIVECCD)
     assert m.neq==0 and not any(m.body_mocapid>=0)

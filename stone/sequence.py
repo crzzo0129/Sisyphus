@@ -46,6 +46,10 @@ class Transfer:
             self.up=self.arr(-m.opt.gravity/9.81)
             print('Stance curriculum',self.both*.02,'s, release',self.relax*.02,'s',flush=True)
         self.last=self.frames-1
+        if cfg.landing:
+            bodies=[int(m.geom(side+'_foot').bodyid[0]) for side in ('left','right')]
+            self.ankles=torch.as_tensor(bodies,device=dev,dtype=torch.long)
+            assert all(m.geom(side+'_foot').quat[0]==1. for side in ('left','right'))
         self.offset=torch.zeros(n,device=dev,dtype=torch.long)
         self.choice_deadline=0
         if cfg.alternate:
@@ -301,14 +305,30 @@ class Transfer:
             # A heel strike must not leave the other foot unloaded too early.
             peak_hand=palm.amax(2).amin(1)
             strong_foot=f[:,:,22:24].sum(-1).amin(1)
-            support-=self.cfg.mobility*(.34*((18.-peak_hand)/18.).clamp(0.,1.)*(target>30.).float()
+            support-=self.cfg.mobility*(.34*((18.-peak_hand)/18.).clamp(0.,1.)*((target>30.) & (expected[:,2]<4.)).float()
                                        +.23*((50.-strong_foot)/50.).clamp(0.,1.))
+        if self.cfg.landing:
+            # On these courses the cross-slope normal is identically zero.
+            # Read the final pre-integration sole pose of each 20 ms window.
+            if self.eng.cuda:
+                w,x,y,z=self.eng.xquat[:,self.ankles].unbind(-1)
+                tilt=2.*(y*z-w*x)
+            else:tilt=self.eng.xmat[:,self.ankles,1,2].float()
+            support_now=f[:,:,22:24].amax(1)
+            expected_next=self.loads[self.offset_of((self.phase+3).clamp(max=self.last)),3:5]
+            near=torch.maximum(support_now,expected_next).clamp(0.,48.)/48.
+            lean=((tilt.abs()-.012)*36.).clamp(0.,2.)
+            peak_foot=f[:,:,22:24].sum(-1).amax(1)
+            impulse=((peak_foot-440.)/175.).clamp(0.,2.5)
+            low=((55.-f[:,:,22:24].sum(-1).amin(1))/55.).clamp(0.,1.)
+            landing=.62*(near*lean.square()).sum(1)+.48*impulse.square()+.32*low
         if self.summit:
             # Release is the goal once the ball coasts on the deck. A policy
             # must never be paid for chasing the ball with force at this point.
             free=(target<2.).float()
             sustain=sustain*(1.-free)
             support=support*(1.-free)-free*(load.amax(1)/22.).clamp(max=3.)
+        if self.cfg.landing:support-=self.cfg.landing*landing
         return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()+support
                 -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
 

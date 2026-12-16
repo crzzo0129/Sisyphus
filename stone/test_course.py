@@ -25,6 +25,7 @@ def check(name='ramp16',n=0):
         from .crest_scene import training_facets
         cfg=training_facets(cfg)
         print('Both engines use the training ground for this check',cfg.course['warp_training'])
+    if cfg.course.get('kind')=='arc_crest':task.landing=1.
     cpu=Single(build(cfg),cfg.dt,True)
     labels=label_map(cpu.m)
     crest=cfg.course.get('kind')=='arc_crest'
@@ -55,7 +56,9 @@ def check(name='ramp16',n=0):
     if n:
         gpu=Engine(cfg,n,'cuda',pressure=True)
         b=make_task(gpu,cfg,task)
-    for phase in (0.,.24,.45,.53,.61,.76,.85,.96):
+    probes=[0.,.24,.45,.53,.61,.76,.85,.96]
+    if cfg.vest and crest:probes.extend([.215,.229,.261,.294,.315,.331,.349])
+    for phase in probes:
         task.start_phase=phase
         a.reset_all(True)
         r1=a.step(torch.zeros(1,29),False)[0]

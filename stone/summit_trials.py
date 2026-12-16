@@ -3,7 +3,7 @@
 Run one policy from time zero to the full horizon. Use a 500 Hz screen
 before the costlier independent force, geometry and work audit.
 """
-from .screen import Recording,actor_for,setup
+from .screen import Meter,Recording,actor_for,setup
 from .model import build,Scene
 from .hill import profile_for
 from .task import make_task,Task
@@ -17,7 +17,47 @@ import torch
 import numpy as np
 import mujoco as mj
 
-def metrics(m,s,q,v,f,tau,dt,done):
+class CrestMeter(Meter):
+    """Record error of the loaded normals on the actual circular cylinder."""
+    def __init__(self,m,dec,s):
+        super().__init__(m,dec)
+        k=np.flatnonzero((m.geom_bodyid==0)&(m.geom_type==mj.mjtGeom.mjGEOM_CYLINDER))
+        assert len(k)==1
+        self.cylinder=int(k[0])
+        self.center=s.center
+        self.floor={m.geom('left_foot').id:0,m.geom('right_foot').id:1,m.geom('stone').id:2}
+        self.max_error=np.zeros(3)
+        self.frames=0
+        self.peak=0.
+        self.impulse=0.
+        self.total=0.
+        self.dt=m.opt.timestep
+    def observe(self,d,k,store):
+        super().observe(d,k,store)
+        if d.qpos[36]<self.center[0]-2.:return
+        bad=False
+        for c in d.contact:
+            if c.efc_address<0:continue
+            if c.geom1==self.cylinder:obj=c.geom2;sign=1.
+            elif c.geom2==self.cylinder:obj=c.geom1;sign=-1.
+            else:continue
+            if obj not in self.floor:continue
+            j=self.floor[obj]
+            f=d.efc_force[c.efc_address]
+            if f<1.e-8:continue
+            p=c.pos-self.center
+            p[1]=0.
+            cos=sign*(p@c.frame[:3])/np.linalg.norm(p)
+            error=np.degrees(np.arccos(min(1.,max(-1.,cos))))
+            self.max_error[j]=max(self.max_error[j],error)
+            self.total+=self.dt*f
+            if error>2.:
+                bad=True
+                self.peak=max(f,self.peak)
+                self.impulse+=self.dt*f
+        if bad:self.frames+=1
+
+def metrics(m,s,q,v,f,tau,dt,done,relay=False):
     tail=round(1./dt)
     n=len(f)
     assert len(q)==len(v)==n+1 and len(tau)==n
@@ -37,7 +77,7 @@ def metrics(m,s,q,v,f,tau,dt,done):
     support=f[:,22:24]
     feet=support.sum(1)
     pad=f[:,:18].reshape(n,2,9).sum(2)
-    hands=pad.max(1)
+    hands=pad.sum(1)+f[:,19] if relay else pad.max(1)
     loaded=np.flatnonzero(hands>1.)
     letgo=round((1+loaded[-1])*dt,4) if len(loaded) else None
     start=int(loaded[-1])+1 if len(loaded) else n
@@ -71,17 +111,30 @@ def metrics(m,s,q,v,f,tau,dt,done):
     idx=ratio.argmax()
     hit_t,hit_j=np.unravel_index(idx,ratio.shape)
     sat_ms=round(1000.*dt*np.sum(ratio.max(1)>=.9999),3)
-    all_other=f[:,[18,19,20,21,28,29]].sum(1)
+    all_other=f[:,[18,20,21,28,29,30] if relay else [18,19,20,21,28,29]].sum(1)
+    active=f[:,19]>10.
+    chest_s=float(dt*active.sum())
+    chest_share=float(f[:,19].sum()/max(1.,hands.sum()))
+    chest_task=True
+    if relay:
+        ix=np.where(active)[0]
+        chest_task=False
+        if len(ix):
+            part=slice(int(ix[0]),int(ix[-1])+1)
+            chest_share=float(f[part,19].sum()/max(1.,hands[part].sum()))
+            chest_task=bool(chest_s>=4. and chest_share>=.50 and
+                       np.max(pad[:ix[0]],initial=0.)>=30. and np.max(pad[ix[-1]+1:],initial=0.)>=30.)
     work=float(dt*np.maximum(tau*.5*(v[:-1,6:35]+v[1:,6:35]),0.).sum())
     stable=bool(done and station[-1]>.72 and rear>.1 and ball<.005 and body<.005 and spin<.015 and
                 hands[-tail:].max()<1. and support[-tail:].min()>20.)
-    path_ok=bool(stable and toward_ok(towards,lateral) and joint_min>0. and knee>.15 and
+    path_ok=bool(stable and chest_task and toward_ok(towards,lateral) and joint_min>0. and knee>.15 and
                 all_other.max()<1.e-5 and f[:,27].min()>10. and feet.min()>10.)
     strict=bool(path_ok and slope.any() and hands[slope].min()>=10.)
     engaged=bool(path_ok and locked.any() and hands[locked].min()>=10. and catch*dt<=.05)
     return dict(seconds=round(n*dt,5),horizon=bool(done),deck_s=ball_on,rise_m=rise,
            beyond_m=float(station[-1]),sole_beyond_m=float(rear),release_s=letgo,coast_m=after,
            rollback_horizontal_m=towards,lateral_m=lateral,min_joint_gap_rad=joint_min,knee_min_rad=knee,
+           chest_s=chest_s,chest_share=chest_share,chest_task=chest_task,sole_peak_N=float(feet.max()),
            sole_min_N=float(feet.min()),sole_each_tail_min_N=float(support[-tail:].min()),ball_min_N=float(f[:,27].min()),
            other_peak_N=float(all_other.max()),hand_first_ms=round(catch*dt*1000.,3),
            hand_min_N=float(hands[slope].min()),hand_under10_ms=round(dt*1000.*np.sum((hands<10.)&slope),3),
@@ -96,7 +149,7 @@ def toward_ok(rollback,lateral):
 
 @torch.inference_mode()
 def trial(item):
-    name,mass,resist,seed,reserve=item
+    name,mass,resist,seed,reserve,single=item
     record,net=actor_for(name)
     scene=Scene(**record['scene'])
     cfg=Task(**record['task'])
@@ -104,8 +157,10 @@ def trial(item):
     assert scene.course.get('kind')=='arc_crest' and 'warp_training' not in scene.course
     s=profile_for(scene.course)
     test=replace(scene,mass=mass,rolling=.001*resist,dt=.002,collision='shell',sole_tau=.006,ball_tau=.016)
+    if single:test=replace(test,course=dict(test.course,single_ccd=True))
     m=build(test)
     r=Recording(m,test.dt,cfg.horizon)
+    g=r.gauge=CrestMeter(m,r.dec,s)
     p=make_task(r,scene,cfg)
     p.reset_all(True)
     if seed>0:
@@ -117,9 +172,13 @@ def trial(item):
         _,stop,end,_=p.step(net(p.observe()),reset=False)
         if stop.item():break
     done=bool(end.item() and t+1==cfg.horizon)
-    out=metrics(m,s,*r.finish(),test.dt,done)
+    out=metrics(m,s,*r.finish(),test.dt,done,test.vest and bool((p.loads[:p.frames,2]>10.).any()))
+    out.update(normal_L=g.max_error[0],normal_R=g.max_error[1],normal_ball=g.max_error[2],
+               bad_ms=round(1000.*test.dt*g.frames,3),bad_peak=g.peak,bad_impulse=g.impulse,
+               curved_impulse=g.total,pass_normals=bool(g.max_error.max()<2.),
+               passed=bool(out['clean'] and g.max_error.max()<2.))
     return dict(checkpoint=Path(name).stem,steps=record['steps'],motion=cfg.motion,mass=mass,
-                rolling_mm=resist,seed=seed,reserve=cfg.reserve,**out)
+                rolling_mm=resist,seed=seed,reserve=cfg.reserve,single=single,**out)
 
 def main():
     p=argparse.ArgumentParser()
@@ -129,11 +188,12 @@ def main():
     p.add_argument('--rolling',type=float,nargs='+',default=[13.,15.,17.])
     p.add_argument('--reserve',type=float,nargs='+',default=[None])
     p.add_argument('--seeds',type=int,nargs='+',default=[0])
+    p.add_argument('--single',type=int,nargs='+',choices=[0,1],default=[0])
     p.add_argument('--threads',type=int,default=2)
     o=p.parse_args()
     assert all(z>0. for z in o.mass+o.rolling)
     o.out.parent.mkdir(parents=True,exist_ok=True)
-    jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve))
+    jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve,o.single))
     meta=dict(cases=jobs,sha256=[sha256(Path(k).read_bytes()).hexdigest() for k in o.models],version=mj.__version__)
     j=o.out.with_suffix('.json')
     if j.exists():assert json.loads(j.read_text())==json.loads(json.dumps(meta))
@@ -147,5 +207,5 @@ def main():
                 w.writeheader()
             w.writerow(z)
             f.flush()
-            print(i+1,len(jobs),z['checkpoint'],z['seconds'],z['stable'],z['loaded'],z['sat_ms'],flush=True)
+            print(i+1,len(jobs),z['checkpoint'],z['seconds'],z['stable'],z['loaded'],z['sat_ms'],z['bad_ms'],z['passed'],flush=True)
 if __name__=='__main__':main()

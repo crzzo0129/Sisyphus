@@ -27,6 +27,7 @@ class Climb:
         q=a['qpos']
         self.learned='rollout' in meta
         self.finish=None
+        self.relay=('chest_N' in a.files) or bool(self.learned and meta['scene'].get('vest'))
         if self.learned:
             from .model import build,Scene as StoneScene
             from types import SimpleNamespace
@@ -37,14 +38,20 @@ class Climb:
             self.scene=SimpleNamespace(slope=model.slope,R=model.radius,mass=model.mass,dt=model.dt)
             self.m=m=build(model)
             chk=p.parent/'checks'/p.name
-            press=np.load(chk)['pad']
+            measured=np.load(chk)
+            press=measured['pad']
+            if self.relay:chest=measured['brace']
             verify=json.loads(chk.with_suffix('.json').read_text())
             assert len(q)==verify['n']==len(press) and max(verify['max_replay_error'])<1.e-7
         else:
             assert hashlib.sha256(q.tobytes()).hexdigest()==meta['qhash']
             surf=self.surf=Summit(Hill(**meta['hill']))
             self.scene=Scene(**meta['scene'])
-            self.m=m=make(surf,self.scene)
+            if self.relay:
+                self.m=m=mj.MjModel.from_xml_path(str(p.with_name(p.stem+'_scene.xml')))
+                assert m.geom('chest_pad').id>=0
+                chest=a['chest_N']
+            else:self.m=m=make(surf,self.scene)
             press=a['pad_N']
         assert m.nu==29 and m.neq==0
         dt=self.scene.dt
@@ -56,6 +63,10 @@ class Climb:
         self.Q=q[indices]
         self.duration=dt*len(q)
         self.N=press[indices]
+        if self.relay:
+            self.chest=chest.reshape(len(q),-1).sum(1)[indices]
+            hot=np.flatnonzero(self.chest>=10.)
+            self.bounds=(int(hot.min()),int(hot.max())) if len(hot) else None
         self.V=a['qvel'][indices,35:38]
         self.h=840
         self.render=Stage(m,self.scene.slope,1920,self.h,4,profile=surf,dusk=self.learned)
@@ -135,6 +146,12 @@ class Climb:
         elif self.lp[j].min()<self.surf.end:caption='球先到达平台'
         elif self.N[j].sum()>2:caption='双脚登顶'
         else:caption='收手与停留'
+        if self.relay and self.bounds:
+            one,two=self.bounds
+            if j<one:caption='交替手推' if j<one-50 else '靠近球面'
+            elif j<=two:caption='掌胸接力'
+            elif j<two+100:caption='交还双掌'
+            elif self.sb[j]<self.surf.begin:caption='交替手推'
         c=self.render.draw(self.Q[j],(focus,d,az,el,32.))
         image=Image.new('RGB',(1920,1080),INK)
         image.paste(c,(0,0))
@@ -151,6 +168,14 @@ class Climb:
         text(D,1846,68,f'{t:05.2f} s',26,WHITE,True,'rm')
         text(D,1533,118,'球心升高',26,WHITE,True)
         text(D,1846,118,f'{self.height[j]:.2f} m',42,GOLD,True,'rm')
+        if self.relay:
+            blue=(135,202,254)
+            D.rectangle((40,690,434,793),fill=(*INK,232))
+            text(D,67,729,'胸垫法向力',26,WHITE,True)
+            value=float(self.chest[j])
+            text(D,405,729,f'{value:.0f} N',36,blue,True,'rm')
+            D.rounded_rectangle((67,763,406,775),radius=5,fill=MIST)
+            if value>.2:D.rounded_rectangle((67,763,67+max(6,min(339,round(value/120.*339))),775),radius=5,fill=blue)
         D.rectangle((0,self.h,1919,self.h+2),fill=MIST)
         D.rectangle((0,self.h,round(u*1919),self.h+2),fill=MINT)
         self.road(D,j)

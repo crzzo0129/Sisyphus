@@ -122,6 +122,7 @@ def main():
     ap.add_argument('--deck-blend',type=float,default=.08)
     ap.add_argument('--leg-odometry',action='store_true')
     ap.add_argument('--reserve',type=float)
+    ap.add_argument('--single-ccd',action='store_true')
     ap.add_argument('--lateral-power',type=int,choices=range(5))
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
@@ -163,6 +164,10 @@ def main():
             out=args.out
             if out: assert len(args.phase)==len(args.checkpoints)==1
             overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
+            if args.single_ccd:
+                g=s['scene']['course']
+                if not g or g.get('kind')!='arc_crest':raise ValueError('Need a native crest')
+                overrides['course']=dict(g,single_ccd=True)
             if args.shell: overrides['collision']='shell'
             if args.pad_tau:overrides['compliance']=args.pad_tau
             result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate,args.deck_gains,args.deck_start,args.deck_blend)

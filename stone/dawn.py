@@ -39,7 +39,11 @@ class Peak:
         surf=Summit(Hill(**meta['hill']))
         q=z['qpos']
         assert hashlib.sha256(q.tobytes()).hexdigest()==meta['qhash']
-        model=make(surf,scene)
+        if 'chest_N' in z.files:
+            import mujoco as mj
+            model=mj.MjModel.from_xml_path(str(Path(path).with_name(Path(path).stem+'_scene.xml')))
+            assert model.geom('chest_pad').id>=0
+        else:model=make(surf,scene)
         assert model.neq==0 and model.nu==29
         self.fps=fps
         self.w,self.h=width,round(width*9/16)
