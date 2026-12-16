@@ -77,13 +77,27 @@ def analyze(name,save=None):
     assert m.neq==0 and not np.any(m.body_mocapid>=0)
     assert not np.any(d.qfrc_applied) and not np.any(d.xfrc_applied)
     ball=m.geom('stone' if 'hand_mu' in scene else 'ball').id
-    floor=m.geom('floor').id
+    floors={j for j in range(m.ngeom) if m.geom(j).name=='floor' or m.geom(j).name.startswith('grade_')}
+    grade=json.loads(str(a['meta'])).get('grade')
+    visited={'foot':set(),'ball':set()}
+    ground_count=0
+    axis_min=1.
+    if grade:
+        from .hill import Grade,Surface
+        surface=Surface(Grade(**grade))
+        stations=np.array([surface.project(p0) for p0 in q[:,36:39]])
+        angles=np.array([surface.angle(s) for s in stations])
+        tangents=np.stack([np.cos(angles),np.zeros(len(q)),np.sin(angles)],axis=-1)
     torso=m.body('torso_link').id
     feet=[m.geom(s+'_foot').id for s in ('left','right')]
     wrists=[m.body(s+'_wrist_yaw_link').id for s in ('left','right')]
     names=[m.geom(j).name for j in range(m.ngeom)]
     n=len(q)
     err=np.zeros((n,2))
+    brace=np.zeros(n)
+    zone=np.full((n,3),np.nan)
+    palm_r=np.empty((n,2,3))
+    base_xyz=np.empty((n,2,3))
     F=np.zeros((n,2,9));xy=np.zeros((n,2,9,2))
     slips=np.zeros((n,2));tilt=np.zeros((n,2))
     ground=np.zeros((n,2))
@@ -109,29 +123,38 @@ def analyze(name,save=None):
         for s,body in enumerate(wrists):
             A=d.xmat[body].reshape(3,3)[:,0]
             direction=q[i,36:39]-d.xpos[body]-.105*A
+            palm_r[i,s]=d.xmat[body].reshape(3,3).T@(q[i,36:39]-d.xpos[body])
+            base_xyz[i,s]=direction
             axis_angle[i,s]=np.degrees(np.arccos(np.clip((direction@A)/np.linalg.norm(direction),-1.,1.)))
         for j,c in enumerate(d.contact):
             g1,g2=c.geom
             mj.mj_contactForce(m,d,j,cf)
             if cf[0]<1.e-6:continue
-            if floor in (g1,g2):
+            if g1 in floors or g2 in floors:
+                floor=g1 if g1 in floors else g2
                 g=g1 if g2==floor else g2
+                ground_count+=1
+                C=c.frame.reshape(3,3)
+                axis_min=min(axis_min,abs(C[0]@d.geom_xmat[floor].reshape(3,3)[:,2]))
                 if g==ball:
                     key='ball_ground'
                     ballz[i]+=cf[0]
-                    roll[i]+=cf[0]*np.linalg.norm(vel(g,c.pos)[:2])
+                    roll[i]+=cf[0]*np.linalg.norm(C[1:]@vel(g,c.pos))
+                    visited['ball'].add(int(floor))
                 elif g in feet:
                     key='foot'
                     s=feet.index(g)
                     ground[i,s]+=cf[0]
-                    shear[i,s]+=cf[0]*np.linalg.norm(vel(g,c.pos)[:2])
+                    shear[i,s]+=cf[0]*np.linalg.norm(C[1:]@vel(g,c.pos))
+                    visited['foot'].add(int(floor))
                 else:
                     key='floor_'+names[g]
                     other[key]+=dt*cf[0];otherpeak[key]=max(otherpeak[key],float(cf[0]))
             elif ball in (g1,g2):
                 g=g1 if g2==ball else g2
                 B=c.frame.reshape(3,3)
-                normal_x[i]+=(1 if g2==ball else -1)*(B.T@cf[:3])[0]
+                ff=(1 if g2==ball else -1)*(B.T@cf[:3])
+                normal_x[i]+=(ff@tangents[i] if grade else ff[0])
                 if '_pad_' in names[g]:
                     key='pad'
                     s=int(names[g].startswith('right'))
@@ -142,12 +165,31 @@ def analyze(name,save=None):
                     dv=B@(vel(g,c.pos)-vel(ball,c.pos))
                     slips[i,s]+=cf[0]*np.linalg.norm(dv[1:])
                 else:
+                    if names[g] in ('chest_pad','shell_torso_link','shell_logo_link','guard_chest','guard_sternum','guard_torso'):
+                        r=T.T@(c.pos-d.xpos[torso])
+                        zone[i]=r if brace[i]==0 else (zone[i]*brace[i]+r*cf[0])/(brace[i]+cf[0])
+                        brace[i]+=cf[0]
                     key='ball_'+names[g]
                     other[key]+=dt*cf[0];otherpeak[key]=max(otherpeak[key],float(cf[0]))
             else:
                 key='self_'+names[g1]+'_'+names[g2]
                 peak_self=max(peak_self,float(cf[0]))
             depth[key]=max(depth[key],float(-c.dist*1000.))
+    gaps=np.full((n,2),np.inf)
+    for j,name0 in enumerate(names):
+        if '_pad_' not in name0:continue
+        side=int(name0.startswith('right'))
+        if m.geom_bodyid[j]!=wrists[side]:continue
+        R=np.empty(9)
+        mj.mju_quat2Mat(R,m.geom_quat[j])
+        dist=(palm_r[:,side]-m.geom_pos[j])@R.reshape(3,3)
+        if m.geom_type[j]==mj.mjtGeom.mjGEOM_BOX:
+            boxdis=np.maximum(np.abs(dist)-m.geom_size[j],0.)
+            gap=np.linalg.norm(boxdis,axis=1)
+        elif m.geom_type[j]==mj.mjtGeom.mjGEOM_SPHERE:
+            gap=np.linalg.norm(dist,axis=1)-m.geom_size[j,0]
+        else:continue
+        gaps[:,side]=np.minimum(gaps[:,side],gap-m.geom_size[ball,0])
     total=F.sum(2)
     pressure,sd,cop,dom=stats(total,F,xy,slips,axis_angle,dt)
     x=np.r_[q[:,36],d.qpos[36]]-q[0,36]
@@ -155,12 +197,22 @@ def analyze(name,save=None):
     rat=np.abs(torque)/lim
     margin=np.minimum(q[:,7:36]-m.jnt_range[1:30,0],m.jnt_range[1:30,1]-q[:,7:36])
     angle=np.radians(scene['slope'])
+    lift=x[-1]*np.sin(angle)+(d.qpos[38]-q[0,38])*np.cos(angle)
+    topo={}
+    if grade:
+        radius=scene.get('radius',scene.get('R',.72))
+        s1=surface.project(d.qpos[36:39])
+        xr=np.r_[stations-radius*angles,s1-radius*surface.angle(s1)]
+        x=xr-xr[0]
+        topo=dict(grade=grade,terrain_quality=surface.quality(),final_deg=float(scene['slope']+np.degrees(surface.angle(s1))),
+                  surfaces=len(floors),visited={k:len(v0) for k,v0 in visited.items()})
     work=torque*v[:,6:35]*dt
     d0=float(np.absolute(v[0]).max())
     out=dict(n=n,dt=dt,duration_s=n*dt,mass=scene['mass'],slope=scene['slope'],
        starts_at_rest=bool(d0<1.e-6),peak_initial_speed=d0,max_replay_error=err.max(0).tolist(),
        distance_m=x[-1],lateral_peak_m=np.abs(q[:,37]).max(),
-       rollback_max_mm=1000*(np.maximum.accumulate(x)-x).max(),height_gain_m=x[-1]*np.sin(angle)+(d.qpos[38]-q[0,38])*np.cos(angle),
+       rollback_max_mm=1000*(np.maximum.accumulate(x)-x).max(),height_gain_m=lift,
+       min_ground_alignment=axis_min,ground_contacts=int(ground_count),**topo,
        advance_speed_mps=x[-1]/(n*dt),world_lean_deg_p5_med_p95=np.percentile(rot,[5,50,95]).tolist(),
        external_impulse_others_Ns=dict(other),peak_others_N=dict(otherpeak),peak_self_N=peak_self,
        min_sole_pair_N=ground.sum(1).min(),min_ball_N=ballz.min(),ball_air_pct=100*(ballz<1.e-4).mean(),
@@ -170,12 +222,29 @@ def analyze(name,save=None):
        peak_actuator_ratio=rat.max(),saturation_any_pct=100*(rat>=.9999).any(1).mean(),
        peak_wrist_Nm=abs(torque[:,[19,20,21,26,27,28]]).max(),minimum_joint_margin_rad=margin.min(),
        peak_joint_speed=float(abs(v[:,6:35]).max()),joint_positive_J=np.maximum(work,0).sum(),**pressure)
+    if np.isfinite(gaps).all():
+        clear=(gaps>.005)&(total[:,::-1]>10.)
+        rises=np.diff(np.vstack([np.zeros(2,dtype=int),clear.astype(int),np.zeros(2,dtype=int)]),axis=0)
+        releases=[]
+        for side in range(2):
+            runs=(np.flatnonzero(rises[:,side]==-1)-np.flatnonzero(rises[:,side]==1))*dt
+            releases.append(int((runs>=.040).sum()))
+        out.update(releases_5mm_40ms=releases,clearance_p95_mm=(1000.*np.percentile(gaps,95,axis=0)).tolist(),
+                   single_clear_and_other_loaded_pct=100.*clear.any(axis=1).mean())
+    if np.any(brace):
+        mask=brace>1.
+        out.update(brace_share_pct=100.*brace.sum()/(brace.sum()+total.sum()),
+                   brace_mean_N=brace.mean(),brace_peak_N=brace.max(),brace_min_N=brace.min(),
+                   brace_gap_ms=longest(brace<1.,dt)*1e3,
+                   brace_height_mm_p0_p50_p100=np.percentile(zone[mask,2]*1000,[0,50,100]).tolist() if mask.any() else [],
+                   combined_min_N=(brace+total.sum(1)).min(),
+                   combined_under10_longest_ms=longest(brace+total.sum(1)<10.,dt)*1e3)
     for x0 in (3,6,10):
         out[f't{x0}m_s']=dt*np.argmax(x>=x0) if x.max()>=x0 else None
     if save:
         Path(str(save)+'.json').write_text(json.dumps(out,indent=2))
         np.savez_compressed(str(save)+'.npz',pad=F,sole=ground,load=normal_x,ball_N=ballz,torso=rot,torque=torque,
-                            minor_major=sd,cop=cop,dom=dom,slide_sum=slips,pressure_xy=xy,sole_slide=shear)
+                            minor_major=sd,cop=cop,dom=dom,slide_sum=slips,pressure_xy=xy,sole_slide=shear,progress=x[:-1],brace=brace,brace_local=zone,clearance=gaps,ball_to_pad=base_xyz)
     print(json.dumps({k:v for k,v in out.items() if k in ('distance_m','slope','mass','world_lean_deg_p5_med_p95','lateral_peak_m',
          'palm_impulse_2d_pct','mean_sole_slide_mps','max_depth_mm','max_replay_error','force_weighted_slide_mps',
          'minimum_joint_margin_rad','normal_peak_N','handoffs','overlap_transfers','both_under10_longest_ms')}),flush=True)

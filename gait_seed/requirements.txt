@@ -1,0 +1,4 @@
+# Confirmed in the CPU reproducibility run under Python 3.12.1.
+mujoco==4.1.0
+numpy==2.5.5
+scipy==1.18.1

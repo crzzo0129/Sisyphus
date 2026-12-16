@@ -10,9 +10,9 @@ def label_map(m):
         if '_pad_' in name:
             label[j]=int(name[-1])+(9 if name.startswith('right') else 0)
         elif 'head' in name:label[j]=18
-        elif 'chest' in name or 'sternum' in name or 'torso' in name:label[j]=19
+        elif 'chest' in name or 'sternum' in name or 'torso' in name or name=='shell_logo_link':label[j]=19
         elif 'shoulder' in name or 'deltoid' in name:label[j]=20
-        elif name!='floor':label[j]=21
+        elif name!='floor' and not name.startswith('grade_'):label[j]=21
     return label
 
 class CpuGauge:

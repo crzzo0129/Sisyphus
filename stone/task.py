@@ -30,6 +30,7 @@ class Task:
     drive: float=1.
     min_speed: float=0.
     risk: float=0.
+    release: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
@@ -94,6 +95,7 @@ class Push:
         self.fw=self.arr(fw)
         self.hw=self.arr(hw)
         self.palm=self.arr(palm)
+        self.arc_swing=((self.palm.norm(dim=-1)-sc.radius)/.03).clamp(0.,1.)
         self.rest=self.refq[0,7:36].clone()
         self.initq=self.refq[0:1]
         self.loopsteps=max(10,round(cfg.period/.02))
@@ -161,10 +163,10 @@ class Push:
         self.maxpos=torch.where(done,q[:,36],self.maxpos)
         self.velocity_ema=torch.where(done,v[:,35],self.velocity_ema)
         self.returns=torch.where(done,0.,self.returns)
-    def observe(self):
+    def observe(self,qobs=None,vobs=None):
         e=self.eng
-        q=e.qpos.float()
-        v=e.qvel.float()
+        q=(e.qpos if qobs is None else qobs).float()
+        v=(e.qvel if vobs is None else vobs).float()
         idx=self.frame()
         ph=(2.*math.pi/self.loopsteps)*self.phase.float()
         delta=q[:,36:39]-q[:,:3]
@@ -309,6 +311,17 @@ class Push:
             style+=.3*torch.exp(-3.*e2(q[:,22:36]-target[:,22:36]))
             # Protect the upper-body task against falling onto the stone.
             style-=.45*(.96-rel[:,0]).clamp(min=0)*15.
+            if cfg.release:
+                # Require a genuine airborne recovery phase. A pure left/right
+                # shift of pressure with both pads brushing the stone is weaker.
+                swing=self.arc_swing[i]
+                gap_target=.040*swing
+                free=1.-wt
+                lift=(free*torch.exp(-1800.*(gap-gap_target).square())).sum(-1)
+                enough=(swing*((gap-.002)*28.).clamp(0.,1.)).sum(-1)
+                match=(wt*torch.exp(-200.*gap.abs())).sum(-1)
+                style+=cfg.release*(1.2*lift+1.5*enough+.45*match)
+                style-=.48*(free*contact).sum(-1)
         else:
             surface=e.geom_xpos[:,self.contact_gid].float()
             dg=(ball-surface).norm(dim=-1)-self.sc.radius-self.contact_radius

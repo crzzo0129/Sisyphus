@@ -34,12 +34,19 @@ def from_file(name):
     s=meta['scene']
     if 'mu_sole' in s:
         from gait_seed.scene import make,Scene
-        if meta.get('pad',{}).get('family')=='tile':
+        if meta.get('grade'):
+            from .hill import Grade,Surface
+            from gait_seed.terrain import make_ramp
+            m=make_ramp(Scene(**s),Surface(Grade(**meta['grade'])),tile9=meta.get('plan',{}).get('tile9',False))
+        elif meta.get('pad',{}).get('family')=='tile':
             m=mj.MjModel.from_xml_path(str(Path(name).with_suffix('.xml')))
         else:m=make(Scene(**s))
     else:
         from .model import build,Scene
-        m=build(Scene(**s))
+        if meta.get('grade'):
+            from .hill import make
+            m,_=make(Scene(**s),meta['grade'])
+        else:m=build(Scene(**s))
     return m,a,s
 
 if __name__=='__main__':

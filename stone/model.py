@@ -82,8 +82,9 @@ def scene_xml(cfg):
     asset = root.find('asset')
     world = root.find('worldbody')
     for x in list(world.findall('light')): world.remove(x)
+    moving_shell={'torso_link','logo_link','head_link'} if cfg.head else {'torso_link'}
     for x in list(asset.findall('mesh')):
-        if (cfg.visual or (cfg.torso_mesh and x.get("name")=="torso_link")) and 'rubber_hand' not in x.get('name','') and (cfg.head or x.get("name")!="head_link"):
+        if (cfg.visual or (cfg.torso_mesh and x.get("name") in moving_shell)) and 'rubber_hand' not in x.get('name','') and (cfg.head or x.get("name")!="head_link"):
             x.set("file",str(assets/'unitree_g1/assets'/Path(x.get('file')).name))
         else: asset.remove(x)
     for body in root.findall('.//worldbody//body'):
@@ -93,7 +94,7 @@ def scene_xml(cfg):
             if geom.get('class')=='foot':
                 geom.attrib.update(rgba='.09 .12 .15 1',group='3')
                 continue
-            if geom.get('class')!='visual' or (not cfg.visual and not (cfg.torso_mesh and name=="torso_link")) or 'rubber_hand' in name or (not cfg.head and name=='head_link') or (name and name in seen):
+            if geom.get('class')!='visual' or (not cfg.visual and not (cfg.torso_mesh and name in moving_shell)) or 'rubber_hand' in name or (not cfg.head and name=='head_link') or (name and name in seen):
                 body.remove(geom)
                 continue
             seen.add(name)
@@ -197,6 +198,13 @@ def scene_xml(cfg):
             if pair_geom.get('geom1') in ('guard_torso','guard_chest','guard_sternum','guard_waist') and pair_geom.get('geom2')=='stone':
                 pairs.remove(pair_geom)
         pair('shell_torso_link','stone',cfg.body_mu,3,cfg.body_tau)
+        if cfg.head:
+            for n in ('logo_link','head_link'):
+                g=root.find(".//worldbody//geom[@mesh='"+n+"']")
+                g.attrib.update(name='shell_'+n,contype='0',conaffinity='0')
+                pair('shell_'+n,'stone',cfg.body_mu,3,cfg.body_tau)
+            for p in list(pairs):
+                if p.get('geom1')=='guard_head' and p.get('geom2')=='stone':pairs.remove(p)
     if cfg.pad_shape=='tile':
         from .shell import retile
         retile(root,cfg)
