@@ -26,6 +26,19 @@ def setup(n,seed,scale=1.):
     dv[:,35:37]=rng.uniform(-.018,.018,(n,2))
     return dq*scale,dv*scale
 
+def physical_setup(n,seed,scale=1.,start='jitter'):
+    """Matched sensitivity analyses. Position changes apply only at t=0.
+
+    planted fixes both leg configurations while preserving arm, waist, ball
+    and velocity perturbations. pose fixes all positions, still varying
+    velocities, load and slope. Neither is a substitute for the jitter test.
+    """
+    dq,dv=setup(n,seed,scale)
+    if start=='planted':dq[:,7:19]=0.
+    elif start=='pose':dq.fill(0.)
+    elif start!='jitter':raise ValueError(start)
+    return dq,dv
+
 def group(sc,task,actor,seconds,threads,n,seed,scale,required,ytol,reverse,stationary):
     cfg=replace(task,horizon=round(seconds/.02),load_weight=0.,slip_weight=0.,min_speed=0.)
     eng=Engine(sc,n,'cpu',threads=threads)

@@ -19,10 +19,10 @@ def design(n=128,seed=8152261):
             for i in range(n)]
 
 def run(item):
-    name,x,audit,legs,power,reserve=item
+    name,x,audit,legs,power,reserve,start=item
     pair=[]
     for branch in [0,1,-1] if audit else [0,1]:
-        r=evaluate((name,x['slope'],x['mass'],branch,x['seed'],2,1,1.,5.8,.10,.03,.03,legs,power,reserve))
+        r=evaluate((name,x['slope'],x['mass'],branch,x['seed'],2,1,1.,5.8,.10,.03,.03,legs,power,reserve,start))
         r['case']=x['case']
         r['unclipped']=bool(r['after_catch'] and not r['sat_ms'])
         pair.append(r)
@@ -47,12 +47,14 @@ def main():
     p.add_argument('--leg-odometry',action='store_true')
     p.add_argument('--reserve',type=float)
     p.add_argument('--lateral-power',type=int,choices=range(5))
+    p.add_argument('--start',choices=('jitter','planted','pose'),default='jitter')
     a=p.parse_args()
     a.out.parent.mkdir(exist_ok=True,parents=True)
     cases=design(a.n,a.seed)
     params=dict(n=a.n,seed=a.seed,cases=cases,audit=a.audit_every,odometry=a.leg_odometry,
                 power=a.lateral_power,reserve=a.reserve,model=a.model.name,
                 sha256=hashlib.sha256(a.model.read_bytes()).hexdigest())
+    if a.start!='jitter':params['start']=a.start
     if a.reserve is None:params.pop('reserve')
     j=a.out.with_suffix('.json')
     if j.is_file():assert json.loads(j.read_text())==params
@@ -68,7 +70,7 @@ def main():
         done+=1
     if done==len(cases):return
     old=[r for r in old if int(r['case'])<done]
-    items=[(str(a.model),x,bool(a.audit_every and x['case']%a.audit_every==0),a.leg_odometry,a.lateral_power,a.reserve)
+    items=[(str(a.model),x,bool(a.audit_every and x['case']%a.audit_every==0),a.leg_odometry,a.lateral_power,a.reserve,a.start)
            for x in cases[done:]]
     print('Native paired evaluation',a.out.name,a.n,done,flush=True)
     with ProcessPoolExecutor(max_workers=a.threads) as pool,f.open('w',newline='') as stream:

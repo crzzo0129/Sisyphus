@@ -20,7 +20,7 @@ from .model import Scene,build
 from .task import Task,make_task
 from .pressure import label_map
 from .quality import longest
-from .validate import setup
+from .validate import setup,physical_setup
 from .evaluate import policy
 
 class Meter:
@@ -119,7 +119,7 @@ def evaluate(args,inspect=None):
     p=make_task(e,s,task)
     p.reset_all(True)
     if row:
-        dq,dv=setup(n,seed,scale)
+        dq,dv=physical_setup(n,seed,scale,extra[3] if len(extra)>3 else 'jitter')
         e.d.qpos[:]+=dq[row]
         e.d.qvel[:]+=dv[row]
     supervisor=None
