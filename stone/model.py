@@ -32,6 +32,8 @@ class Scene:
     pads: int = 9
     damping: float = .60
     compliance: float = .012
+    sole_tau: float = .020
+    ball_tau: float = .012
     self_contact: bool = True
     visual: bool = False
     collision: str = 'simple'
@@ -110,7 +112,7 @@ def scene_xml(cfg):
     ET.SubElement(ball,'inertial',pos='0 0 0',mass=str(cfg.mass),diaginertia=fmt([I]*3))
     ET.SubElement(ball,'geom',type='sphere',size=str(cfg.radius),name='stone',
                   contype='0',conaffinity='0',rgba='.53 .33 .21 1')
-    if cfg.rolling>0: pair('floor','stone',cfg.ball_mu,6,.012,cfg.rolling)
+    if cfg.rolling>0: pair('floor','stone',cfg.ball_mu,6,cfg.ball_tau,cfg.rolling)
     else: pair('floor','stone',cfg.ball_mu,3,.012)
     def link(name):
         b=root.find(".//body[@name='"+name+"']")
@@ -161,7 +163,7 @@ def scene_xml(cfg):
             pair(name,'stone',cfg.hand_mu,3,cfg.compliance)
             pair(name,'floor',.45)
         foot=side+'_foot'
-        pair(foot,'floor',cfg.shoe_mu,3,.020)
+        pair(foot,'floor',cfg.shoe_mu,3,cfg.sole_tau)
         pair(foot,'stone',.18)
         if cfg.self_contact:
             for target in (side+'_thigh',side+'_hip','guard_chest','guard_torso'):

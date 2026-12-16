@@ -58,14 +58,16 @@ def run(a):
     B=N*T
     dev=a.device
     sc=Scene(slope=a.slope,mass=a.mass,head=a.mode not in ['chest','back'],
-             dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist)
+             dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
+             compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau)
     task=Task(mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
-              action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth)
+              action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
+              load_weight=a.load_weight,slip_weight=a.slip_weight)
     path=Path(a.out).resolve()
     path.mkdir(exist_ok=True,parents=True)
     log=path/'history.jsonl'
     print('SETUP',json.dumps(vars(a)),flush=True)
-    engine=Engine(sc,N,dev,a.threads)
+    engine=Engine(sc,N,dev,a.threads,pressure=bool(task.load_weight))
     env=Push(engine,sc,task)
     print('READY',env.obs_dim,'observations',flush=True)
     model=Net(env.obs_dim,a.width).to(dev)
@@ -76,7 +78,7 @@ def run(a):
     target=a.kl
     if a.resume and (path/'last.pt').exists():
         old=torch.load(path/'last.pt',map_location=dev,weights_only=True)
-        if old['scene']!=asdict(sc) or old['task']!=asdict(task):
+        if Scene(**old['scene'])!=sc or Task(**old['task'])!=task:
             raise ValueError('incompatible resume')
         model.load_state_dict(old['model'])
         opt.load_state_dict(old['optimizer'])
@@ -196,6 +198,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
+                    pad_tau=.012,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():

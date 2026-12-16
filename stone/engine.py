@@ -5,7 +5,8 @@ import mujoco as mj
 from .model import build, Scene
 
 class Engine:
-    def __init__(self,cfg,n,device,threads=1):
+    def __init__(self,cfg,n,device,threads=1,pressure=False):
+        self.gauge=None
         self.m=build(cfg)
         self.dec=round(.02/cfg.dt)
         assert abs(self.dec*cfg.dt-.02)<1e-8
@@ -41,12 +42,19 @@ class Engine:
             self.qpos[:]=torch.as_tensor(d0.qpos,device=device)
             self.ctrl[:]=torch.as_tensor(d0.ctrl,device=device)
             mw.step(self.wm,self.d)
+            if pressure:
+                from .pressure import init_gpu_gauge
+                self.gauge=init_gpu_gauge(self)
+                self.gauge.sense(0)
             wp.synchronize()
             with wp.ScopedCapture(stream=self.stream) as capture:
-                for _ in range(self.dec):
+                if self.gauge: self.gauge.out.zero_()
+                for k in range(self.dec):
                     mw.step(self.wm,self.d)
+                    if self.gauge: self.gauge.sense(k)
             self.graph=capture.graph
         else:
+            if pressure: raise ValueError('Batch contact gauge needs Warp. Single CPU replay is supported.')
             from mujoco import batch
             self.d=batch.Batch(self.m,n,nthread=threads,persistent=True)
             for k in ('qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xmat','qfrc_actuator','time'):
@@ -67,7 +75,7 @@ class Engine:
 
 class Single:
     """Use the same tensor-facing code for evaluation in native, unbatched MuJoCo."""
-    def __init__(self,m,dt):
+    def __init__(self,m,dt,pressure=False):
         self.m=m
         self.d=mj.MjData(m)
         self.n=1
@@ -79,12 +87,16 @@ class Single:
         self.xmat=self.xmat.view(1,-1,3,3)
         self.dec=round(.02/dt)
         self.callback=None
+        from .pressure import CpuGauge
+        self.gauge=CpuGauge(m,self.dec) if pressure else None
 
     def step(self):
-        if self.callback is None: mj.mj_step(self.m,self.d,nstep=self.dec)
+        if self.callback is None and not self.gauge: mj.mj_step(self.m,self.d,nstep=self.dec)
         else:
-            for _ in range(self.dec):
-                self.callback(self.d)
+            if self.gauge: self.gauge.out.fill(0.)
+            for k in range(self.dec):
+                if self.callback: self.callback(self.d)
                 mj.mj_step(self.m,self.d)
+                if self.gauge: self.gauge.sense(self.m,self.d,k)
     def check(self):
         return bool(torch.isfinite(self.qpos).all())

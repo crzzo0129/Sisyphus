@@ -24,6 +24,8 @@ class Task:
     gait: float=1.
     term: float=5.
     start_phase: float=0.
+    load_weight: float=0.
+    slip_weight: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
@@ -86,6 +88,7 @@ class Push:
         self.rest=self.refq[0,7:36].clone()
         self.initq=self.refq[0:1]
         self.loopsteps=max(10,round(cfg.period/.02))
+        self.nominal_load=sc.mass*9.81*(math.sin(math.radians(sc.slope))+sc.rolling/sc.radius)
         self.act_scale=cfg.action_scale*self.arr([.54,.36,.32,.56,.45,.26]*2+[.30,.30,.30]+[.45,.38,.35,.44,.60,.75,.60]*2)
         self.lower=self.arr(self.m.actuator_ctrlrange[:,0])
         self.upper=self.arr(self.m.actuator_ctrlrange[:,1])
@@ -175,7 +178,52 @@ class Push:
         base=self.cfg.prior*self.refu[idx]+(1.-self.cfg.prior)*self.rest[None,:]
         self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
         self.eng.step()
+    def load_reward(self,i):
+        # Reads all solved substeps; aggregation preserves the distinction between
+        # distributed pressure in space and a single point sweeping over the palm.
+        cfg=self.cfg
+        force=self.eng.gauge.force.clip(0.,2000.)
+        normal=force[:,:,:18].reshape(self.n,-1,2,3,3)
+        total=normal.sum((-2,-1))
+        weight=normal/total[:,:,:,None,None].clamp(min=1.)
+        share=total/total.sum(2,keepdim=True).clamp(min=2.)
+        load=total.sum(2)
+        peak=load.max(1).values
+        minload=load.min(1).values
+        unplanned=force[:,:,18]+force[:,:,21]
+        target=self.nominal_load
+        if self.hand:
+            # Lower bound on the minor eigenvalue of the 2D footprint in grid
+            # coordinates. A collinear distribution yields zero regardless of count.
+            row=weight.sum(-1)
+            col=weight.sum(-2)
+            y=row[...,2]-row[...,0]
+            z=col[...,2]-col[...,0]
+            yy=row[...,2]+row[...,0]-y*y
+            zz=col[...,2]+col[...,0]-z*z
+            yz=weight[...,0,0]+weight[...,2,2]-weight[...,0,2]-weight[...,2,0]-y*z
+            minor=.5*(yy+zz-((yy-zz).square()+4.*yz.square()).clamp(min=0.).sqrt())
+            footprint=(minor/.19).clamp(0.,1.)*.48+.52*(1.-(weight.square().sum((-1,-2))-.11)/.89).clamp(0.,1.)
+            centered=torch.exp(-1.85*(y*y+z*z))
+            quality=1.2*footprint+.45*centered
+            reward=((share*quality).sum(2)*(load/(.52*target)).clamp(max=1.)).mean(1)
+            expected=self.hw[i]
+            phase_match=1.-(share.mean(1)-expected).abs().sum(1)*.5
+            reward+=.68*phase_match
+            reward+=.42*(minload/(.41*target)).clamp(max=1.)
+            reward-=.81*((peak/target-2.05).clamp(0.,3.)**2)
+            unplanned=force[:,:,18:].sum(-1)
+        else:
+            idx=20 if self.mode=='shoulder' else 19
+            force_on_target=force[:,:,idx]
+            reward=1.65*(force_on_target/(target*.75)).clamp(max=1.).mean(1)
+            reward+=.62*(force_on_target.min(1).values/(target*.33)).clamp(max=1.)
+            reward-=.48*((force_on_target.max(1).values/target-2.35).clamp(0.,3.)**2)
+        reward-=1.5*(unplanned.mean(1)/target).clamp(max=2.)
+        return reward
     def step(self,raw,reset=True):
+        if self.cfg.slip_weight>0:
+            last_feet=self.eng.geom_xpos[:,self.footid].float().clone()
         self.apply(raw)
         cfg=self.cfg
         n=self.n
@@ -257,8 +305,12 @@ class Push:
             dist_r=torch.exp(-40*dg.abs())
             style=cfg.style*(1.15*dist_r+.45*matchgap+.35*torch.exp(-4.*e2(q[:,22:36]-target[:,22:36])))
             if self.mode!="back": style+=.6*palm_mean
-        # Distances and angles are shaping proxies. True forces and contact sets
-        # are judged offline from every physics substep, never from these rewards.
+        if cfg.load_weight: style+=cfg.load_weight*self.load_reward(i)
+        if cfg.slip_weight:
+            df=(foot[:,:,:2]-last_feet[:,:,:2]).norm(dim=2)/.02
+            supported=torch.exp(-400.*fz)
+            slip=(df*supported).sum(1).clamp(max=.33)*(self.cnt>1)
+            style-=cfg.slip_weight*slip
         rates=.09*e2(v[:,6:35])+.045*norm2(v[:,3:6])+.55*e2(self.delta_action)
         rates+=.12*e2(self.prev)+.8*v[:,1].square()+1.3*v[:,36].square()+1.5*rollback.clamp(max=.3)
         rates+=.08*e2((e.qfrc_actuator.float()[:,6:35]/self.limits).clamp(-1.,1.))

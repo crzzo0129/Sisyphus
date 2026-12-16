@@ -36,7 +36,7 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
     cfg.horizon=max(1,round(seconds*50))
     cfg.start_phase=phase
     m=build(sim)
-    eng=Single(m,sim.dt)
+    eng=Single(m,sim.dt,pressure=bool(cfg.load_weight))
     env=Push(eng,scene,cfg)
     env.reset_all(True,dy)
     eng.d.qpos[36]+=dx
