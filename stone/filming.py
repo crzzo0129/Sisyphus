@@ -94,7 +94,7 @@ void main(){
 """
 
 class Stage:
-    def __init__(self,m,deg,w=1280,h=720,samples=4,shadow=3072,profile=None):
+    def __init__(self,m,deg,w=1280,h=720,samples=4,shadow=3072,profile=None,dusk=False):
         self.profile=profile
         self.w,self.h=w,h
         self.m=m
@@ -103,7 +103,7 @@ class Stage:
         c,s=math.cos(a),math.sin(a)
         self.world=R=np.array([[c,0.,-s],[0,1,0],[s,0,c]])
         self.up=R[2]
-        self.light_dir=unit(np.array([-.84,-.315,.99]))
+        self.light_dir=unit(np.array([.015,.98,.152] if dusk else [-.84,-.315,.99]))
         self.light=R.T@self.light_dir
         backend=os.environ.get('STONE_GL_BACKEND')
         ctx=self.ctx=gl.create_standalone_context(require=330,**({'backend':backend} if backend else {}))
@@ -114,6 +114,7 @@ class Stage:
         self.vaosky=ctx.vertex_array(sky,[])
         from .ridge import Ridge
         self.ridge=Ridge(ctx)
+        for shader in (self.ridge.prog,sky,prog):shader['dusk'].value=int(dusk)
         self.depth=ctx.depth_texture((shadow,shadow))
         self.depth.repeat_x=self.depth.repeat_y=False
         self.depth.compare_func='<='

@@ -5,6 +5,7 @@ uniform vec3 sun;
 uniform vec2 fov;
 in vec2 st;
 out vec4 color;
+uniform int dusk;
 
 float n(vec3 p) {return textureLod(grain,(p+.5)/96.,0.).x;}
 float f(vec3 p) {
@@ -35,6 +36,16 @@ void main() {
     vec3 sky=mix(horizon,vec3(.197,.443,.621),smoothstep(-.085,.28,z));
     sky+=vec3(.07,.048,.025)*pow(light,7.);
     sky=mix(sky,white, .66*smoothstep(.465,.79,cloud)*smoothstep(-.05,.35,z));
+    if (dusk==1) {
+        horizon=mix(vec3(.76,.59,.5),vec3(1.,.697,.422),pow(light,5.));
+        sky=mix(horizon,vec3(.158,.279,.409),smoothstep(-.018,.41,z));
+        float wind=f(vec3(r.x*3.4,(r.y+r.z*1.5)*7.0,1.7+r.z*9.5));
+        float whisp=smoothstep(.486,.76,.52*cloud+.48*wind);
+        sky=mix(sky,vec3(.8,.55,.432)+.23*pow(light,6.),.76*whisp);
+        sky+=vec3(.23,.122,.022)*pow(light,11.);
+        sky+=vec3(.22,.36,.28)*pow(light,44.)+vec3(.54,.48,.22)*pow(light,312.);
+        sky+=vec3(.77,.72,.65)*(1.-smoothstep(.020,.0213,length(r-sun)));
+    }
     vec3 c=sky;
     for(int j=0;j<3;j++) {
         float i=float(j);
@@ -47,6 +58,10 @@ void main() {
         vec3 shade=mix(vec3(.265,.37,.425),vec3(.611,.61,.572),cliff);
         shade+= (tex-.52)*.15;
         vec3 mountain=mix(shade,horizon,clamp(.71-.155*i+d*.86,0.,.91));
+        if (dusk==1) {
+            mountain=mix(vec3(.242,.265,.341)+.098*cliff,horizon,clamp(.8-.172*i+d*.76,.19,.94));
+            mountain+=.068*pow(light,6.);
+        }
         c=mix(c,mountain,smoothstep(-.0018,.0018,d));
     }
     color=vec4(c,1.);

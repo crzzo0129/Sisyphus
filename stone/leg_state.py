@@ -54,6 +54,12 @@ class Estimate:
         self.leg=Legs(env.m,env.device)
         self.reference=self.leg.offsets(env.refq)
         self.predicted=env.loads[:,3:5].clamp(min=0.)
+        self.anchor=None
+        if getattr(env.cfg,'lateral_power',0):
+            # Weight the leg with higher planned load more strongly in double
+            # support. Only the accumulated lateral offset is changed.
+            scaled=(self.predicted/125.)**env.cfg.lateral_power
+            self.anchor=(scaled+.004)/(scaled.sum(1,keepdims=True)+.008)
         self.error=torch.zeros(env.n,2,3,device=env.device)
         self.delta=torch.zeros(env.n,3,device=env.device)
         self.rate=self.delta.clone()
@@ -66,7 +72,9 @@ class Estimate:
         support=torch.minimum(self.predicted[i],self.predicted[j])
         w=(support+0.5)/(support.sum(1,keepdim=True)+1.)
         increment=((error-self.error)*w[:,:,None]).sum(1)
+        self.rate=50.*increment
+        if self.anchor is not None:
+            increment[:,1]=((error-self.error)[:,:,1]*self.anchor[i]).sum(1)
         self.delta=self.delta+increment
         self.delta[:,2]=(error[:,:,2]*w).sum(1)
-        self.rate=50.*increment
         self.error=error

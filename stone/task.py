@@ -37,6 +37,8 @@ class Task:
     alternate: str=''
     branch: int=0
     assurance: float=0.
+    deck_weight: float=0.
+    lateral_power: int=0
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)

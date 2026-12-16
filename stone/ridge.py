@@ -18,6 +18,7 @@ uniform vec3 eye;
 uniform sampler3D grain;
 in vec3 N,P;
 out vec4 color;
+uniform int dusk;
 float n(vec3 p){return texture(grain,p/96.).x;}
 void main(){
    vec3 u=normalize(N);
@@ -35,6 +36,17 @@ void main(){
    vec3 haze=mix(vec3(.639,.752,.783),vec3(.899,.848,.778),smoothstep(48.,128.,h));
    float valley=smoothstep(6.,-17.,P.z);
    c=mix(c,haze,clamp(haz+.32*valley,.13,.96));
+   if (dusk==1) {
+       vec3 key=normalize(vec3(.015,.98,.152));
+       float side=smoothstep(.18,.67,dot(u,key)+.29*(g-.5));
+       vec3 rock=mix(vec3(.066,.118,.168),vec3(.63,.356,.214),side*.82);
+       rock+=.066*(g-.5);
+       float fall=clamp(.985-exp(-max(0.,h-9.)*.009),.028,.948);
+       float halo=pow(max(dot(key,normalize(P-eye)),.0),5.);
+       vec3 cloud=mix(vec3(.426,.464,.529),vec3(1.,.686,.393),halo);
+       float bank=.5*(1.-smoothstep(-13.,-1.,P.z));
+       c=mix(rock,cloud,clamp(fall+bank,.08,.994))+.085*halo;
+   }
    color=vec4(c,1.);
 }
 """

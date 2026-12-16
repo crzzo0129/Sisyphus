@@ -103,10 +103,13 @@ class Single:
         self.xmat=self.xmat.view(1,-1,3,3)
         self.dec=round(.02/dt)
         self.callback=None
+        self.target_filter=None
         from .pressure import CpuGauge
         self.gauge=CpuGauge(m,self.dec) if pressure else None
 
     def step(self):
+        if self.target_filter is not None:
+            self.d.ctrl[:]=self.target_filter(round(self.d.time/.02),self.d.qpos,self.d.qvel,self.d.ctrl)
         if self.callback is None and not self.gauge: mj.mj_step(self.m,self.d,nstep=self.dec)
         else:
             if self.gauge: self.gauge.out.fill(0.)

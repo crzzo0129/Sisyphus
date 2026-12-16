@@ -25,10 +25,27 @@ class Climb:
         a=np.load(p)
         meta=self.meta=json.loads(str(a['meta']))
         q=a['qpos']
-        assert hashlib.sha256(q.tobytes()).hexdigest()==meta['qhash']
-        surf=self.surf=Summit(Hill(**meta['hill']))
-        self.scene=Scene(**meta['scene'])
-        self.m=m=make(surf,self.scene)
+        self.learned='rollout' in meta
+        self.finish=None
+        if self.learned:
+            from .model import build,Scene as StoneScene
+            from types import SimpleNamespace
+            self.finish=meta['rollout'].get('deck_control',{}).get('start')
+            assert meta['grade']['kind']=='arc_crest' and meta['rollout']['horizon']
+            surf=self.surf=Summit(Hill(**meta['grade']['hill']))
+            model=StoneScene(**{**meta['scene'],'visual':True})
+            self.scene=SimpleNamespace(slope=model.slope,R=model.radius,mass=model.mass,dt=model.dt)
+            self.m=m=build(model)
+            chk=p.parent/'checks'/p.name
+            press=np.load(chk)['pad']
+            verify=json.loads(chk.with_suffix('.json').read_text())
+            assert len(q)==verify['n']==len(press) and max(verify['max_replay_error'])<1.e-7
+        else:
+            assert hashlib.sha256(q.tobytes()).hexdigest()==meta['qhash']
+            surf=self.surf=Summit(Hill(**meta['hill']))
+            self.scene=Scene(**meta['scene'])
+            self.m=m=make(surf,self.scene)
+            press=a['pad_N']
         assert m.nu==29 and m.neq==0
         dt=self.scene.dt
         stride=round(1./(fps*dt))
@@ -38,10 +55,10 @@ class Climb:
         np.testing.assert_allclose(self.t,indices*dt,atol=1e-7)
         self.Q=q[indices]
         self.duration=dt*len(q)
-        self.N=a['pad_N'][indices]
+        self.N=press[indices]
         self.V=a['qvel'][indices,35:38]
         self.h=840
-        self.render=Stage(m,self.scene.slope,1920,self.h,4,profile=surf)
+        self.render=Stage(m,self.scene.slope,1920,self.h,4,profile=surf,dusk=self.learned)
         self.R=self.render.world
         self.sb=np.asarray([surf.project(v) for v in self.Q[:,36:39]])
         self.angle=np.asarray([surf.angle(s) for s in self.sb])
@@ -128,7 +145,9 @@ class Climb:
         text(D,257,71,caption,28,GOLD,True)
         text(D,74,121,f'G1    /    {self.scene.mass:g} kg    /    Ø {2*self.scene.R:.2f} m    /    1×',26,WHITE,True)
         D.rectangle((1503,36,1878,155),fill=(*INK,232))
-        text(D,1533,68,'全身反馈控制',24,FAINT)
+        label='全身反馈控制'
+        if self.learned:label='残差强化学习' if self.finish is None or t<self.finish else '终点平衡控制'
+        text(D,1533,68,label,24,FAINT)
         text(D,1846,68,f'{t:05.2f} s',26,WHITE,True,'rm')
         text(D,1533,118,'球心升高',26,WHITE,True)
         text(D,1846,118,f'{self.height[j]:.2f} m',42,GOLD,True,'rm')

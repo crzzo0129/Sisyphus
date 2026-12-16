@@ -10,10 +10,14 @@ import numpy as np
 import argparse,hashlib,json
 
 def selected(key):
-    if key not in ('17a','17b','18a','18b'):raise KeyError(key)
+    if key not in ('17a','17b','18a','18b','18e'):raise KeyError(key)
     high=float(key[:-1]);relax=key.endswith('b')
     p=Crossing(angle=high,climb_speed=1./6.,apex=7.65,bend=4.5,flat=8,
                hold=10.,ccd=1.e-10,plateau_force=36. if key=='18b' else 18.)
+    if key=='18e':
+        from dataclasses import replace
+        p=replace(p,predict=.51,deck_goal=.305)
+        relax=True
     finish=1 if high==17. else 0
     return p,finish,11 if relax else None
 
@@ -79,15 +83,22 @@ def validate(name,compare=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('name',help='New local trace basename for a fresh run.')
-    p.add_argument('--recipe',choices=['17a','17b','18a','18b'],default='17b')
+    p.add_argument('--recipe',choices=['17a','17b','18a','18b','18e'],default='17b')
     p.add_argument('--compare')
+    p.add_argument('--rolling',action='store_true',
+                   help='Also verify rolling momentum and contrast isolated coasts with and without rolling resistance.')
     choice=p.add_mutually_exclusive_group()
     choice.add_argument('--validate-only',action='store_true')
     choice.add_argument('--collect-only',action='store_true')
     choice.add_argument('--trace-only',action='store_true')
     args=p.parse_args()
+    if args.trace_only and args.rolling:p.error('--rolling requires verified output.')
     OUT.mkdir(exist_ok=True)
     if not (args.validate_only or args.collect_only):
         if (OUT/(args.name+'.npz')).exists():raise FileExistsError(args.name)
         generate(args.name,args.recipe)
     if not args.trace_only:(collect if args.collect_only else validate)(args.name,args.compare)
+    if args.rolling:
+        from roll_check import inspect_rolling
+        if not inspect_rolling(args.name)['passed']:
+            raise RuntimeError('Independent curved-surface rolling audit failed.')

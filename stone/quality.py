@@ -137,8 +137,11 @@ def analyze(name,save=None):
                 ground_count+=1
                 C=c.frame.reshape(3,3)
                 if grade and grade.get('kind')=='arc_crest':
-                    station=surface.project(c.pos)
-                    normal=surface.frame(station)[1][:,2]
+                    if m.geom_type[floor]==mj.mjtGeom.mjGEOM_CYLINDER:
+                        radial=c.pos-d.geom_xpos[floor]
+                        radial[1]=0.
+                        normal=radial/np.linalg.norm(radial)
+                    else:normal=d.geom_xmat[floor].reshape(3,3)[:,2]
                     axis_min=min(axis_min,(1. if g1==floor else -1.)*(C[0]@normal))
                 else:
                     axis_min=min(axis_min,abs(C[0]@d.geom_xmat[floor].reshape(3,3)[:,2]))

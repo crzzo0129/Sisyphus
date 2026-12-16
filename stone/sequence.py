@@ -35,6 +35,16 @@ class Transfer:
         self.loads=self.arr(z['loads'])
         self.frames=len(self.refq)
         self.summit=z['meta'].get('task')=='summit'
+        self.deck=cfg.deck_weight
+        if self.deck:
+            if not self.summit or cfg.inputs!='full':raise ValueError('incompatible stance curriculum')
+            # First interval after the last unambiguously single-support frame.
+            force=np.asarray(z['loads'])
+            self.both=int(np.flatnonzero(force[:,3:5].min(1)<50.)[-1])+1
+            self.relax=int(np.flatnonzero(force[:,:2].sum(1)>2.)[-1])+1
+            if not self.relax<=self.both<self.frames-120:raise ValueError('No settling interval')
+            self.up=self.arr(-m.opt.gravity/9.81)
+            print('Stance curriculum',self.both*.02,'s, release',self.relax*.02,'s',flush=True)
         self.last=self.frames-1
         self.offset=torch.zeros(n,device=dev,dtype=torch.long)
         self.choice_deadline=0
@@ -117,6 +127,11 @@ class Transfer:
         else:
             moving=torch.rand(self.n,device=self.device)<self.cfg.moving_init
             i=torch.randint(max(self.frames-35,1),(self.n,),device=self.device)
+            if self.deck:
+                # Guarantee a substantial number of last-step transitions during
+                # learning. Full native tests launch only from frame zero.
+                landing=torch.randint(self.relax-275,self.both+90,(self.n,),device=self.device)
+                i=torch.where(torch.rand(self.n,device=self.device)<.44,landing,i)
             i=torch.where(moving,i,0)
         self.phase=torch.where(done,i,self.phase)
         if self.cfg.alternate:
@@ -205,6 +220,15 @@ class Transfer:
             base_v=torch.cat((self.touch[:,8:],self.slow[:,:2]),dim=1)
             ball_v=torch.cat((self.slow[:,2:3]/2.2,self.slow[:,3:5]/2.2,
                               self.slow[:,5:7],self.slow[:,7:8]-self.slow[:,8:]),dim=1)
+        if self.deck:
+            # Fade sphere tracking after reference release. This avoids chasing
+            # an object that a successful controller should have left alone.
+            mix=((clock-self.relax).float()/34.).clamp(0.,1.)
+            retain=1.-mix
+            off=off*retain[:,None]
+            ball_v=ball_v*retain[:,None]
+            tick[:,3:7]=tick[:,3:7]*retain[:,None]
+            tick[:,2]=retain*tick[:,2]+mix*10.*((q[:,:3]-r[:,:3])*self.up).sum(1)
         x=torch.cat((tick,off,(q[:,3:7]-r[:,3:7])*7.,
             (q[:,7:36]-r[:,7:36])*5.,(r[:,7:36]-self.rest)*1.5,
             base_v,.7*v[:,3:6],.25*v[:,6:35],
@@ -307,6 +331,19 @@ class Transfer:
             fast=norm2(v[:,35:38]).clamp(max=.015)
             penalty+=cfg.assurance*(12.*norm2((self.request-.87).clamp(0.,.45))+
                      1.8*stop*(1.-torch.exp(-730.*fast)))
+        if self.deck:
+            window=((self.phase-self.both+8.).float()/12.).clamp(0.,1.)
+            stand=((self.phase-self.both-135.).float()/25.).clamp(0.,1.)
+            velocity=norm2(v[:,:3]-w[:,:3])
+            omega=norm2(v[:,3:6]-w[:,3:6])
+            height=((q[:,:3]-r[:,:3])*self.up).sum(1)
+            steady=(1.5*torch.exp(-380.*velocity-.46*omega)
+                    +1.7*torch.exp(-650.*norm2(ori)-2800.*height.square())
+                    +1.2*torch.exp(-190.*e2(diff[:,:15]))
+                    +.72*torch.exp(-18.*e2(diff[:,15:]))
+                    +1.4*stand*torch.exp(-1800.*norm2(v[:,:3])-4.*norm2(v[:,3:6])))
+            track+=self.deck*window*steady
+            penalty+=self.deck*window*(.45*e2(self.prev)+.4*e2(self.delta_action))
         low_z=(r[:,38]-.1 if self.summit else self.sc.radius-.05)
         fail=((pos[:,1].abs()>.13)|(pos[:,0].abs()>.34)|(norm2(ori)>.20)|
               (rel[:,0].abs()>.23)|(rel[:,1].abs()>.26)|(gap.abs()>.52)|

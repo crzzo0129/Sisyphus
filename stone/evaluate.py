@@ -34,7 +34,7 @@ def export(saved,dest):
 
 @torch.inference_mode()
 def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt=None,
-            out=None,do_audit=False,noise=0.,seed=0,overrides=None,shoulder_gate=None):
+            out=None,do_audit=False,noise=0.,seed=0,overrides=None,shoulder_gate=None,deck_gains=None,deck_start=70.4,deck_blend=.08):
     scene=Scene(**saved['scene'])
     cfg=Task(**saved['task'])
     train_slope,train_mass=scene.slope,scene.mass
@@ -48,6 +48,11 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
     eng=Single(m,sim.dt,pressure=bool(cfg.load_weight))
     env=make_task(eng,scene,cfg)
     env.reset_all(True,dy)
+    if deck_gains:
+        from .deck import Deck
+        if phase or not getattr(env,'summit',False):raise ValueError('deck control requires a summit from rest')
+        deck=Deck(m,deck_gains,cfg.motion,deck_start,deck_blend)
+        eng.target_filter=deck.command
     eng.d.qpos[36]+=dx
     rng=np.random.default_rng(seed)
     if noise:
@@ -78,6 +83,9 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
             distance_body_m=round(float(q[-1,0]-initial[0]),6),
             peak_rollback_m=round(float((np.maximum.accumulate(x)-x).max()),6),
             s3_time=float((np.argmax(x>=3)+1)*.02) if x.max()>=3 else None)
+    if deck_gains:
+        row['deck_control']=dict(start=deck_start,blend=deck_blend,
+                                 gain_sha256=hashlib.sha256(Path(deck_gains).read_bytes()).hexdigest())
     if gate:
         row['shoulder_gate']=gate.summary()
         if gate.choice:cfg.branch=gate.choice['branch']
@@ -109,7 +117,11 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--export')
     ap.add_argument('--shoulder-gate',type=float)
+    ap.add_argument('--deck-gains')
+    ap.add_argument('--deck-start',type=float,default=70.40)
+    ap.add_argument('--deck-blend',type=float,default=.08)
     ap.add_argument('--leg-odometry',action='store_true')
+    ap.add_argument('--lateral-power',type=int,choices=range(5))
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
     ap.add_argument('--phase',nargs='+',type=float,default=[0.])
     for k in ['slope','mass','dt']:
@@ -137,6 +149,9 @@ def main():
         if args.leg_odometry:
             if s['task']['inputs']!='robot':raise ValueError('This experiment requires a robot-only actor')
             s['task']['inputs']='kinematic'
+        if args.lateral_power is not None:
+            if s['task']['inputs']!='kinematic':raise ValueError('requires kinematic inputs')
+            s['task']['lateral_power']=args.lateral_power
         if args.branch:
             if not s['task'].get('alternate'):raise ValueError('No alternate')
             s['task']['branch']=args.branch
@@ -146,6 +161,6 @@ def main():
             overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
             if args.shell: overrides['collision']='shell'
             if args.pad_tau:overrides['compliance']=args.pad_tau
-            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate)
+            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides,args.shoulder_gate,args.deck_gains,args.deck_start,args.deck_blend)
             print(json.dumps(result),flush=True)
 if __name__=='__main__':main()

@@ -9,6 +9,7 @@ uniform float radius, baseZ;
 uniform int mode;
 in vec3 p, n, local;
 out vec4 color;
+uniform int dusk;
 float nois(vec3 x){return texture(grain,(x+.5)/96.).r;}
 float fractal(vec3 x){
     float v=0., a=.52;
@@ -100,9 +101,15 @@ void main(){
         C*=1.-.24*gl;
         C=mix(C,vec3(.845,.805,.695),max(edge,.92*ruler)*smoothstep(.12,.47,c*.18+.82*b));
         C=mix(C,vec3(.98,.53,.087),stripe*.94);
+        if (dusk==1) {
+            C=vec3(.15,.15,.154)+.106*(a-.5)+.087*(b-.5)+.071*(c-.5);
+            C*=1.-.3*gl;
+            C=mix(C,vec3(.927,.492,.12),max(stripe, .55*ruler)*.79);
+        }
         C*=1.-.22*smoothstep(1.28,1.35,aa);
-        oc*=1.-.68*soft(p.xy-ball.xy,vec2(.17));
-        oc*=1.-.42*soft(p.xy-ball.xy,vec2(.49));
+        vec3 contactOffset=(p-ball)-N*dot(p-ball,N);
+        oc*=1.-.76*clamp(1.-dot(contactOffset,contactOffset)/(.17*.17),0.,1.);
+        oc*=1.-.42*clamp(1.-dot(contactOffset,contactOffset)/(.49*.49),0.,1.);
         oc*=1.-.59*soft(p.xy-soleA.xy,vec2(.133,.059))*exp(-max(0.,soleA.z-baseZ-.012)*21.);
         oc*=1.-.59*soft(p.xy-soleB.xy,vec2(.133,.059))*exp(-max(0.,soleB.z-baseZ-.012)*21.);
         oc*=1.-.34*soft(p.xy-soleA.xy,vec2(.24,.128));
@@ -134,10 +141,21 @@ void main(){
     float hem=.5+.5*dot(N,up);
     vec3 amb=mix(vec3(.295,.245,.21),vec3(.442,.555,.72),hem);
     vec3 sun=vec3(1.375,1.141,.85);
+    if (dusk==1) {
+        amb=mix(vec3(.301,.184,.139),vec3(.358,.505,.746),hem);
+        amb+=.24*max(dot(N,normalize(vec3(-.365,-.783,.494))),.0)*vec3(.9,.88,.8);
+        sun=vec3(3.4,1.64,.511);
+        if(mode==1){ C*=vec3(.764,.709,.687); }
+    }
     float spec=gloss*pow(max(0.,dot(N,H)),power);
     float edge=pow(max(0.,1.-abs(dot(N,V))),3.);
     float rim=pow(max(0.,dot(N,normalize(vec3(.53,.85,.41)))),2.)*edge;
     vec3 lit=max(C,vec3(.001))*(amb*oc+vis*ndl*sun*mix(.4,1.,oc))+sun*spec*vis+.15*rim;
+    if (dusk==1) {
+        float wrap=pow(max(dot(N,normalize(light+.39*up)),0.),2.6)*edge;
+        lit+=vec3(1.,.512,.28)*wrap*.33*vis;
+        if(mode==2)lit+=vec3(1.,.515,.19)*.33*pow(max(dot(N,H),0.),12.)*vis;
+    }
     lit=lit/(1.+.425*lit);
     lit=pow(lit,vec3(1./2.19));
     lit=clamp((lit-.427)*1.075+.427,0.,1.);

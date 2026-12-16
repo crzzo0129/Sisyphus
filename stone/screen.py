@@ -108,6 +108,10 @@ def evaluate(args):
     if extra and extra[0]:
         if task.inputs!='robot':raise ValueError('Robot actor required for zero-shot odometry')
         task.inputs='kinematic'
+    if len(extra)>=2 and extra[1] is not None:
+        if task.inputs!='kinematic':raise ValueError('need kinematic inputs')
+        task.lateral_power=int(extra[1])
+    if s.course and s.course.get("kind")=="arc_crest":raise ValueError("Scheduled release requires the summit auditor")
     if task.mode!='transfer' or (branch and not task.alternate):raise ValueError('Bad task or branch')
     m=build(s)
     e=Recording(m,s.dt,task.horizon)
@@ -216,13 +220,14 @@ def main():
         p.add_argument('--'+k,default=v,type=type(v))
     p.add_argument('--test',action='store_true')
     p.add_argument('--leg-odometry',action='store_true')
+    p.add_argument('--lateral-power',type=int,choices=range(5))
     a=p.parse_args()
     if a.test:return test_meter()
     if a.rows>a.n or a.threads<1:raise ValueError('invalid rows or threads')
     path=Path(a.out)
     path.parent.mkdir(exist_ok=True,parents=True)
     path.with_suffix('.config.json').write_text(json.dumps(vars(a),indent=2))
-    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax,a.leg_odometry)
+    jobs=[(a.model,s,w,b,a.seed,a.n,j,a.scale,a.goal,a.ylim,a.rollback,a.velmax,a.leg_odometry,a.lateral_power)
           for s in a.slope for w in a.mass for b in a.branch for j in range(a.rows or a.n)]
     with ProcessPoolExecutor(max_workers=a.threads) as pool,path.with_suffix('.csv').open('w',newline='') as stream:
         out=None;hits=0;passed=0
