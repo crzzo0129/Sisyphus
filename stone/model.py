@@ -39,6 +39,8 @@ class Scene:
     collision: str = 'simple'
     pad_shape: str = 'sphere'
     body_tau: float = .012
+    torso_mesh: bool = False
+    vest: bool = False
 
 def assets_path():
     if 'G1_ASSETS' in os.environ:
@@ -81,7 +83,7 @@ def scene_xml(cfg):
     world = root.find('worldbody')
     for x in list(world.findall('light')): world.remove(x)
     for x in list(asset.findall('mesh')):
-        if cfg.visual and 'rubber_hand' not in x.get('name','') and (cfg.head or x.get("name")!="head_link"):
+        if (cfg.visual or (cfg.torso_mesh and x.get("name")=="torso_link")) and 'rubber_hand' not in x.get('name','') and (cfg.head or x.get("name")!="head_link"):
             x.set("file",str(assets/'unitree_g1/assets'/Path(x.get('file')).name))
         else: asset.remove(x)
     for body in root.findall('.//worldbody//body'):
@@ -91,7 +93,7 @@ def scene_xml(cfg):
             if geom.get('class')=='foot':
                 geom.attrib.update(rgba='.09 .12 .15 1',group='3')
                 continue
-            if geom.get('class')!='visual' or not cfg.visual or 'rubber_hand' in name or (not cfg.head and name=='head_link') or (name and name in seen):
+            if geom.get('class')!='visual' or (not cfg.visual and not (cfg.torso_mesh and name=="torso_link")) or 'rubber_hand' in name or (not cfg.head and name=='head_link') or (name and name in seen):
                 body.remove(geom)
                 continue
             seen.add(name)
@@ -181,6 +183,20 @@ def scene_xml(cfg):
     if cfg.self_contact:
         pair('left_mount','right_mount',dim=1)
         pair('left_shin','right_shin',dim=1)
+    if cfg.vest:
+        proxy('torso_link','chest_pad',(.088,-.045,.248),.043,(.088,.045,.248))
+        for side in SIDES:
+            for k in range(9):
+                p=root.find(f"contact/pair[@geom1='{side}_pad_{k}'][@geom2='stone']")
+                if p is not None:
+                    p.set('solimp','.60 .94 .0025')
+    if cfg.torso_mesh and cfg.collision!='shell':
+        torso_geom=root.find(".//worldbody//geom[@mesh='torso_link']")
+        torso_geom.attrib.update(name='shell_torso_link',contype='0',conaffinity='0')
+        for pair_geom in list(pairs):
+            if pair_geom.get('geom1') in ('guard_torso','guard_chest','guard_sternum','guard_waist') and pair_geom.get('geom2')=='stone':
+                pairs.remove(pair_geom)
+        pair('shell_torso_link','stone',cfg.body_mu,3,cfg.body_tau)
     if cfg.pad_shape=='tile':
         from .shell import retile
         retile(root,cfg)

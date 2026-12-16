@@ -32,6 +32,7 @@ def replace_proxies(root,cfg,pair):
     con=root.find('contact')
     assert len(root.findall('.//worldbody//geom[@mesh]'))>28
     keep=set(['floor','stone'])
+    if cfg.vest:keep.add('chest_pad')
     for side in SIDES:
         keep.add(side+'_foot')
         keep.add(side+'_mount')

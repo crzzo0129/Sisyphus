@@ -26,6 +26,9 @@ class Task:
     start_phase: float=0.
     load_weight: float=0.
     slip_weight: float=0.
+    motion: str=''
+    drive: float=1.
+    min_speed: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
@@ -46,6 +49,10 @@ class Push:
         self.ids=lambda a:torch.as_tensor(a,device=dev,dtype=torch.long)
         self.horizon=cfg.horizon
         ref=json.loads(Path(__file__).with_name('reference.json').read_text())
+        if cfg.motion:
+            from .motion import read
+            ref=read(cfg.motion)
+            assert ref['meta']['mode']==cfg.mode
         q=np.array(ref['q'])
         u=np.array(ref['u'])
         v=np.array(ref['v'])
@@ -62,7 +69,7 @@ class Push:
                 palm[:,j]=palm[off,j]
             hw[:]=.5
             v[:,21:35]=0.
-        if self.brace:
+        if self.brace and not cfg.motion:
             tag=f"{cfg.mode}_{int(sc.head)}h_{int(sc.slope)}deg_{int(sc.mass)}kg"
             info=ref['braces'][tag]
             self.assisted=info['assisted']
@@ -76,7 +83,8 @@ class Push:
             a=.25 if not self.back else .14
             u[:,:12]+=a*cyclic
             hw[:]=0.
-            self.contact_gid=self.m.geom({'chest':'guard_sternum','shoulder':'left_shoulder_tip','back':'guard_chest'}[cfg.mode]).id
+        if self.brace:
+            self.contact_gid=self.m.geom({'chest':'chest_pad' if sc.vest else 'guard_sternum','shoulder':'left_shoulder_tip','back':'guard_chest'}[cfg.mode]).id
             self.contact_radius=self.m.geom_size[self.contact_gid,0]
         self.frames=len(q)
         self.refq=self.arr(q)
@@ -283,7 +291,7 @@ class Push:
         # Do not pay twice for momentum after letting go of the stone.
         connected=torch.exp(-28.*(rel[:,0]-target_gap-.05).clamp(min=0.))
         alive=1.1*height+.8*rorient+.55*center+.55*matchgap
-        motion=connected*(1.5*track+1.1*follow+1.8*bp.clamp(-.35,.65)+2.2*vx.clamp(-.35,.65))
+        motion=cfg.drive*connected*(1.5*track+1.1*follow+1.8*bp.clamp(-.35,.65)+2.2*vx.clamp(-.35,.65))
         posture=e2(q[:,7:22]-target[:,7:22])
         body_ref=torch.exp(-18.*posture)
         gait=cfg.gait*(.6*feet_r+.45*body_ref)
@@ -319,6 +327,8 @@ class Push:
               (rel[:,1].abs()>.35)|(body[:,1].abs()>.60)|(ball[:,1].abs()>.67)|
               (rollback>.39)|(ball[:,2]<self.sc.radius-.06)|
               (~torch.isfinite(q).all(1))|(~torch.isfinite(v).all(1)))
+        if cfg.min_speed>0.:
+            fail=fail|((self.cnt>135)&(progress<cfg.min_speed*(.02*self.cnt.float()-1.)))
         timeout=(self.cnt>=self.horizon)&~fail
         done=timeout|fail
         rew=(alive+motion+style+gait-rates-.85).clamp(-6,15)*.2-cfg.term*fail
