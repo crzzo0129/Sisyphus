@@ -296,6 +296,13 @@ class Transfer:
             feet=f[:,:,22:24].sum(-1).amin(1)
             support=self.cfg.assurance*(.68*((low-10.)/14.).clamp(0.,1.)
                      -1.8*((18.-low)/18.).clamp(0.,1.)-.65*((60.-feet)/60.).clamp(0.,1.))
+        if self.cfg.mobility and self.summit:
+            # At least one hand should still carry load in the inclination phase.
+            # A heel strike must not leave the other foot unloaded too early.
+            peak_hand=palm.amax(2).amin(1)
+            strong_foot=f[:,:,22:24].sum(-1).amin(1)
+            support-=self.cfg.mobility*(.34*((18.-peak_hand)/18.).clamp(0.,1.)*(target>30.).float()
+                                       +.23*((50.-strong_foot)/50.).clamp(0.,1.))
         if self.summit:
             # Release is the goal once the ball coasts on the deck. A policy
             # must never be paid for chasing the ball with force at this point.
@@ -345,6 +352,16 @@ class Transfer:
             tight=((.054-margin)*16.).clamp(0.,2.)
             tau=e.qfrc_actuator.float()[:,6:35].abs()/self.limits
             penalty+=cfg.risk*(.91*norm2(tight)+8.*norm2((tau-.84).clamp(0.,.2)))
+        if cfg.mobility:
+            # Also score the linear 12 ms preview. None of these terms alter
+            # the joint limits, plant or triggers used for native evaluation.
+            def margin_cost(joints):
+                free=torch.minimum(joints-self.lo,self.hi-joints)
+                knees=torch.stack((joints[:,3],joints[:,9]),dim=1)
+                return (.88*norm2(((.032-free)*23.).clamp(0.,1.2))+
+                        .77*norm2(((.193-knees)*16.).clamp(0.,1.2)))
+            penalty+=cfg.mobility*(margin_cost(q[:,7:36])+
+                         .65*margin_cost(q[:,7:36]+.012*v[:,6:35]))
         if cfg.assurance:
             stop=(self.phase>=self.frames-36).float()
             fast=norm2(v[:,35:38]).clamp(max=.015)

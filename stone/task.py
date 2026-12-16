@@ -41,6 +41,7 @@ class Task:
     lateral_power: int=0
     reserve: float=0.
     reset_jitter: float=0.
+    mobility: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)

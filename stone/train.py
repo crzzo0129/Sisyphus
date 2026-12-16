@@ -86,11 +86,11 @@ def run(a):
     if a.lateral_power and (a.inputs!='kinematic' or a.lateral_power not in (1,2,3,4)):
         raise ValueError('support weighting needs a leg-state actor and powers 1 through 4')
     if a.reserve and a.mode!='transfer':raise ValueError('Reserve requires a transfer policy')
-    if (a.mentor or a.asymmetric or a.reset_jitter) and a.mode!='transfer':
+    if (a.mentor or a.asymmetric or a.reset_jitter or a.mobility) and a.mode!='transfer':
         raise ValueError('Transfer task required')
-    if a.reset_jitter<0 or a.imitate<0 or (bool(a.imitate)!=bool(a.mentor)):
+    if a.mobility<0 or a.reset_jitter<0 or a.imitate<0 or (bool(a.imitate)!=bool(a.mentor)):
         raise ValueError('Check jitter, mentor and imitation arguments')
-    task=Task(reset_jitter=a.reset_jitter,reserve=a.reserve,lateral_power=a.lateral_power,deck_weight=a.deck_weight,assurance=a.assurance,alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
+    task=Task(mobility=a.mobility,reset_jitter=a.reset_jitter,reserve=a.reserve,lateral_power=a.lateral_power,deck_weight=a.deck_weight,assurance=a.assurance,alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release,contact_slip=a.contact_slip,pacing=a.pacing)
     path=Path(a.out).resolve()
@@ -293,7 +293,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
-                    motion='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,mentor='',imitate=0.,reset_jitter=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
+                    motion='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,mentor='',imitate=0.,reset_jitter=0.,mobility=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():
