@@ -184,6 +184,7 @@ class Trace:
         summary['active_geom']='chest_pad' if s.p.vest else s.p.contact_geom
         summary['curved_palms']=s.p.pads
         if getattr(s,'padding_spec',None):summary['padding_spec']=s.padding_spec
+        summary['impratio']=float(s.m.opt.impratio)
         if s.p.pads:
             for i,name in enumerate(('left','right')):
                 num=np.sum(a['pad_load'][:,i]>.3,axis=1)
@@ -207,10 +208,11 @@ def replay(name,check=True):
     info=json.loads(str(a['report']))
     pad=info.get('padding_spec') or {}
     pair=pad if 'friction_ref' in pad else None
-    m,d,g=make(Case('chest' if plan.direction>0 else 'back',plan.angle,plan.mass,plan.head,plan.vest,plan.pads),True,float(info['dt_ms'])*1e-3,brace_pair=pair)
+    m,d,g=make(Case('chest' if plan.direction>0 else 'back',plan.angle,plan.mass,plan.head,plan.vest,plan.pads,plan.contact_geom=='back_guard'),True,float(info['dt_ms'])*1e-3,brace_pair=pair)
     if 'shell_solref_s' in info:
         m.geom_solref[m.geom('ball').id,0]=info['shell_solref_s']
         m.geom_solref[m.geom_contype & 2 != 0,0]=info['shell_solref_s']
+    if 'impratio' in info:m.opt.impratio=info['impratio']
     if pad and pair is None:
         spec=info['padding_spec']
         gid=m.geom('chest_pad').id

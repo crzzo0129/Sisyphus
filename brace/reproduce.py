@@ -36,7 +36,11 @@ def run(case,source,geometry=True):
         raise FileNotFoundError('Set G1_ASSETS to the assets directory containing playground_g1/xmls and unitree_g1/assets')
     spec=provision(case,source)
     out='run_'+case
-    a,r,z,rec=route(spec,cycles=spec['cycles'],seconds=spec['seconds'],out=out)
+    if 'acceleration_bias' in spec:
+        from phase_bias import rollout
+        a,r,z,rec=rollout(spec,out)
+    else:
+        a,r,z,rec=route(spec,cycles=spec['cycles'],seconds=spec['seconds'],out=out)
     if a.d.time<a.N*a.step-.0001:
         raise RuntimeError('Simulation ended before the hold. Check the engine and original asset versions.')
     guard=audit_contacts(out)

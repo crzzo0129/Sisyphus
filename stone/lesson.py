@@ -14,7 +14,7 @@ def extract(name,tag):
     t=a['t']
     recipe=json.loads(path.with_suffix('.json').read_text())
     s=recipe['scene']
-    assert not recipe['fast']
+    assert not recipe.get('fast',False) and not recipe.get('short',False)
     stride=round(.02/(t[1]-t[0]))
     idx=np.arange(0,len(t)-stride+1,stride)
     assert abs(t[0])<1e-12 and np.allclose(np.diff(t),s['dt']) and abs(s['dt']*stride-.02)<1e-9
@@ -29,6 +29,8 @@ def extract(name,tag):
     meta=dict(mode='transfer',slope=s['slope'],mass=s['mass'],head=False,vest=True,period=.76,seconds=.02*len(idx),
               teacher_hz=round(1/s['dt']),ctrl_hz=50,
               digest={k:digest(k) for k in ('qpos','qvel','ctrl','N')})
+    if recipe.get('grade'):
+        meta['grade']=recipe['grade']
     obj=dict(meta=meta,q=q.round(8).tolist(),v=v.round(7).tolist(),u=mean('ctrl').round(7).tolist(),
              loads=mean('N')[:,:5].round(5).tolist())
     output=Path(__file__).with_name('cycle_'+tag+'.json')

@@ -34,6 +34,7 @@ class Case:
     head: bool = False
     vest: bool = False
     pads: bool = False
+    backguard: bool = False
 
     @property
     def key(self):
@@ -109,6 +110,12 @@ def build(case: Case, physics=True, dt=.002, brace_pair=None):
             robot['chest_pad']=name
             ET.SubElement(body,"geom",name="chest_pad",type="capsule",size=".043",
                           fromto=".088 -.045 .248 .088 .045 .248",mass="0",rgba=".09 .38 .42 1")
+        if name=="torso_link" and case.backguard:
+            # Explicit visible rear guard. The original trunk, rear cover and
+            # neck mount are still active. Their mass properties are unchanged.
+            robot['back_guard']=name
+            ET.SubElement(body,"geom",name="back_guard",type="capsule",size=".055",
+                          fromto="-.078 -.043 .225 -.078 .043 .225",mass="0",rgba=".10 .43 .44 1")
     body_ball = ET.SubElement(world,"body",name="ball",pos=f"1.5 0 {R}")
     ET.SubElement(body_ball,"freejoint",name="ball_joint")
     ET.SubElement(body_ball,"geom",name="ball",type="sphere",size=str(R),mass=str(case.mass),
@@ -121,7 +128,7 @@ def build(case: Case, physics=True, dt=.002, brace_pair=None):
         if brace_pair:
             name=brace_pair['geom']
             if name not in robot:raise ValueError(f'Unknown brace geometry {name}')
-            pair(name,"ball",MU_BRACE,sol=fmt(brace_pair['ref']))
+            pair(name,"ball",brace_pair.get('friction',MU_BRACE),sol=fmt(brace_pair['ref']))
             contact[-1].set("solimp",fmt(brace_pair['imp']))
             contact[-1].set("solreffriction",fmt(brace_pair["friction_ref"]))
         # Broadphase rejection avoids checking every high-resolution mesh against

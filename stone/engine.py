@@ -32,7 +32,8 @@ class Engine:
             # Replace per-world GPU printf with the aggregate diagnostic in train.py.
             # Keep all memory/contact/constraint overflow errors enabled.
             self.wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
-            self.d=mw.make_data(self.m,nworld=n,nconmax=34,njmax=168)
+            self.contacts,self.constraints=(50,256) if cfg.course else (34,168)
+            self.d=mw.make_data(self.m,nworld=n,nconmax=self.contacts,njmax=self.constraints)
             fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xquat','qfrc_actuator','time']
             for k in fields:
                 setattr(self,k,wp.to_torch(getattr(self.d,k)))
@@ -73,7 +74,7 @@ class Engine:
         if self.cuda:
             nefc=self.nefc.max().item()
             ncon=self.ncon[0].item()
-            if nefc>=168 or ncon>=self.n*34:
+            if nefc>=self.constraints or ncon>=self.n*self.contacts:
                 raise RuntimeError(f'capacity: contacts={ncon} constraints={nefc}')
         return bool(torch.isfinite(self.qpos).all())
 

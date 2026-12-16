@@ -21,7 +21,7 @@ def inspect(name,step=.04,self_dt=.20):
     plan=Plan(**json.loads(str(a['plan'])))
     active='chest_pad' if plan.vest else plan.contact_geom
     m,d,geometry=make(Case('back' if plan.direction<0 else 'chest',plan.angle,plan.mass,
-                       plan.head,plan.vest,plan.pads),False)
+                       plan.head,plan.vest,plan.pads,plan.contact_geom=='back_guard'),False)
     if 'head_link' not in mesh_source():raise ValueError('Missing original head STL')
     b=m.geom('ball').id
     query=['torso_link','logo_link','left_shoulder_roll_link','right_shoulder_roll_link']

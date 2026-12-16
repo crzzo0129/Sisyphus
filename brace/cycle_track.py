@@ -75,12 +75,13 @@ class Cycle:
         self.soft=float(time)
         return self
 
-    def padding(self,ref,imp,friction_ref=None,geom=None):
+    def padding(self,ref,imp,friction_ref=None,geom=None,friction=None):
         """Set only the active brace-to-stone pair, leaving sole and palm pairs intact."""
         if friction_ref:
             name=self.m.geom(self.idtorso).name
             if geom and name!=geom:raise ValueError(f'Expected {name}, received {geom}')
             self.padding_spec=dict(ref=list(ref),imp=list(imp),friction_ref=list(friction_ref),geom=name)
+            if friction is not None:self.padding_spec['friction']=float(friction)
             self.m,self.d,_=make(self.c.case,True,self.dt,brace_pair=self.padding_spec)
             self.low,self.high=self.m.actuator_ctrlrange.T
             self.shell(getattr(self,'soft',.006))

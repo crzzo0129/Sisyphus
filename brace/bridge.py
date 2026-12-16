@@ -15,7 +15,7 @@ class Bridge:
         self.c=c=s.c
         self.p=p=s.p
         self.drag=drag
-        self.upper=.877 if p.direction<0 and not p.head else p.contact_limit
+        self.upper=.877 if p.direction<0 and not p.head and p.contact_geom!='back_guard' else p.contact_limit
         self.m,self.d=c.m,c.d
         self.b=self.m.geom('ball').id
         self.ref,self.xb=c.unpack(s.y)
@@ -172,7 +172,7 @@ class Bridge:
                     ((fpos-self.foot)/[.00065,.00075,.00040]).ravel(),
                     (rpy/[.006,.008,.023]).ravel(),
                     [push[1]/(.18 if k==0 else 14.)],np.minimum(fz-(6. if k>=self.n-1 else 30.),0.)/2.,
-                    np.maximum(xy-(p.mu_foot-.045)*fz,0.)/2.,
+                    np.maximum(xy-(p.mu_foot-min(.045,p.traction_margin))*fz,0.)/2.,
                     (wrench_cap/[.14,.4,.35]).ravel(),
                     np.minimum(xgap-min(.027,p.ang_margin),0.)/.005,
                     np.minimum(ugap-min(.032,p.ctrl_margin),0.)/.015,

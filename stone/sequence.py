@@ -98,10 +98,25 @@ class Transfer:
         gap=q[:,36]-self.start-(r[:,36]-self.x0)
         tick=torch.stack((i.float()/self.last,4.*q[:,1],10.*(q[:,2]-r[:,2]),gap*4.,
                     self.velocity_ema*3.,w[:,35]*3.,6.*(q[:,37]-r[:,37])),dim=-1)
-        x=torch.cat((tick,(loc-goal)*15.,(q[:,3:7]-r[:,3:7])*7.,
+        off=(loc-goal)*15.
+        base_v=2.*(v[:,:3]-w[:,:3])
+        ball_v=v[:,35:41]
+        if self.cfg.inputs in ('inertial','robot'):
+            # Preserve dimensionality for transfer of the actor. Remove ball position,
+            # velocity, orientation, integrated progress and all derived observations.
+            tick[:,3:5]=0.
+            tick[:,6]=0.
+            off=torch.zeros_like(off)
+            ball_v=torch.zeros_like(ball_v)
+        if self.cfg.inputs=='inertial':
+            # Ideal IMU attitude, body angular velocity and 29 joint encoders.
+            # The motion clock and its fixed reference do not sense the world.
+            tick[:,1:3]=0.
+            base_v=torch.zeros_like(base_v)
+        x=torch.cat((tick,off,(q[:,3:7]-r[:,3:7])*7.,
             (q[:,7:36]-r[:,7:36])*5.,(r[:,7:36]-self.rest)*1.5,
-            2.*(v[:,:3]-w[:,:3]),.7*v[:,3:6],.25*v[:,6:35],
-            2.2*v[:,35:38],v[:,38:41],self.prev,
+            base_v,.7*v[:,3:6],.25*v[:,6:35],
+            2.2*ball_v[:,:3],ball_v[:,3:],self.prev,
             (self.refq[j,7:36]-r[:,7:36])*5.,(self.refq[k,7:36]-r[:,7:36])*3.,
             self.loads[i,:3]/75.,self.loads[j,:3]/75.,self.loads[i,3:5]/270.),dim=1)
         return torch.nan_to_num(x).clamp_(-6.,6.)

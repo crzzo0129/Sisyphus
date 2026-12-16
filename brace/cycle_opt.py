@@ -55,6 +55,7 @@ class Plan:
     hand_share:float=0.
     knee_min:float=-.10
     sphere_limit:float=10.
+    traction_margin:float=.055
 
 def path(plan,u):
     """Foot center targets relative to a translating origin."""
@@ -75,7 +76,7 @@ class Periodic:
         self.n=plan.n
         assert self.n%3==0
         self.dt=plan.period/self.n
-        self.case=Case('chest' if plan.direction>0 else 'back',plan.angle,plan.mass,plan.head,plan.vest,plan.pads)
+        self.case=Case('chest' if plan.direction>0 else 'back',plan.angle,plan.mass,plan.head,plan.vest,plan.pads,plan.contact_geom=='back_guard')
         self.m,self.d,self.geoms=make(self.case,False)
         self.jb=self.m.geom('ball').id
         self.foot=np.array([self.m.geom(i+"_foot").id for i in ["left","right"]])
@@ -91,6 +92,9 @@ class Periodic:
             self.handids=[self.m.geom(s+"_pad_4").id for s in ("left","right")]
             self.gap_min[-2:]=.011
         if plan.contact_geom=="logo_link":self.gap_min[0]=.00025
+        if plan.contact_geom=="back_guard":
+            self.nearids=np.r_[self.nearids,self.m.geom('torso_link').id]
+            self.gap_min=np.r_[self.gap_min,.008]
         if plan.head:
             self.nearids=np.r_[self.nearids,self.m.geom('head_link').id]
             self.gap_min=np.r_[self.gap_min,plan.head_gap]
@@ -281,7 +285,7 @@ class Periodic:
                             (rpy*fwt/[.006,.008,.023]).ravel(),
                             [push[1]/2.],
                             np.minimum(fz-125.*w,0.)/2.,
-                            np.maximum(xy-(p.mu_foot-.055)*fz,0.)/2.,
+                            np.maximum(xy-(p.mu_foot-p.traction_margin)*fz,0.)/2.,
                             (wrench_caps/[.12,.35,.3]).ravel(),
                             np.minimum(xmargin-p.ang_margin,0.)/.005,
                             np.minimum(poses[k,[10,16]]-p.knee_min,0.)/.008,

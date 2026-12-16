@@ -33,6 +33,7 @@ class Task:
     release: float=0.
     contact_slip: float=0.
     pacing: float=0.
+    inputs: str='full'
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)

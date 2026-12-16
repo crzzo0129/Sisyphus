@@ -1,0 +1,67 @@
+"""Check the ramp geometry, observation masks and cross-backend pressure sensors."""
+from dataclasses import replace
+import argparse
+import numpy as np
+import torch
+from .model import Scene,build
+from .motion import read
+from .task import Task,make_task
+from .engine import Engine,Single
+from .pressure import label_map
+
+def pair(name):
+    z=read(name)
+    cfg=Scene(head=False,torso_mesh=True,vest=True,matched=True,slope=12.,mass=30.,dt=.002,
+              hand_mu=.28,body_mu=.18,pad_shape='tile',compliance=.018644495991675683,
+              sole_tau=.006,ball_tau=.016,shear_tau=.15,body_tau=.018,iterations=10,
+              course=z['meta']['grade'])
+    task=Task(mode='transfer',motion=name,load_weight=1.2,contact_slip=5.,horizon=len(z['q']),period=.76)
+    return cfg,task
+
+def check(name='ramp16',n=0):
+    torch.set_num_threads(1)
+    cfg,task=pair(name)
+    cpu=Single(build(cfg),cfg.dt,True)
+    labels=label_map(cpu.m)
+    assert int((labels<0).sum())==cfg.course['chords']+2
+    a=make_task(cpu,cfg,task)
+    a.reset_all(True)
+    # Change every coordinate withheld from each actor. No masked channel may leak.
+    for mode in ['robot','inertial']:
+        task.inputs=mode
+        x=a.observe().clone()
+        q,v=cpu.qpos.clone(),cpu.qvel.clone()
+        q[:,36:]+=1.
+        v[:,35:]+=1.
+        a.velocity_ema+=1.
+        if mode=='inertial':
+            q[:,:3]+=1.
+            v[:,:3]+=1.
+        assert torch.equal(x,a.observe(q,v)),mode
+    task.inputs='full'
+    print('observation masks pass',a.obs_dim,'geometry',cpu.m.ngeom,'pairs',cpu.m.npair)
+    if n:
+        gpu=Engine(cfg,n,'cuda',pressure=True)
+        b=make_task(gpu,cfg,task)
+    for phase in (0.,.24,.45,.53,.61,.76,.85,.96):
+        task.start_phase=phase
+        a.reset_all(True)
+        r1=a.step(torch.zeros(1,29),False)[0]
+        p1=cpu.gauge.force.numpy()
+        foot=p1[0,:,22:24].sum(-1)
+        print('phase',phase,'foot',foot.mean(),'N, loads',p1[0,:,0:18].sum(-1).mean(),p1[0,:,19].mean())
+        assert foot.mean()>40.
+        if n:
+            b.reset_all(True)
+            r2=b.step(torch.zeros(n,29,device='cuda'),False)[0]
+            p2=gpu.gauge.force.cpu().numpy()
+            qe=np.abs(gpu.qpos.cpu().numpy()-cpu.qpos.numpy()).max()
+            re=float((r2.cpu()-r1).abs().max())
+            print('abs CPU/GPU',qe,re,'force',np.abs(p1-p2).max())
+            assert qe<.0015 and re<.05
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--name',default='ramp16')
+    p.add_argument('--gpu',type=int,default=0)
+    a=p.parse_args()
+    check(a.name,a.gpu)

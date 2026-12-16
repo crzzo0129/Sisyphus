@@ -31,3 +31,8 @@ The original combined torso inertia is retained when removing head geometry. The
 Every plan starts from zero velocity, accelerates, alternates steps, brakes and holds for 3.2 s under load. Small residual motion is expected. `*_contacts.json` reports actual contact coverage and transient unloading at each physics step. `*_geometry.json` reports a separate sampled distance audit including head clearance. Negative head clearance in a headless case is the counterfactual result of restoring the head mesh at that pose. The selective self-collision model and sampled distance checks cannot certify exhaustive collision freedom.
 
 `*_verification.json` reports expected and observed scalar measures, command replay errors and SHA-256 comparisons of the generated state arrays. Exact hashes can differ across machine architectures, simulation builds or numerical libraries. Inspect trajectory length, displacement, joint margins, residual drift and replay error together. The published numerical references make it possible to recompute the entire closed-loop rollout without distributing raw recorded motions.
+
+
+## Additional conditions
+
+See [the 22 degree comparison](BACK22.md) and [extended holding and heavier pushing](NUMERICS.md) for six additional controller references.

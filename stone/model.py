@@ -43,6 +43,7 @@ class Scene:
     vest: bool = False
     shear_tau: float = 0.
     matched: bool = False
+    course: dict | None = None
 
 def assets_path():
     if 'G1_ASSETS' in os.environ:
@@ -227,7 +228,18 @@ def scene_xml(cfg):
                 p.attrib.update(solimp='.80 .96 .0018',solreffriction=fmt([cfg.shear_tau,1.]))
     return ET.tostring(root,encoding='unicode')
 
+def course_grade(cfg):
+    if not cfg.course:return None
+    g=cfg.course.copy()
+    delta=g['final_deg']-g['initial_deg']
+    # A gravity-randomized trial rotates the entire incline, preserving rise.
+    g.update(initial_deg=cfg.slope,final_deg=cfg.slope+delta)
+    return g
+
 def build(cfg):
+    if cfg.course:
+        from .hill import make
+        return make(cfg,course_grade(cfg))[0]
     return dims(mj.MjModel.from_xml_string(scene_xml(cfg)))
 
 def arm_pose():

@@ -78,7 +78,8 @@ def analyze(name,save=None):
     assert not np.any(d.qfrc_applied) and not np.any(d.xfrc_applied)
     ball=m.geom('stone' if 'hand_mu' in scene else 'ball').id
     floors={j for j in range(m.ngeom) if m.geom(j).name=='floor' or m.geom(j).name.startswith('grade_')}
-    grade=json.loads(str(a['meta'])).get('grade') if 'meta' in a else None
+    grade=(json.loads(str(a['meta'])) if 'meta' in a else
+           json.loads(Path(name).with_suffix('.json').read_text(encoding='utf8'))).get('grade')
     visited={'foot':set(),'ball':set()}
     ground_count=0
     axis_min=1.
@@ -221,6 +222,7 @@ def analyze(name,save=None):
        ball_slide_mps=roll.sum()/max(1.,ballz.sum()),mean_uphill_N=normal_x.mean(),max_depth_mm=dict(depth),
        peak_actuator_ratio=rat.max(),saturation_any_pct=100*(rat>=.9999).any(1).mean(),
        peak_wrist_Nm=abs(torque[:,[19,20,21,26,27,28]]).max(),minimum_joint_margin_rad=margin.min(),
+       peak_wrist_pitch_yaw_Nm=abs(torque[:,[20,21,27,28]]).max(),
        peak_joint_speed=float(abs(v[:,6:35]).max()),joint_positive_J=np.maximum(work,0).sum(),**pressure)
     if np.isfinite(gaps).all():
         clear=(gaps>.005)&(total[:,::-1]>10.)

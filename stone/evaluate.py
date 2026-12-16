@@ -69,10 +69,18 @@ def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt
             distance_body_m=round(float(q[-1,0]-initial[0]),6),
             peak_rollback_m=round(float((np.maximum.accumulate(x)-x).max()),6),
             s3_time=float((np.argmax(x>=3)+1)*.02) if x.max()>=3 else None)
+    grade=None
+    if sim.course:
+        from .model import course_grade
+        from .hill import terrain_metrics
+        grade=course_grade(sim)
+        progress,height,finish=terrain_metrics(grade,np.vstack((initial,q[:-1])),q[-1],sim.radius)
+        row.update(arc_m=round(float(progress[-1]),6),rise_m=round(float(height),6),final_slope=round(finish,4))
     if out:
         p=Path(out)
         p.parent.mkdir(parents=True,exist_ok=True)
         meta=dict(scene=asdict(sim),rollout=row,task=asdict(cfg),train_slope=train_slope,train_mass=train_mass)
+        if grade:meta['grade']=grade
         t,q,v,u=map(np.asarray,zip(*states))
         np.savez_compressed(p.with_suffix('.npz'),t=t,qpos=q,qvel=v,ctrl=u,meta=json.dumps(meta),
                             qpos_final=eng.d.qpos,qvel_final=eng.d.qvel)

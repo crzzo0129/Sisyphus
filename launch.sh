@@ -35,6 +35,9 @@ experiment () {
     7) cfg=(--mode free --gait 0 --style 0 --prior 0 --seed 71) ;;
     *) exit 2 ;;
   esac
+  if [[ "${COURSE_CHECK:-}" != "" ]]; then
+    "$PY" -u -m stone.test_course --name "$COURSE_CHECK" --gpu 64
+  fi
   "$PY" -u -m stone.train --resume --out "$OUT/worker_$idx" "${cfg[@]}" "$@"
 }
 run_gpu () {

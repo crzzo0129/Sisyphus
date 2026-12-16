@@ -7,7 +7,7 @@ from .pressure import label_map
 def _gather(n:wp.array(dtype=wp.int32), gid:wp.array(dtype=wp.vec2i),
             wid:wp.array(dtype=wp.int32), address:wp.array2d(dtype=wp.int32),
             constraint:wp.array2d(dtype=wp.float32), labels:wp.array(dtype=wp.int32),
-            stone:int, floor:int, lf:int, rf:int, vel:wp.array2d(dtype=wp.float32),
+            stone:int, lf:int, rf:int, vel:wp.array2d(dtype=wp.float32),
             sub:int, out:wp.array3d(dtype=wp.float32)):
     i=wp.tid()
     if i>=n[0]:return
@@ -16,8 +16,9 @@ def _gather(n:wp.array(dtype=wp.int32), gid:wp.array(dtype=wp.vec2i),
     g=gid[i]
     w=wid[i]
     normal=wp.max(0.,constraint[w,a])
-    if g[0]==floor or g[1]==floor:
-        foot=wp.where(g[0]==floor,g[1],g[0])
+    if g[0]<0 or g[1]<0:return
+    if labels[g[0]]==-1 or labels[g[1]]==-1:
+        foot=wp.where(labels[g[0]]==-1,g[1],g[0])
         if foot!=lf and foot!=rf:return
         j=wp.where(foot==lf,22,23)
         wp.atomic_add(out,w,sub,j,normal)
@@ -48,7 +49,7 @@ class WarpGauge:
         self.force=wp.to_torch(self.out)
         c=e.d.contact
         self.args=[e.d.nacon,c.geom,c.worldid,c.efc_address,e.d.efc.force,self.labels,e.m.geom('stone').id,
-                   e.m.geom('floor').id,e.m.geom('left_foot').id,e.m.geom('right_foot').id,e.d.efc.vel]
+                   e.m.geom('left_foot').id,e.m.geom('right_foot').id,e.d.efc.vel]
         self.n=c.worldid.shape[0]
     def sense(self,k):
         wp.launch(_gather,dim=self.n,inputs=self.args+[k,self.out])

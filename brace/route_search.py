@@ -55,12 +55,14 @@ def route(spec,cycles=None,seconds=0.,out=None,verify=False):
     if spec.get('padding') and spec.get('refit_padding'):a.padding(**spec['padding'])
     linearize_route(a,spec['epsilon'])
     if spec.get('padding') and not spec.get('refit_padding'):a.padding(**spec['padding'])
+    if spec.get('impratio'):a.m.opt.impratio=spec['impratio']
     a.riccati(repeats=1,**{k:spec[k] for k in ('reg','feet','ball','ankle')})
     r,z,rec=simulate(a,name=out,affine=spec['affine'],gauge=spec.get('gauge',0.))
     if out:
         settings={k:spec[k] for k in ('reg','ankle','feet','affine','ball','name','soft','epsilon','bridge','before','after','dt')}
         settings.update(cycles=cycles,seconds=seconds)
         if 'gauge' in spec:settings['gauge']=spec['gauge']
+        if 'impratio' in spec:settings['impratio']=spec['impratio']
         if spec.get('padding'):settings.update(padding=spec['padding'],refit_padding=spec.get('refit_padding',False))
         (DYNAMIC/(out+'_recipe.json')).write_text(json.dumps(settings,indent=2))
     if verify and out:replay(out)

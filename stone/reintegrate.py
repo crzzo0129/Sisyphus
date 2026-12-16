@@ -35,7 +35,9 @@ def from_file(name):
     s=meta['scene']
     if 'mu_sole' in s:
         from gait_seed.scene import make,Scene
-        if meta.get('grade'):
+        if meta.get('transition'):
+            m=mj.MjModel.from_xml_path(str(Path(name).with_suffix('.xml')))
+        elif meta.get('grade'):
             from .hill import Grade,Surface
             from gait_seed.terrain import make_ramp
             m=make_ramp(Scene(**s),Surface(Grade(**meta['grade'])),tile9=meta.get('plan',{}).get('tile9',False))
