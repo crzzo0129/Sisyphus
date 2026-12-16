@@ -63,7 +63,7 @@ class Twin:
                 else:assert abs(peak-((23.5,70.83),(14.03,102.52))[j][i])<.01,peak
         self.chart=Image.new('RGB',(1920,1080),INK)
         D=ImageDraw.Draw(self.chart)
-        text(D,35,42,'西西弗斯     /     17° 陡坡    ·    30 kg',30,WHITE,True)
+        text(D,35,42,f"西西弗斯     /     {hill.g.high_deg:g}° 陡坡    ·    {meta['scene']['mass']:g} kg",30,WHITE,True)
         text(D,960,42,'同一机体   /   同一起点   /   全身反馈控制',26,FAINT,anchor='mm')
         for j,(title,color) in enumerate([('双掌持续推进',MINT),('胸垫与双掌接力',GOLD)]):
             x=33+952*j

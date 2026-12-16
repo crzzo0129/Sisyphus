@@ -46,8 +46,14 @@ class Turning(Peak):
             [44.,-10.,3.,4.42,30.7,.47,-.02],
             [49.,-28.,10.,5.09,32.,.46,.035],
             [54.,-46.,17.,7.75,33.,.48,.065]])
+        if delay>0.:
+            intro=np.array([[-delay,-49.,20.,6.45,32.5,.51,.06],
+                            [-.73*delay,-31.,14.,4.84,31.,.51,.018],
+                            [-.39*delay,-10.,7.,4.12,31.,.50,-.03],
+                            [-.18*delay,-22.,11.,4.85,31.,.50,.02]])
+            keys=np.vstack((intro,keys))
         local=self.t-delay
-        self.cam=PchipInterpolator(keys[:,0],keys[:,1:],axis=0)(np.clip(local,0.,54.))
+        self.cam=PchipInterpolator(keys[:,0],keys[:,1:],axis=0)(np.clip(local,keys[0,0],54.))
         alpha=self.cam[:,4:5]
         target=self.q[:,:3]*(1.-alpha)+self.q[:,36:39]*alpha
         self.focus=gaussian_filter1d(target,.34*self.fps,axis=0,mode='nearest')+self.cam[:,5:6]*self.st.up

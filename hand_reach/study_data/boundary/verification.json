@@ -1,0 +1,45 @@
+{
+  "new_rollouts": 112,
+  "used_earlier_rows": 48,
+  "overlap": [
+    {
+      "trial": "early__retain6_d4180_c06",
+      "previous": "settle_steerwide_d4180_c06",
+      "mode": "hands",
+      "qhash": "b3de6159e09cfb2a051ad8bddb07f93ab5f5f6c3899fa56fd30022a800c6eefc"
+    },
+    {
+      "trial": "early__lean_d4180_c06",
+      "previous": "lean_d4180_c06",
+      "mode": "hybrid",
+      "qhash": "61cd3db78daf6c5256d8b31c710ff74181f7714db630d208641bf984e1b22308"
+    },
+    {
+      "trial": "late__retain6_d4560_c06",
+      "previous": "settle_steerwide_d4560_c06",
+      "mode": "hands",
+      "qhash": "4821ac16eeaf580f26ebc3620d6ecb225ba0ade6a64299df4b03acd9cde7cdc5"
+    },
+    {
+      "trial": "late__lean_d4560_c06",
+      "previous": "lean_d4560_c06",
+      "mode": "hybrid",
+      "qhash": "fae2da4a8d00df456e0526a763720a3ac3d093b3781352c6b9ca64d0366f8ee1"
+    }
+  ],
+  "max_replay_error": 0.0,
+  "max_cap_error": 1.4210854715202004e-14,
+  "max_soft_error": 5.329070518200751e-15,
+  "max_contact_mu_error": 0.0,
+  "contact_sample_s": 0.02,
+  "conditions": [
+    "base",
+    "early",
+    "foot_m5",
+    "foot_p5",
+    "late",
+    "palm_m5",
+    "palm_p5"
+  ],
+  "contact_field": "mjContact.friction[:2] for loaded contacts, normal force > 1e-6 N"
+}

@@ -12,13 +12,13 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from itertools import product
 from hashlib import sha256
-import csv,json,argparse
+import csv,json,argparse,math
 import torch
 import numpy as np
 import mujoco as mj
 
 class CrestMeter(Meter):
-    """Record error of the loaded normals on the actual circular cylinder."""
+    """Check loaded normals on all terrain, including the ends of boxes."""
     def __init__(self,m,dec,s):
         super().__init__(m,dec)
         self.hull=s.g.top=='circlemesh'
@@ -30,6 +30,21 @@ class CrestMeter(Meter):
         self.center=s.center
         self.floor={m.geom('left_foot').id:0,m.geom('right_foot').id:1,m.geom('stone').id:2}
         self.max_error=np.zeros(3)
+        self.regular=np.zeros(3)
+        self.curve=np.zeros(3)
+        self.boxes={}
+        for gid in range(m.ngeom):
+            key=m.geom(gid).name
+            if gid==self.cylinder or not (key=='floor' or key.startswith('grade_')):continue
+            assert m.geom_type[gid]==mj.mjtGeom.mjGEOM_BOX and m.geom_bodyid[gid]==0
+            rot=np.empty(9)
+            mj.mju_quat2Mat(rot,m.geom_quat[gid])
+            self.boxes[gid]=rot.reshape(3,3)[:,2].copy()
+        self.bar=math.cos(math.radians(2.))
+        self.ca=-1
+        self.first_bad_s=None
+        self.worst_shape=-1
+        self.worst_N=0.
         self.frames=0
         self.peak=0.
         self.impulse=0.
@@ -37,28 +52,38 @@ class CrestMeter(Meter):
         self.dt=m.opt.timestep
     def observe(self,d,k,store):
         super().observe(d,k,store)
-        if not self.hull and d.qpos[36]<self.center[0]-2.:return
+        self.ca+=1
         bad=False
         for c in d.contact:
             if c.efc_address<0:continue
-            if c.geom1==self.cylinder:obj=c.geom2;sign=1.
-            elif c.geom2==self.cylinder:obj=c.geom1;sign=-1.
+            a,b=c.geom1,c.geom2
+            if a in self.floor:obj,ground,sign=a,b,-1.
+            elif b in self.floor:obj,ground,sign=b,a,1.
             else:continue
-            if obj not in self.floor:continue
+            if ground!=self.cylinder and ground not in self.boxes:continue
             j=self.floor[obj]
             f=d.efc_force[c.efc_address]
-            if f<1.e-8:continue
-            if self.hull:
+            if f<=0.:continue
+            curved=ground==self.cylinder
+            if not curved:
+                cos=sign*(self.boxes[ground]@c.frame[:3])
+            elif self.hull:
                 from .crest_scene import hull_normal
                 cos=sign*(hull_normal(self.s,c.pos)@c.frame[:3])
             else:
                 p=c.pos-self.center
                 p[1]=0.
                 cos=sign*(p@c.frame[:3])/np.linalg.norm(p)
-            error=np.degrees(np.arccos(min(1.,max(-1.,cos))))
+            error=math.degrees(math.acos(min(1.,max(-1.,cos))))
+            bucket=self.curve if curved else self.regular
+            bucket[j]=max(bucket[j],error)
+            if error>self.max_error.max():
+                self.worst_shape=ground
+                self.worst_N=f
             self.max_error[j]=max(self.max_error[j],error)
-            self.total+=self.dt*f
-            if error>2.:
+            if curved:self.total+=self.dt*f
+            if cos<=self.bar:
+                if self.first_bad_s is None:self.first_bad_s=self.ca*self.dt
                 bad=True
                 self.peak=max(f,self.peak)
                 self.impulse+=self.dt*f
@@ -218,6 +243,9 @@ def trial(item,inspect=None):
                shoulder_peak=float(abs(shoulder).max()),shoulder_total=float((shoulder**2).sum()*test.dt))
     out.update(normal_L=g.max_error[0],normal_R=g.max_error[1],normal_ball=g.max_error[2],
                bad_ms=round(1000.*test.dt*g.frames,3),bad_peak=g.peak,bad_impulse=g.impulse,
+               ground_scope='all',straight_peak_deg=g.regular.max(),crown_peak_deg=g.curve.max(),
+               first_bad_s=g.first_bad_s,worst_N=g.worst_N,
+               worst_ground=m.geom(g.worst_shape).name if g.worst_shape>=0 else None,
                curved_impulse=g.total,pass_normals=bool(g.max_error.max()<2.),
                passed=bool(out['clean'] and g.max_error.max()<2.))
     return dict(checkpoint=Path(name).stem,steps=record['steps'],motion=cfg.motion,mass=mass,
