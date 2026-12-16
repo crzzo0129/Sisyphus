@@ -96,6 +96,7 @@ def main():
     ap.add_argument('--sole-tau',type=float)
     ap.add_argument('--ball-tau',type=float)
     ap.add_argument('--body-tau',type=float)
+    ap.add_argument('--shear-tau',type=float)
     ap.add_argument('--pad-tau',type=float)
     ap.add_argument('--hand-mu',type=float)
     args=ap.parse_args()
@@ -109,7 +110,7 @@ def main():
         for phase in args.phase:
             out=args.out
             if out: assert len(args.phase)==len(args.checkpoints)==1
-            overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
+            overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
             if args.shell: overrides['collision']='shell'
             if args.pad_tau:overrides['compliance']=args.pad_tau
             result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed,overrides)

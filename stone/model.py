@@ -41,6 +41,7 @@ class Scene:
     body_tau: float = .012
     torso_mesh: bool = False
     vest: bool = False
+    shear_tau: float = 0.
 
 def assets_path():
     if 'G1_ASSETS' in os.environ:
@@ -211,6 +212,11 @@ def scene_xml(cfg):
     if cfg.collision=='shell':
         from .shell import replace_proxies
         replace_proxies(root,cfg,pair)
+    if cfg.shear_tau>0.:
+        for p in pairs:
+            a,b=p.get('geom1'),p.get('geom2')
+            if 'stone' in (a,b) and any(k in (a,b) for k in ('chest_pad','shell_torso_link','shell_logo_link')):
+                p.attrib.update(solimp='.80 .96 .0018',solreffriction=fmt([cfg.shear_tau,1.]))
     return ET.tostring(root,encoding='unicode')
 
 def build(cfg):

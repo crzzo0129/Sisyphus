@@ -66,7 +66,7 @@ def run(a):
         vest,head=ref['vest'],ref['head']
     sc=Scene(slope=a.slope,mass=a.mass,head=head,torso_mesh=a.torso_mesh,vest=vest,body_mu=a.body_mu,
              dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist,
-             compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau)
+             compliance=a.pad_tau,ball_tau=a.ball_tau,sole_tau=a.sole_tau,pad_shape=a.pad_shape,body_tau=a.body_tau,shear_tau=a.shear_tau)
     task=Task(mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release)
@@ -213,7 +213,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
-                    motion='',drive=1.,min_speed=0.,risk=0.,release=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
+                    motion='',drive=1.,min_speed=0.,risk=0.,release=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():

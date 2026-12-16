@@ -78,7 +78,7 @@ def analyze(name,save=None):
     assert not np.any(d.qfrc_applied) and not np.any(d.xfrc_applied)
     ball=m.geom('stone' if 'hand_mu' in scene else 'ball').id
     floors={j for j in range(m.ngeom) if m.geom(j).name=='floor' or m.geom(j).name.startswith('grade_')}
-    grade=json.loads(str(a['meta'])).get('grade')
+    grade=json.loads(str(a['meta'])).get('grade') if 'meta' in a else None
     visited={'foot':set(),'ball':set()}
     ground_count=0
     axis_min=1.

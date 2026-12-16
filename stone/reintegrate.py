@@ -30,7 +30,8 @@ def reintegrate(m, data):
 
 def from_file(name):
     a=np.load(name)
-    meta=json.loads(str(a['meta']))
+    meta=(json.loads(str(a['meta'])) if 'meta' in a else
+          json.loads(Path(name).with_suffix('.json').read_text(encoding='utf8')))
     s=meta['scene']
     if 'mu_sole' in s:
         from gait_seed.scene import make,Scene
