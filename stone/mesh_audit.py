@@ -25,6 +25,12 @@ def audit(path):
     for key in ('body_parentid','body_pos','body_quat','jnt_axis','jnt_pos','jnt_qposadr','qpos0'):
         np.testing.assert_allclose(getattr(m,key),getattr(viz,key),rtol=0.,atol=1e-12)
     raw=source_pieces(viz)
+    headless=not scene['head']
+    if ('head_link' in raw)==headless:raise ValueError('Mismatch between model flag and source meshes')
+    if headless:
+        from relay_mesh import audit_group
+        expected={name for ga,gb in groups().values() for name in [*ga,*gb]}
+        assert expected.difference(raw)=={'head_link'}
     h=History(viz,q)
     out=dict(name=str(path.name),frames=len(q),dt=scene['dt'],qpos_sha256=hashlib.sha256(q.tobytes()).hexdigest(),
              original_meshes=len(raw),triangle_count=sum(len(v.tri) for v in raw.values()),
@@ -32,18 +38,19 @@ def audit(path):
     rows=[sphere(mesh,h,scene['radius']) for mesh in raw.values()]
     out['sphere']=rows
     out['sphere_min_mm']={label:float(min(row['clearance_m'] for row in rows if label in row['a'])*1000.)
-                for label in ['head','torso','shoulder','elbow','wrist','hip','knee','ankle']}
+                for label in ['head','torso','shoulder','elbow','wrist','hip','knee','ankle'] if label!='head' or not headless}
     print('Sphere',out['sphere_min_mm'],flush=True)
     pieces={k:Piece(h,v) for k,v in raw.items()}
     out['self']={}
     for label in groups():
+        if headless and label=='arm_head':continue
         row=audit_group(h,pieces,label,verbose=False)
         out['self'][label]=row
         print(label,round(1000.*row['clearance_m'],4),row['frame'],flush=True)
     out['self_min_mm']={k:1000.*r['clearance_m'] for k,r in out['self'].items()}
     out['shoes']=[shoe(pieces[side+'_ankle_roll_link'],surf) for side in ('left','right')]
     out['passed']=bool(min(out['self_min_mm'].values())>0 and min(r['clearance_m'] for r in rows)>0.
-                      and out['sphere_min_mm']['head']>=15.)
+                      and (headless or out['sphere_min_mm']['head']>=15.))
     print('Shoes',[(r['lower_bound_mm'],r['witness_distance_mm']) for r in out['shoes']],out['passed'])
     path.with_suffix('.mesh.json').write_text(json.dumps(out,indent=2)+'\n')
     return out

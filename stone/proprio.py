@@ -47,6 +47,10 @@ class Proprio:
             primary,other=self.records
             first=min(int(x.min()) for k in primary if (x:=torch.where((primary[k]!=other[k]).any(1))[0]).numel())
             self.deadline=first-11-3
+        self.relax=None
+        if cfg.deck_weight:
+            f=self.records[0]['loads'][:,:2].sum(1)
+            self.relax=int(torch.where(f>2.)[0][-1])+1
         self.fraction=fraction
         self.size=round(2*cfg.period*50)
         for ref in self.records:
@@ -92,8 +96,9 @@ class Proprio:
         loads=ref['loads']
         r=goal[k]
         inc=torch.zeros(3)
+        error=ref['foot'][k]-self.robot.fk(attitude[None],position[None,:12])[0]
+        if not k:self.error=error
         if k:
-            error=ref['foot'][k]-self.robot.fk(attitude[None],position[None,:12])[0]
             support=torch.minimum(loads[k-1,3:5],loads[k,3:5]).clamp(min=0.)
             w=(support+.5)/(support.sum()+1.)
             inc=((error-self.error)*w[:,None]).sum(0)
@@ -113,6 +118,9 @@ class Proprio:
         tick[1]=4*(ref['y'][k]+self.delta[1])
         tick[2]=10*self.delta[2]
         tick[5]=3*ref['speed'][k]
+        if self.relax is not None:
+            mix=torch.as_tensor((k-self.relax)/34.,dtype=torch.float32).clamp(0.,1.)
+            tick[5]*=1.-mix
         features=torch.cat((tick,torch.zeros(3),7*(attitude-r[:4]),5*(position-r[4:]),
                             1.5*(r[4:]-self.rest),100.*inc,.7*omega,.25*rate,
                             torch.zeros(6),self.prev[0],5*(goal[j,4:]-r[4:]),3*(goal[h,4:]-r[4:]),

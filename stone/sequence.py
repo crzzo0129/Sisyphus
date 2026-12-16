@@ -37,7 +37,7 @@ class Transfer:
         self.summit=z['meta'].get('task')=='summit'
         self.deck=cfg.deck_weight
         if self.deck:
-            if not self.summit or cfg.inputs!='full':raise ValueError('incompatible stance curriculum')
+            if not self.summit or cfg.inputs not in ('full','kinematic'):raise ValueError('incompatible stance curriculum')
             # First interval after the last unambiguously single-support frame.
             force=np.asarray(z['loads'])
             self.both=int(np.flatnonzero(force[:,3:5].min(1)<50.)[-1])+1
@@ -243,7 +243,10 @@ class Transfer:
             off=off*retain[:,None]
             ball_v=ball_v*retain[:,None]
             tick[:,3:7]=tick[:,3:7]*retain[:,None]
-            tick[:,2]=retain*tick[:,2]+mix*10.*((q[:,:3]-r[:,:3])*self.up).sum(1)
+            # Do not let the terminal upright signal reintroduce the true
+            # pelvis translation for an actor with a leg-only state estimate.
+            if privileged or self.estimate is None:
+                tick[:,2]=retain*tick[:,2]+mix*10.*((q[:,:3]-r[:,:3])*self.up).sum(1)
         x=torch.cat((tick,off,(q[:,3:7]-r[:,3:7])*7.,
             (q[:,7:36]-r[:,7:36])*5.,(r[:,7:36]-self.rest)*1.5,
             base_v,.7*v[:,3:6],.25*v[:,6:35],

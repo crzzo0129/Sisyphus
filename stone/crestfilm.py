@@ -182,6 +182,9 @@ class Climb:
         text(D,550,877,'坡面剖面',26,WHITE,True)
         text(D,704,877,'足底',23,MINT)
         text(D,785,877,'球',23,GOLD)
+        if self.learned:
+            roll=1000.*self.meta['scene']['rolling']
+            text(D,1184,877,f'滚阻长度   {roll:g} mm',23,FAINT,anchor='rm')
         a=self.grade[j]
         for z in [499,1214]:
             D.line((z,879,z,1042),fill=MIST,width=2)

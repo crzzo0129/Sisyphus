@@ -50,6 +50,26 @@ def check(name='ramp16',n=0):
             q[:,:3]+=1.
             v[:,:3]+=1.
         assert torch.equal(x,a.observe(q,v)),mode
+    if crest:
+        # Repeat the masking test before, during, and after the release fade.
+        # The asymmetric critic must exactly reproduce a full-state actor input.
+        st=replace(task,inputs='kinematic',lateral_power=4,deck_weight=1.15)
+        ft=replace(st,inputs='full')
+        e=make_task(cpu,cfg,st)
+        f=make_task(Single(cpu.m,cfg.dt,True),cfg,ft)
+        for t in (0,e.relax-1,e.relax+1,e.relax+17,e.relax+34,e.last-1):
+            st.start_phase=ft.start_phase=t/e.frames
+            e.reset_all(True);f.reset_all(True)
+            assert e.phase.item()==t
+            assert torch.equal(f.observe(),e.observe(privileged=True))
+            x=e.observe().clone()
+            q,v=cpu.qpos.clone(),cpu.qvel.clone()
+            q[:,:3]+=3.;q[:,36:]-=2.
+            v[:,:3]-=4.;v[:,35:]+=5.
+            e.velocity_ema+=1.
+            assert torch.equal(x,e.observe(q,v)),t
+            assert not torch.equal(x,e.observe(q,v,privileged=True))
+        print('summit release and privileged observation checks pass')
     task.inputs='full'
     a=make_task(cpu,cfg,task)
     print('observation masks pass',a.obs_dim,'geometry',cpu.m.ngeom,'pairs',cpu.m.npair)

@@ -81,8 +81,8 @@ def run(a):
         raise ValueError('paired references require a transfer sequence')
     if a.assurance and (not a.load_weight or a.mode!='transfer' or a.assurance<0):
         raise ValueError('assurance needs a transfer task and pressure sensing')
-    if a.deck_weight and (not course or course.get('kind')!='arc_crest' or a.deck_weight<0 or a.inputs!='full'):
-        raise ValueError('terminal stance curriculum needs a fixed summit and full measurements')
+    if a.deck_weight and (not course or course.get('kind')!='arc_crest' or a.deck_weight<0 or a.inputs not in ('full','kinematic')):
+        raise ValueError('terminal stance curriculum needs a fixed summit and full or leg-kinematic measurements')
     if a.lateral_power and (a.inputs!='kinematic' or a.lateral_power not in (1,2,3,4)):
         raise ValueError('support weighting needs a leg-state actor and powers 1 through 4')
     if a.reserve and a.mode!='transfer':raise ValueError('Reserve requires a transfer policy')
@@ -149,7 +149,7 @@ def run(a):
         import hashlib
         parent=torch.load(a.mentor,map_location=dev,weights_only=True)
         parent_cfg=Task(**parent['task'])
-        if parent_cfg.inputs!='full' or task.inputs=='full' or task.deck_weight or parent_cfg.deck_weight:
+        if parent_cfg.inputs!='full' or task.inputs=='full' or bool(task.deck_weight)!=bool(parent_cfg.deck_weight):
             raise ValueError('Mentor needs an unmodified, fully observed reference task')
         for name in ('motion','alternate','smooth','action_scale','prior','horizon'):
             if getattr(parent_cfg,name)!=getattr(task,name):raise ValueError('Mentor mismatch '+name)
