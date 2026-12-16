@@ -1,0 +1,67 @@
+{
+  "qhash": "9a5846974632352c8687bfa0b033dd023f3aea108b8fab04f1d06dbf0852b060",
+  "model_ablation": {
+    "equal_to_headed": {
+      "body_ipos": true,
+      "body_iquat": true,
+      "body_inertia": true,
+      "body_mass": true,
+      "jnt_actfrcrange": true,
+      "jnt_range": true,
+      "actuator_gainprm": true,
+      "actuator_ctrlrange": true,
+      "dof_damping": true,
+      "dof_armature": true,
+      "dof_frictionloss": true
+    },
+    "headless_torso_geoms": [
+      "shell_torso_link",
+      "shell_logo_link",
+      "chest_pad"
+    ],
+    "headed_torso_geoms": [
+      "shell_torso_link",
+      "shell_logo_link",
+      "shell_head_link"
+    ],
+    "robot_mass_kg": 33.341142000000005,
+    "torso_mass_kg": 7.818,
+    "torso_principal_inertia_kg_m2": [
+      0.121847,
+      0.109825,
+      0.0273735
+    ],
+    "torso_body_frame_com_m": [
+      0.00203158,
+      0.000339683,
+      0.184568
+    ]
+  },
+  "open_loop": {
+    "ctrl_substeps": {
+      "first_base_error_1cm_s": null,
+      "first_base_error_5cm_s": null,
+      "first_base_error_20cm_s": null,
+      "peak_qpos_difference": 0.0,
+      "peak_qvel_difference": 0.0,
+      "states_compared": 45050
+    },
+    "ctrl_first": {
+      "first_base_error_1cm_s": 1.988,
+      "first_base_error_5cm_s": 2.378,
+      "first_base_error_20cm_s": 2.866,
+      "peak_qpos_difference": 0.23223349128026943,
+      "peak_qvel_difference": 8.501721091705972,
+      "states_compared": 1434
+    },
+    "ctrl_mean": {
+      "first_base_error_1cm_s": 2.0180000000000002,
+      "first_base_error_5cm_s": 2.508,
+      "first_base_error_20cm_s": 2.97,
+      "peak_qpos_difference": 0.19388540866046655,
+      "peak_qvel_difference": 4.859676027680339,
+      "states_compared": 1486
+    }
+  },
+  "description": "No feedback and no state restoration. Replay from the exact initial state. Terminate when pelvis position error exceeds 20 cm. This tests command compression, not whether a closed-loop 50 Hz policy could learn the task."
+}

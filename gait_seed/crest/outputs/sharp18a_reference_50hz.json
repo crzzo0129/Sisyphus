@@ -1,0 +1,356 @@
+{
+  "source": "sharp18a",
+  "qhash": "9a5846974632352c8687bfa0b033dd023f3aea108b8fab04f1d06dbf0852b060",
+  "physics_hz": 500.0,
+  "reference_hz": 50,
+  "stride": 10,
+  "intervals": 4505,
+  "relay": {
+    "angle": 18.0,
+    "first": 20.0,
+    "close": 4.0,
+    "back": 33.0,
+    "retreat": 4.5,
+    "lead": 0.3,
+    "unload": 0.53,
+    "px": 0.33,
+    "pz": 0.676,
+    "pitch": 0.666,
+    "waist": 0.448,
+    "hy": 0.21,
+    "hz": 0.685,
+    "share": 0.63,
+    "sway": -1.0,
+    "push_gap": -0.0003,
+    "gap_bias": -0.064,
+    "capture": 1.5,
+    "capture_v": 0.19,
+    "capture_time": 0.07,
+    "yaw_p": 2.8,
+    "yaw_d": 0.7,
+    "lean_y": 0.7,
+    "follow": 0.8,
+    "steer": 0.19,
+    "load_min": 32.0,
+    "arm_ratio": 0.94,
+    "wrist": 65.0,
+    "gweight": 4.0,
+    "cguard": 17.0,
+    "jmargin": 0.1,
+    "peak": 7.68,
+    "climb": 0.146,
+    "speed": 0.265,
+    "fore": 0.55,
+    "trim": 0.0,
+    "fore_v": 0.23,
+    "fore_tau": 0.08,
+    "fore_max": 0.048,
+    "smooth_hand": true,
+    "supply": 0.97,
+    "ankle_min": 0.088,
+    "ankle_wn": 45.0,
+    "spread": 0.0,
+    "hand_phase": 0.0,
+    "back_force": 22.0,
+    "back_gain": 0.5,
+    "back_gap": 0.0,
+    "peak_force": 15.0,
+    "after_fwd": -0.022,
+    "ramp_fwd": 0.016,
+    "pad_guard": true,
+    "preview": true,
+    "pad_depth": 3.5e-05,
+    "gap_time": 0.006,
+    "pad_effort": [
+      4.0,
+      12.0,
+      24.0,
+      48.0,
+      78.0
+    ],
+    "overlap": 0.0,
+    "headless": true,
+    "guarded": true,
+    "fixed": 0,
+    "detachment": 1
+  },
+  "palms_only": false,
+  "transfer_labels": [
+    "after_release",
+    "early_hands",
+    "between_first_and_last_chest_over_10N",
+    "late_hands"
+  ],
+  "transfer_notes": "Check actual loads within each interval. A mode label alone does not guarantee the contacts are loaded. Contact normals are scalar forces in N. Chest moment is about the torso body origin.",
+  "wrench": "wrench_on_ball columns are left palm, right palm, floor, unplanned, chest. Within each column, linear force is world-frame and torque is body-frame. The force arrays without this designation are on the robot.",
+  "excluded_terminal_steps": 0,
+  "period_s": 0.76,
+  "stage_labels": [
+    "initial",
+    "approach",
+    "steepening",
+    "upper",
+    "round",
+    "sphere_on_deck",
+    "both_on_deck",
+    "release",
+    "lower_arms",
+    "stand"
+  ],
+  "stage_notes": "The deck event uses both complete finite foot boxes. Release means commanded detachment of both palms, not an artificial deletion of collision pairs.",
+  "units": "m, s, N, N*m and rad unless a field ends in _deg",
+  "hill": {
+    "initial_deg": 12.0,
+    "high_deg": 18.0,
+    "start": 2.15,
+    "length": 3.2,
+    "chords": 16,
+    "apex": 7.68,
+    "bend": 4.5,
+    "facets": 192,
+    "low": -2.5,
+    "deck": 5.0,
+    "width": 5.0,
+    "thickness": 0.5,
+    "top": "arc",
+    "ccd": 1e-10
+  },
+  "scene": {
+    "slope": 12.0,
+    "mass": 30.0,
+    "R": 0.72,
+    "kappa": 0.4,
+    "mu_palm": 0.28,
+    "mu_sole": 0.85,
+    "mu_ball": 0.8,
+    "rolling": 0.015,
+    "dt": 0.002,
+    "pad_tau": 0.018644495991675683,
+    "sole_tau": 0.006,
+    "ball_tau": 0.016,
+    "ball_imp": 0.9,
+    "self_collision": true
+  },
+  "frame": "Local instantaneous basis tangent to the ground at pelvis projection. Maps p_local to world as frame_origin + frame_basis @ p_local. Linear velocities are rotated. Root and ball angular velocities retain MuJoCo body coordinates.",
+  "state": "qpos and qvel are first-substep values. Force, pressure and reference shares are means over the interval. The 500 Hz position-target controls are preserved in ctrl_substeps. Averages do not form a stabilizing 50 Hz policy.",
+  "qpos": "Free pelvis xyz wxyz | 29 hinge joints | free boulder xyz wxyz",
+  "qvel": "Free pelvis linear then angular | 29 hinge rates | free boulder linear then angular",
+  "ground": "ground_N and ground_min_N are left foot, right foot, sphere. pressure_N is 2 by 9 forces per palm tile in N.",
+  "actuator_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "kp": [
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    20.0,
+    2.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    20.0,
+    2.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    2.0,
+    2.0,
+    2.0,
+    75.0,
+    75.0,
+    75.0,
+    75.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "cmd_limits": [
+    [
+      -2.5307,
+      2.8798
+    ],
+    [
+      -0.5236000000000001,
+      2.9671
+    ],
+    [
+      -2.7576,
+      2.7576
+    ],
+    [
+      -0.0872670000000002,
+      2.8798
+    ],
+    [
+      -0.87267,
+      0.5236
+    ],
+    [
+      -0.2618,
+      0.2618
+    ],
+    [
+      -2.5307,
+      2.8798
+    ],
+    [
+      -0.5236000000000001,
+      2.9671
+    ],
+    [
+      -2.7576,
+      2.7576
+    ],
+    [
+      -0.0872670000000002,
+      2.8798
+    ],
+    [
+      -0.87267,
+      0.5236
+    ],
+    [
+      -0.2618,
+      0.2618
+    ],
+    [
+      -2.618,
+      2.618
+    ],
+    [
+      -0.52,
+      0.52
+    ],
+    [
+      -0.52,
+      0.52
+    ],
+    [
+      -3.0892,
+      2.6704
+    ],
+    [
+      -1.5882,
+      2.2515
+    ],
+    [
+      -2.618,
+      2.618
+    ],
+    [
+      -1.0471999999999997,
+      2.0944
+    ],
+    [
+      -1.97222,
+      1.97222
+    ],
+    [
+      -1.61443,
+      1.61443
+    ],
+    [
+      -1.61443,
+      1.61443
+    ],
+    [
+      -3.0892,
+      2.6704
+    ],
+    [
+      -2.2515,
+      1.5882
+    ],
+    [
+      -2.618,
+      2.618
+    ],
+    [
+      -1.0471999999999997,
+      2.0944
+    ],
+    [
+      -1.97222,
+      1.97222
+    ],
+    [
+      -1.61443,
+      1.61443
+    ],
+    [
+      -1.61443,
+      1.61443
+    ]
+  ],
+  "initial_gravity": [
+    -2.039613687,
+    -0.0,
+    -9.595627963
+  ],
+  "frame_roundtrip_max_error_m": 8.881784197001252e-16
+}

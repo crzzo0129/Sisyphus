@@ -1,0 +1,349 @@
+{
+  "first": {
+    "name": "soft18r",
+    "qhash": "446e59bbd317ce2cce617f87823fe9757e904b376c65abf03ea31f68b8f9f8b1",
+    "passed": false,
+    "failed": [
+      "correct_normals"
+    ],
+    "apex_m": 7.65,
+    "deck_m": 12.15,
+    "timing": {
+      "time_s": 72.60000000000001,
+      "position_m": 1.1313951779041458,
+      "speed_m_s": 0.14790479545854424,
+      "observations": 3631,
+      "positive_rates": 288,
+      "estimated_rate_s_inv": 0.616314010776302,
+      "phase_displacements_m": [
+        0.8006978090046484,
+        0.9107087321982584,
+        1.0270973786526034,
+        1.1313951779041458
+      ],
+      "phase_velocities_m_s": [
+        0.15710714376033508,
+        0.12699526326633487,
+        0.14550868213093046,
+        0.14790479545854424
+      ],
+      "advance_per_cycle_m": 0.11001092319361006,
+      "typical_velocity_m_s": 0.14550868213093046,
+      "coast_prediction_m": 0.23609504179152022,
+      "immediate_endpoint_m": 1.367490219695666,
+      "unconstrained_count": 100.11321752399408,
+      "final_cycles": 100,
+      "predicted_endpoint_m": 1.9175448356637164,
+      "estimate_available": true,
+      "clipped": false
+    },
+    "normal_error_peak_deg": [
+      1.2775158362355938,
+      90.0,
+      1.5547889610816101
+    ],
+    "loaded_frames_bad_normal": 5,
+    "bad_normals_per_body": [
+      0,
+      10,
+      0
+    ],
+    "abnormal_normal_peak_N": [
+      0.0,
+      203.8319537545152,
+      0.0
+    ],
+    "loaded": {
+      "seconds": 55.718,
+      "min_foot_N": 41.79168810233068,
+      "peak_foot_N": 1125.0078004840027,
+      "min_upper_N": 13.126534547509905,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.1061657856121483,
+      "mean_chest_N": 7.546851469663331,
+      "mean_two_hands_N": 63.53868165335216,
+      "mean_trunk_deg": 29.562071742026934,
+      "hand_slip_mm_s": 27.488434729327196,
+      "foot_slip_mm_s": 14.481607190728718
+    },
+    "highest": {
+      "seconds": 15.284,
+      "min_foot_N": 98.4860723911583,
+      "peak_foot_N": 854.6356148240609,
+      "min_upper_N": 13.820825886851381,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.29408117085619273,
+      "mean_chest_N": 27.512134924542103,
+      "mean_two_hands_N": 66.04072615950086,
+      "mean_trunk_deg": 39.56744880713283,
+      "hand_slip_mm_s": 47.1872573454641,
+      "foot_slip_mm_s": 14.723961102517748
+    },
+    "seven_cycles": {
+      "seconds": 5.32,
+      "min_foot_N": 98.4860723911583,
+      "peak_foot_N": 702.285661587934,
+      "min_upper_N": 46.05438904876863,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.5898655920386768,
+      "mean_chest_N": 58.21310788200682,
+      "mean_two_hands_N": 40.47565896199962,
+      "mean_trunk_deg": 43.32596362987588,
+      "hand_slip_mm_s": 39.49074702404851,
+      "foot_slip_mm_s": 19.959624664758632
+    },
+    "min_window_grade": 18.0,
+    "half_cycle_p95_N": 663.8652400930646,
+    "peak_frame": {
+      "frame": 21258,
+      "t": 42.516,
+      "pair_N": 1125.0078004840027,
+      "per_foot_N": [
+        322.58053831839817,
+        802.4272621656045
+      ],
+      "grade_ball": 12.043632149302868,
+      "stance_grade": [
+        17.00544786500445,
+        -22.19736457744289
+      ],
+      "phase": 0.9157894736842067,
+      "foot_plan": [
+        0.0007374355923109678,
+        0.9992625644076888
+      ],
+      "palm_N": [
+        12.151989901157418,
+        32.16607372288803
+      ],
+      "chest_N": 0.0
+    },
+    "width_N": {
+      "2": 1125.0078004840027,
+      "4": 1014.3076606734842,
+      "6": 969.4116408552156,
+      "10": 853.0740643484489,
+      "20": 604.4260899354955,
+      "40": 489.75689895493434,
+      "80": 449.981084616961,
+      "100": 429.49607458445985
+    },
+    "terminal_lateral_mm": 2.3410590141298684,
+    "axis_goal_error_mm": 20.669303176820144,
+    "planar_goal_error_mm": 20.801457908592514,
+    "frames": 45050,
+    "mass_kg": 30.0,
+    "radius_m": 0.72,
+    "elapsed": 90.10000000000001,
+    "progress_m": 12.84946575054913,
+    "height_gain_m": 2.410809015579176,
+    "min_joint_rad": 0.009696949625453977,
+    "min_knee_rad": 0.15706494759114,
+    "max_torque_fraction": 0.9810148047285293,
+    "rollback_mm": 0.2710220516932704,
+    "max_lateral_mm": 25.607940257928696,
+    "min_loaded_body_ball_N": 13.126534547509905,
+    "min_sole_pair_N": 41.79168810233068,
+    "min_ball_ground_N": 241.6545465482634,
+    "chest_start_s": 18.546,
+    "chest_end_s": 26.59,
+    "chest_duration_s": 7.444,
+    "chest_max_N": 140.67093935528618,
+    "plateau_time_s": 64.97,
+    "both_feet_time_s": 73.164,
+    "release_time_s": 76.37,
+    "continuous_stop_s": 82.108,
+    "ball_endpoint_m": 1.95066930317682,
+    "terminal_ball_max_mm_s": 0.06715019391852689,
+    "terminal_base_max_mm_s": 0.029039772238770398,
+    "actuator_corrections": 20
+  },
+  "second": {
+    "name": "sharp18a",
+    "qhash": "9a5846974632352c8687bfa0b033dd023f3aea108b8fab04f1d06dbf0852b060",
+    "passed": true,
+    "failed": [],
+    "apex_m": 7.68,
+    "deck_m": 12.18,
+    "timing": {
+      "time_s": 72.60000000000001,
+      "position_m": 1.1052295897860847,
+      "speed_m_s": 0.1627612219493313,
+      "observations": 3631,
+      "positive_rates": 281,
+      "estimated_rate_s_inv": 0.6163140104419584,
+      "phase_displacements_m": [
+        0.7702997198689236,
+        0.879403091835809,
+        0.9891492575638251,
+        1.1052295897860847
+      ],
+      "phase_velocities_m_s": [
+        0.18085776284625005,
+        0.11469719238552242,
+        0.15169431183771584,
+        0.1627612219493313
+      ],
+      "advance_per_cycle_m": 0.1097461657280161,
+      "typical_velocity_m_s": 0.15169431183771584,
+      "coast_prediction_m": 0.24613153241305666,
+      "immediate_endpoint_m": 1.3513611221991413,
+      "unconstrained_count": 100.27252021938423,
+      "final_cycles": 100,
+      "predicted_endpoint_m": 1.9000919508392218,
+      "estimate_available": true,
+      "clipped": false
+    },
+    "normal_error_peak_deg": [
+      1.1606918711740644,
+      1.1588987040273588,
+      1.5528755690701563
+    ],
+    "loaded_frames_bad_normal": 0,
+    "bad_normals_per_body": [
+      0,
+      0,
+      0
+    ],
+    "abnormal_normal_peak_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "loaded": {
+      "seconds": 55.924,
+      "min_foot_N": 21.156270822760504,
+      "peak_foot_N": 854.6356148169652,
+      "min_upper_N": 13.126534547430472,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.10570500937366535,
+      "mean_chest_N": 7.519052109756857,
+      "mean_two_hands_N": 63.61335830588523,
+      "mean_trunk_deg": 29.56094842439145,
+      "hand_slip_mm_s": 27.411034337540777,
+      "foot_slip_mm_s": 14.48078321701578
+    },
+    "highest": {
+      "seconds": 15.426,
+      "min_foot_N": 98.48607239209133,
+      "peak_foot_N": 854.6356148169652,
+      "min_upper_N": 13.82082588715225,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.2917930448489935,
+      "mean_chest_N": 27.258879177106344,
+      "mean_two_hands_N": 66.15965720786183,
+      "mean_trunk_deg": 39.47597427592772,
+      "hand_slip_mm_s": 46.70640921388498,
+      "foot_slip_mm_s": 14.781786744107194
+    },
+    "seven_cycles": {
+      "seconds": 5.32,
+      "min_foot_N": 98.48607239209133,
+      "peak_foot_N": 702.2856615854676,
+      "min_upper_N": 46.05438904788491,
+      "upper_under10_frames": 0,
+      "chest_normal_share": 0.5898655920378638,
+      "mean_chest_N": 58.21310788194916,
+      "mean_two_hands_N": 40.475658962095586,
+      "mean_trunk_deg": 43.32596362989896,
+      "hand_slip_mm_s": 39.490747023868934,
+      "foot_slip_mm_s": 19.959624664627302
+    },
+    "min_window_grade": 18.0,
+    "half_cycle_p95_N": 663.8652400880703,
+    "peak_frame": {
+      "frame": 9135,
+      "t": 18.27,
+      "pair_N": 854.6356148169652,
+      "per_foot_N": [
+        156.70893809258354,
+        697.9266767243817
+      ],
+      "grade_ball": 18.0,
+      "stance_grade": [
+        15.901413585576538,
+        15.92419417830345
+      ],
+      "phase": 0.013157894736838927,
+      "foot_plan": [
+        0.632117570060052,
+        0.3678824299399151
+      ],
+      "palm_N": [
+        96.86647828921464,
+        46.795770542390905
+      ],
+      "chest_N": 0.0
+    },
+    "width_N": {
+      "2": 854.6356148169652,
+      "4": 720.8511221676264,
+      "6": 636.4208205403747,
+      "10": 541.8541599637581,
+      "20": 513.7305703388434,
+      "40": 489.756898957944,
+      "80": 449.98108461976057,
+      "100": 429.49607458695823
+    },
+    "terminal_lateral_mm": -56.949535434766894,
+    "axis_goal_error_mm": -99.44823967627792,
+    "planar_goal_error_mm": 114.60018307553521,
+    "frames": 45050,
+    "mass_kg": 30.0,
+    "radius_m": 0.72,
+    "elapsed": 90.10000000000001,
+    "progress_m": 12.759348207696032,
+    "height_gain_m": 2.420079525409161,
+    "min_joint_rad": 0.009696949624797946,
+    "min_knee_rad": 0.157064947592034,
+    "max_torque_fraction": 0.9810142216938295,
+    "rollback_mm": 0.2710220516932704,
+    "max_lateral_mm": 56.949535434766894,
+    "min_loaded_body_ball_N": 13.126534547430472,
+    "min_sole_pair_N": 21.156270822760504,
+    "min_ball_ground_N": 241.65454654877414,
+    "chest_start_s": 18.546,
+    "chest_end_s": 26.59,
+    "chest_duration_s": 7.444,
+    "chest_max_N": 140.67093935686614,
+    "plateau_time_s": 65.176,
+    "both_feet_time_s": 73.512,
+    "release_time_s": 75.624,
+    "continuous_stop_s": 81.4,
+    "ball_endpoint_m": 1.830551760323722,
+    "terminal_ball_max_mm_s": 0.04342147219221334,
+    "terminal_base_max_mm_s": 0.04402357107007051,
+    "actuator_corrections": 21
+  },
+  "changed_parameters": {
+    "relay": {
+      "peak": [
+        7.65,
+        7.68
+      ]
+    },
+    "hill": {
+      "apex": [
+        7.65,
+        7.68
+      ]
+    },
+    "crossing": {
+      "apex": [
+        7.65,
+        7.68
+      ]
+    },
+    "gains": [
+      {},
+      {},
+      {}
+    ],
+    "gait": [
+      {},
+      {},
+      {}
+    ]
+  },
+  "comments": "Full simulations with the same control settings and grade limits. The start station of the round crest changes the physical terrain, planning and phase of touchdown at the tangent. This sensitivity test is not a claim of terrain-invariant success. The automatic final step count may differ."
+}

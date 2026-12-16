@@ -1,0 +1,793 @@
+{
+  "source": "sharp18a",
+  "frames": 45050,
+  "duration_s": 90.10000000000001,
+  "physics_hz": 500.0,
+  "controller_hz": 500.0,
+  "qpos_sha256": "9a5846974632352c8687bfa0b033dd023f3aea108b8fab04f1d06dbf0852b060",
+  "gravity": [
+    -2.039613687,
+    -0.0,
+    -9.595627963
+  ],
+  "radius": 0.72,
+  "sphere_mass": 30.0,
+  "hill": {
+    "initial_deg": 12.0,
+    "high_deg": 18.0,
+    "start": 2.15,
+    "length": 3.2,
+    "chords": 16,
+    "apex": 7.68,
+    "bend": 4.5,
+    "facets": 192,
+    "low": -2.5,
+    "deck": 5.0,
+    "width": 5.0,
+    "thickness": 0.5,
+    "top": "arc",
+    "ccd": 1e-10
+  },
+  "analytic_radius_m": 14.32394487827058,
+  "model_geometry": {
+    "approach": {
+      "chord_count": 18,
+      "max_height_error_mm": 0.24470837456216227,
+      "max_adjacent_grade_change_deg": 0.5610351585795045,
+      "curvature_max_1pm": 0.04908738521234052
+    },
+    "top_chords": 0,
+    "top_max_height_error_mm": 1.7763568394002505e-12,
+    "top_max_grade_jump_deg": 0.0,
+    "max_top_curvature_per_m": 0.06981317007977318,
+    "surface_type": "arc",
+    "min_lower_end_burial_mm": 0.896500357090213,
+    "upper_start_burial_mm": 11.524215199049143,
+    "deck_grade_deg": -1.7763568394002505e-15
+  },
+  "windows": {
+    "whole": {
+      "start": 0.0,
+      "end": 90.1,
+      "frames": 45050,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 13305,
+      "min_push_N": 0.0,
+      "under10_push_frames": 12713,
+      "min_chest_N": 0.0,
+      "max_chest_N": 140.67093935686614,
+      "mean_chest_N": 4.66698635056651,
+      "chest_share": 0.10076562380876011,
+      "chest_slip_mm_s": 180.159407282812,
+      "measured_palm_lead_changes": 429,
+      "zero_hand_frames": 11456,
+      "foot_min_N": 21.156270822760504,
+      "ball_min_N": 241.65454654877414,
+      "foot_peak_N": 854.6356148169652,
+      "footprint_min_to_deck_m": -11.976163273369401,
+      "ball_tangent_mean_m_s": 0.1416123806514362,
+      "broad_palm_fraction": 0.9893184680802326,
+      "physical_foot_slip_mm_s": 10.352797754942152,
+      "physical_ball_slip_mm_s": 0.13816167662533435,
+      "physical_palm_slip_mm_s": 26.832273188285807,
+      "trunk_pitch_deg_p05_p50_p95": [
+        5.578951835333242,
+        23.519010231322078,
+        43.56707880264595
+      ]
+    },
+    "walking": {
+      "start": 1.06,
+      "end": 76.5,
+      "frames": 37720,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 6505,
+      "min_push_N": 0.0,
+      "under10_push_frames": 5913,
+      "min_chest_N": 0.0,
+      "max_chest_N": 140.67093935686614,
+      "mean_chest_N": 5.57390602049367,
+      "chest_share": 0.1024848968039869,
+      "chest_slip_mm_s": 180.15940728281203,
+      "measured_palm_lead_changes": 428,
+      "zero_hand_frames": 4656,
+      "foot_min_N": 21.156270822760504,
+      "ball_min_N": 241.65454654877414,
+      "foot_peak_N": 854.6356148169652,
+      "footprint_min_to_deck_m": -11.886086729361766,
+      "ball_tangent_mean_m_s": 0.16613998096951305,
+      "broad_palm_fraction": 0.9891158580472653,
+      "physical_foot_slip_mm_s": 12.330112254709226,
+      "physical_ball_slip_mm_s": 0.1637573677649994,
+      "physical_palm_slip_mm_s": 27.28239076195049,
+      "trunk_pitch_deg_p05_p50_p95": [
+        10.324603537079522,
+        26.37273658319839,
+        43.845003966502915
+      ]
+    },
+    "gravity_loaded": {
+      "start": 0.0,
+      "end": 55.92400000000001,
+      "frames": 27962,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 458,
+      "min_push_N": 13.126534547430472,
+      "under10_push_frames": 0,
+      "min_chest_N": 0.0,
+      "max_chest_N": 140.67093935686614,
+      "mean_chest_N": 7.519052109756857,
+      "chest_share": 0.10570500937366535,
+      "chest_slip_mm_s": 180.159407282812,
+      "measured_palm_lead_changes": 388,
+      "zero_hand_frames": 91,
+      "foot_min_N": 21.156270822760504,
+      "ball_min_N": 241.65454654877414,
+      "foot_peak_N": 854.6356148169652,
+      "footprint_min_to_deck_m": -11.976163273369401,
+      "ball_tangent_mean_m_s": 0.1719424160555376,
+      "broad_palm_fraction": 0.989855670150683,
+      "physical_foot_slip_mm_s": 14.48078321701578,
+      "physical_ball_slip_mm_s": 0.18921225961540392,
+      "physical_palm_slip_mm_s": 27.411034337540773,
+      "trunk_pitch_deg_p05_p50_p95": [
+        17.45056826203259,
+        28.71648443859811,
+        44.193990140544784
+      ]
+    },
+    "before_chest": {
+      "start": 1.06,
+      "end": 17.945999999999998,
+      "frames": 8443,
+      "min_palm_N": 13.126534547430472,
+      "under10_hand_frames": 0,
+      "min_push_N": 13.126534547430472,
+      "under10_push_frames": 0,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 99,
+      "zero_hand_frames": 0,
+      "foot_min_N": 124.83475102438713,
+      "ball_min_N": 252.28726120782505,
+      "foot_peak_N": 795.2604564060056,
+      "footprint_min_to_deck_m": -11.886086729361766,
+      "ball_tangent_mean_m_s": 0.23326878737894305,
+      "broad_palm_fraction": 0.9955009211337003,
+      "physical_foot_slip_mm_s": 12.807748705751306,
+      "physical_ball_slip_mm_s": 0.23042807197017584,
+      "physical_palm_slip_mm_s": 25.194900684590433,
+      "trunk_pitch_deg_p05_p50_p95": [
+        26.362471671784277,
+        29.830983242026925,
+        35.247070217140454
+      ]
+    },
+    "after_chest": {
+      "start": 27.192,
+      "end": 55.92400000000001,
+      "frames": 14366,
+      "min_palm_N": 14.543362902861757,
+      "under10_hand_frames": 0,
+      "min_push_N": 15.102372814065124,
+      "under10_push_frames": 0,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 212,
+      "zero_hand_frames": 0,
+      "foot_min_N": 21.156270822760504,
+      "ball_min_N": 249.2822507786787,
+      "foot_peak_N": 670.093285544413,
+      "footprint_min_to_deck_m": -6.5586931837624896,
+      "ball_tangent_mean_m_s": 0.14459350447886946,
+      "broad_palm_fraction": 0.9940605521439856,
+      "physical_foot_slip_mm_s": 14.857734681943311,
+      "physical_ball_slip_mm_s": 0.16265969972425354,
+      "physical_palm_slip_mm_s": 22.87200077414112,
+      "trunk_pitch_deg_p05_p50_p95": [
+        16.452920965389147,
+        25.248643011976803,
+        33.13949771585364
+      ]
+    },
+    "chest_core": {
+      "start": 19.146,
+      "end": 25.99,
+      "frames": 3422,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 451,
+      "min_push_N": 45.26558422055884,
+      "under10_push_frames": 0,
+      "min_chest_N": 0.0,
+      "max_chest_N": 125.27789287420876,
+      "mean_chest_N": 56.97408676300126,
+      "chest_share": 0.5775610407743668,
+      "chest_slip_mm_s": 172.02858536465976,
+      "measured_palm_lead_changes": 54,
+      "zero_hand_frames": 85,
+      "foot_min_N": 98.48607239209133,
+      "ball_min_N": 249.72706513059816,
+      "foot_peak_N": 702.2856615854676,
+      "footprint_min_to_deck_m": -7.793840901717038,
+      "ball_tangent_mean_m_s": 0.14942869970358877,
+      "broad_palm_fraction": 0.9483248074158147,
+      "physical_foot_slip_mm_s": 19.817172287757913,
+      "physical_ball_slip_mm_s": 0.18984164944924029,
+      "physical_palm_slip_mm_s": 40.83665792206551,
+      "trunk_pitch_deg_p05_p50_p95": [
+        40.7398415308461,
+        43.535056059709525,
+        44.907072956851934
+      ]
+    },
+    "upper_straight": {
+      "start": 27.310000000000002,
+      "end": 30.45,
+      "frames": 1570,
+      "min_palm_N": 24.1145102343982,
+      "under10_hand_frames": 0,
+      "min_push_N": 24.1145102343982,
+      "under10_push_frames": 0,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 27,
+      "zero_hand_frames": 0,
+      "foot_min_N": 117.14188904421557,
+      "ball_min_N": 249.2822507786787,
+      "foot_peak_N": 651.3645243388574,
+      "footprint_min_to_deck_m": -6.549352316165606,
+      "ball_tangent_mean_m_s": 0.165353923019872,
+      "broad_palm_fraction": 0.9907152937440644,
+      "physical_foot_slip_mm_s": 9.314258193821527,
+      "physical_ball_slip_mm_s": 0.2636781765030967,
+      "physical_palm_slip_mm_s": 39.99612524854239,
+      "trunk_pitch_deg_p05_p50_p95": [
+        29.66519034021144,
+        32.430643324585404,
+        41.795539689546494
+      ]
+    },
+    "round": {
+      "start": 31.754,
+      "end": 65.176,
+      "frames": 16711,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 1057,
+      "min_push_N": 0.0,
+      "under10_push_frames": 923,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 198,
+      "zero_hand_frames": 91,
+      "foot_min_N": 21.156270822760504,
+      "ball_min_N": 251.94138498410138,
+      "foot_peak_N": 670.093285544413,
+      "footprint_min_to_deck_m": -5.931059961230102,
+      "ball_tangent_mean_m_s": 0.14140910547781824,
+      "broad_palm_fraction": 0.9946630363729724,
+      "physical_foot_slip_mm_s": 13.028278209684391,
+      "physical_ball_slip_mm_s": 0.12867767662788265,
+      "physical_palm_slip_mm_s": 16.629983804885818,
+      "trunk_pitch_deg_p05_p50_p95": [
+        10.640544878202075,
+        20.726007420403974,
+        29.613356365049825
+      ]
+    },
+    "plateau": {
+      "start": 65.176,
+      "end": 90.1,
+      "frames": 12462,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 11790,
+      "min_push_N": 0.0,
+      "under10_push_frames": 11790,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 17,
+      "zero_hand_frames": 11274,
+      "foot_min_N": 110.06216199568387,
+      "ball_min_N": 291.9313178432525,
+      "foot_peak_N": 624.7154580668989,
+      "footprint_min_to_deck_m": -1.202295362823506,
+      "ball_tangent_mean_m_s": 0.07344782827537882,
+      "broad_palm_fraction": 0.9332136057418597,
+      "physical_foot_slip_mm_s": 2.7945157339740465,
+      "physical_ball_slip_mm_s": 0.04981598878197196,
+      "physical_palm_slip_mm_s": 59.515222586934165,
+      "trunk_pitch_deg_p05_p50_p95": [
+        5.556749663775896,
+        9.526827707103584,
+        11.47923689610482
+      ]
+    },
+    "terminal": {
+      "start": 89.10000000000001,
+      "end": 90.1,
+      "frames": 500,
+      "min_palm_N": 0.0,
+      "under10_hand_frames": 500,
+      "min_push_N": 0.0,
+      "under10_push_frames": 500,
+      "min_chest_N": 0.0,
+      "max_chest_N": 0.0,
+      "mean_chest_N": 0.0,
+      "chest_share": 0.0,
+      "chest_slip_mm_s": 0.0,
+      "measured_palm_lead_changes": 0,
+      "zero_hand_frames": 500,
+      "foot_min_N": 327.076587436433,
+      "ball_min_N": 294.2999999945862,
+      "foot_peak_N": 327.0765947552561,
+      "footprint_min_to_deck_m": 0.4710329806382997,
+      "ball_tangent_mean_m_s": 3.2432555306740895e-05,
+      "broad_palm_fraction": 0.0,
+      "physical_foot_slip_mm_s": 0.01040873375153951,
+      "physical_ball_slip_mm_s": 1.5709491532123947e-05,
+      "physical_palm_slip_mm_s": 0.0,
+      "trunk_pitch_deg_p05_p50_p95": [
+        5.550763339151485,
+        5.552913338814436,
+        5.555178113746812
+      ]
+    }
+  },
+  "loaded_contact_samples": 651674,
+  "replay_max_error_qpos_qvel": [
+    0.0,
+    0.0
+  ],
+  "max_applied": 0.0,
+  "force_reconstruction_error": 4.547473508864641e-13,
+  "unintended_N": 0.0,
+  "gravity_consistent": true,
+  "min_ground_N": 241.65454654877414,
+  "min_sole_pair_N": 21.156270822760504,
+  "max_normal_error_deg": [
+    1.1606918711740644,
+    1.1588987040273588,
+    1.5528755690701563
+  ],
+  "normal_error_over_2deg": [
+    0,
+    0,
+    0
+  ],
+  "normal_error_peak_force_N": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "separation_max_mm": -0.010814454147967112,
+  "sphere_compression_max_mm": 0.34999999999996145,
+  "maximum_torque_fraction": 0.9810142216938295,
+  "saturation_frames": 0,
+  "min_knee_rad": 0.157064947592034,
+  "min_joint_rad": 0.009696949624797946,
+  "nearest_joint": "left_ankle_pitch_joint",
+  "nearest_joint_time_s": 26.586000000000002,
+  "grade_initial_deg": 12.0,
+  "grade_high_deg": 18.0,
+  "grade_terminal_deg": -1.7763568394002505e-15,
+  "progress_m": 12.759348207696032,
+  "height_gain_m": 2.420079525409161,
+  "max_roll_back_mm": 0.2710220516932704,
+  "max_lateral_mm": 56.949535434766894,
+  "center_beyond_deck_m": 1.830551760323722,
+  "pelvis_beyond_deck_m": 0.5427214306657824,
+  "first_ball_on_deck_s": 65.176,
+  "first_both_feet_fully_on_deck_s": 73.512,
+  "last_hand_s": 75.622,
+  "end_window_s": 1.0,
+  "terminal_min_individual_foot_N": 159.0530482948622,
+  "terminal_max_sphere_speed_mm_s": 0.04342147219221334,
+  "terminal_max_angular_speed_rad_s": 0.0005436365520053797,
+  "terminal_max_base_speed_mm_s": 0.04402357107007051,
+  "terminal_sphere_drift_mm": 0.03239346216102459,
+  "hand_load_array_mismatch": 0.0,
+  "unplanned_swing_normal_fraction": 0.04520308987686255,
+  "sphere_mechanical_work_J": {
+    "left": 358.89393152780053,
+    "right": 354.6663774809013,
+    "ground": -58.54289256017532,
+    "other": 0.0,
+    "chest": 57.2119884524142
+  },
+  "first_chest_10N_s": 18.546,
+  "last_chest_10N_s": 26.59,
+  "transfer_window_bounds_s": [
+    18.546,
+    26.59
+  ],
+  "palms_only": false,
+  "min_loaded_body_ball_N": 13.126534547430472,
+  "max_chest_indentation_mm": 1.1405113699114038,
+  "max_chest_measured_N": 140.67093935686614,
+  "duration_chest_10N_s": 7.444,
+  "chest_load_array_mismatch": 0.0,
+  "maximum_tau_error": 0.0,
+  "potential_change_J": 712.2294043279161,
+  "kinetic_change_J": 5.730280835460183e-07,
+  "midpoint_correction_J": -3.8541237885756025e-15,
+  "energy_residual_J": 3.5281460931586725e-12,
+  "ground_contact": {
+    "floor": {
+      "count": [
+        10871,
+        10654,
+        2180
+      ],
+      "impulse_Ns": [
+        1451.3796623631897,
+        1444.865027632224,
+        963.2512144981712
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_001": {
+      "count": [
+        1727,
+        1235,
+        1328
+      ],
+      "impulse_Ns": [
+        170.2719934642623,
+        116.37667671452593,
+        333.51685018064865
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_002": {
+      "count": [
+        1083,
+        799,
+        504
+      ],
+      "impulse_Ns": [
+        138.03240061052787,
+        122.92840851365096,
+        200.76380113922914
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_003": {
+      "count": [
+        802,
+        805,
+        506
+      ],
+      "impulse_Ns": [
+        126.52220177787434,
+        124.0295685628739,
+        211.87853768713572
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_004": {
+      "count": [
+        779,
+        1492,
+        477
+      ],
+      "impulse_Ns": [
+        123.55400309883423,
+        192.29038372278055,
+        209.75470591994284
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_005": {
+      "count": [
+        792,
+        1458,
+        452
+      ],
+      "impulse_Ns": [
+        123.79118421690193,
+        184.49570782136558,
+        209.93269037335844
+      ],
+      "normal_error_max_deg": [
+        8.537736462515939e-07,
+        8.537736462515939e-07,
+        8.537736462515939e-07
+      ]
+    },
+    "grade_006": {
+      "count": [
+        1074,
+        791,
+        441
+      ],
+      "impulse_Ns": [
+        147.21326703143157,
+        127.40661259919254,
+        212.90620310475302
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_007": {
+      "count": [
+        1578,
+        844,
+        441
+      ],
+      "impulse_Ns": [
+        226.74015692442077,
+        130.74881938845527,
+        215.8351974733956
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_008": {
+      "count": [
+        862,
+        1287,
+        449
+      ],
+      "impulse_Ns": [
+        127.68223799596856,
+        209.97328390219533,
+        218.2752221560004
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_009": {
+      "count": [
+        1327,
+        1275,
+        471
+      ],
+      "impulse_Ns": [
+        165.09866982123512,
+        168.43429022502266,
+        221.10625264204083
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_010": {
+      "count": [
+        1766,
+        1261,
+        497
+      ],
+      "impulse_Ns": [
+        208.0512494530322,
+        191.7527024954491,
+        224.56394315436376
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_011": {
+      "count": [
+        1401,
+        1407,
+        501
+      ],
+      "impulse_Ns": [
+        244.14247254037437,
+        195.53935483754665,
+        225.73456192576884
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_012": {
+      "count": [
+        1130,
+        1208,
+        510
+      ],
+      "impulse_Ns": [
+        149.31312178674506,
+        212.06045718001684,
+        228.52287906590757
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_013": {
+      "count": [
+        1550,
+        1497,
+        559
+      ],
+      "impulse_Ns": [
+        233.29211441781797,
+        211.40702710791902,
+        240.12075701815903
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grade_014": {
+      "count": [
+        1508,
+        1548,
+        603
+      ],
+      "impulse_Ns": [
+        231.70218143540737,
+        187.97276667191744,
+        249.94233770167347
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        8.537736462515939e-07
+      ]
+    },
+    "grade_015": {
+      "count": [
+        1602,
+        1592,
+        678
+      ],
+      "impulse_Ns": [
+        218.72821795776227,
+        223.50498807540134,
+        243.10724857749818
+      ],
+      "normal_error_max_deg": [
+        8.537736462515939e-07,
+        8.537736462515939e-07,
+        8.537736462515939e-07
+      ]
+    },
+    "grade_016": {
+      "count": [
+        2348,
+        2351,
+        2602
+      ],
+      "impulse_Ns": [
+        169.68446485119546,
+        180.29095343654254,
+        571.4892632116835
+      ],
+      "normal_error_max_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "straight": {
+      "count": [
+        19585,
+        20063,
+        8056
+      ],
+      "impulse_Ns": [
+        2502.140019069963,
+        2521.8672455675783,
+        3801.9907515167974
+      ],
+      "normal_error_max_deg": [
+        0.8936401176811014,
+        0.8583714600772951,
+        1.3940834503333839
+      ]
+    },
+    "crown": {
+      "count": [
+        21034,
+        21353,
+        17218
+      ],
+      "impulse_Ns": [
+        4887.039863613377,
+        4963.7527971107265,
+        9610.889635293472
+      ],
+      "normal_error_max_deg": [
+        1.1606918711740644,
+        1.1588987040273588,
+        1.2074182697257333e-06
+      ]
+    },
+    "plateau": {
+      "count": [
+        31660,
+        31846,
+        12528
+      ],
+      "impulse_Ns": [
+        2859.102014890862,
+        2809.3455156715654,
+        7299.941012434634
+      ],
+      "normal_error_max_deg": [
+        0.4369317478266994,
+        0.4789156353358466,
+        1.5528755690701563
+      ]
+    }
+  },
+  "checks": {
+    "no_external_support": true,
+    "actual_replay": true,
+    "intended_duration": true,
+    "upper_plane_and_deck": true,
+    "crown_and_level_contact": true,
+    "sphere_ground": true,
+    "sole_support": true,
+    "correct_normals": true,
+    "only_planned_contacts": true,
+    "no_stationary_roll": true,
+    "stance": true,
+    "no_rollback": true,
+    "joint_margin": true,
+    "no_saturation": true,
+    "continuous_loading": true,
+    "before_after_palm_handoffs": true,
+    "actual_chest_support": true,
+    "measured_forces": true,
+    "mechanical_audit": true
+  },
+  "passed": true,
+  "wall_s": 98.68763613700867
+}
