@@ -137,7 +137,11 @@ def analyze(name,save=None):
                 ground_count+=1
                 C=c.frame.reshape(3,3)
                 if grade and grade.get('kind')=='arc_crest':
-                    if m.geom_type[floor]==mj.mjtGeom.mjGEOM_CYLINDER:
+                    if m.geom_type[floor]==mj.mjtGeom.mjGEOM_MESH:
+                        from .crest_scene import hull_normal
+                        assert surface.g.top=='circlemesh'
+                        normal=hull_normal(surface,c.pos)
+                    elif m.geom_type[floor]==mj.mjtGeom.mjGEOM_CYLINDER:
                         radial=c.pos-d.geom_xpos[floor]
                         radial[1]=0.
                         normal=radial/np.linalg.norm(radial)

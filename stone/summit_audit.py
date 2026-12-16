@@ -42,12 +42,19 @@ def replay(path):
     feet=[m.geom(side+'_foot').id for side in ('left','right')]
     pads={m.geom(f'{side}_pad_{k}').id:(j,k) for j,side in enumerate(('left','right')) for k in range(9)}
     surfaces={m.geom('floor' if i==0 else f'grade_{i:03d}').id:i for i in range(len(scene['course']['shapes']))}
-    count=len(surfaces)
+    # The convex test uses one shape for three physical regions. Preserve
+    # separate impulse and coverage tests for the crown and plateau.
+    hull=s.g.top=='circlemesh'
+    count=len(surfaces)+2*int(hull)
+    low=math.radians(-s.g.initial_deg)
+    high=math.radians(s.g.high_deg-s.g.initial_deg)
     expected={}
     for g,i in surfaces.items():
         rot=np.empty(9)
         mj.mju_quat2Mat(rot,m.geom_quat[g])
-        if i==count-2:
+        if hull and i==count-3:
+            assert m.geom_type[g]==mj.mjtGeom.mjGEOM_MESH
+        elif i==count-2:
             assert m.geom_type[g]==mj.mjtGeom.mjGEOM_CYLINDER
             np.testing.assert_allclose(m.geom_pos[g],s.center,atol=1e-8)
         else:
@@ -115,7 +122,14 @@ def replay(path):
                 if other==stone:j=2
                 elif other in feet:j=feet.index(other)
                 else:bad[i]+=cf[0];continue
-                if surfaces[g]==count-2:
+                region=surfaces[g]
+                if hull and region==count-3:
+                    dx,_,dz=c.pos-s.center
+                    beta=math.atan2(-dx,dz)
+                    region=count-1 if beta<low else count-3 if beta>high else count-2
+                    beta=max(low,min(high,beta))
+                    normal=np.array([-math.sin(beta),0.,math.cos(beta)])
+                elif region==count-2:
                     local=c.pos-s.center
                     local[1]=0.
                     normal=local/np.linalg.norm(local)
@@ -123,7 +137,7 @@ def replay(path):
                 delta=math.degrees(math.acos(min(1.,max(-1.,actual@normal))))
                 errors[i,j]=max(errors[i,j],delta)
                 grf[i,j]+=cf[0]
-                contact[surfaces[g],j]+=cf[0]*dt
+                contact[region,j]+=cf[0]*dt
             elif not ((left==stone and (right in pads or right==chest)) or (right==stone and (left in pads or left==chest))):
                 bad[i]+=cf[0]
         residual[i]=np.max(abs(wrench[i].sum(0)-d.qfrc_constraint[35:]))

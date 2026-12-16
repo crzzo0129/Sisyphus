@@ -21,7 +21,10 @@ class CrestMeter(Meter):
     """Record error of the loaded normals on the actual circular cylinder."""
     def __init__(self,m,dec,s):
         super().__init__(m,dec)
-        k=np.flatnonzero((m.geom_bodyid==0)&(m.geom_type==mj.mjtGeom.mjGEOM_CYLINDER))
+        self.hull=s.g.top=='circlemesh'
+        self.s=s
+        kind=mj.mjtGeom.mjGEOM_MESH if self.hull else mj.mjtGeom.mjGEOM_CYLINDER
+        k=np.flatnonzero((m.geom_bodyid==0)&(m.geom_type==kind))
         assert len(k)==1
         self.cylinder=int(k[0])
         self.center=s.center
@@ -34,7 +37,7 @@ class CrestMeter(Meter):
         self.dt=m.opt.timestep
     def observe(self,d,k,store):
         super().observe(d,k,store)
-        if d.qpos[36]<self.center[0]-2.:return
+        if not self.hull and d.qpos[36]<self.center[0]-2.:return
         bad=False
         for c in d.contact:
             if c.efc_address<0:continue
@@ -45,9 +48,13 @@ class CrestMeter(Meter):
             j=self.floor[obj]
             f=d.efc_force[c.efc_address]
             if f<1.e-8:continue
-            p=c.pos-self.center
-            p[1]=0.
-            cos=sign*(p@c.frame[:3])/np.linalg.norm(p)
+            if self.hull:
+                from .crest_scene import hull_normal
+                cos=sign*(hull_normal(self.s,c.pos)@c.frame[:3])
+            else:
+                p=c.pos-self.center
+                p[1]=0.
+                cos=sign*(p@c.frame[:3])/np.linalg.norm(p)
             error=np.degrees(np.arccos(min(1.,max(-1.,cos))))
             self.max_error[j]=max(self.max_error[j],error)
             self.total+=self.dt*f
@@ -62,7 +69,7 @@ def metrics(m,s,q,v,f,tau,dt,done,relay=False):
     n=len(f)
     assert len(q)==len(v)==n+1 and len(tau)==n
     assert m.nu==29 and m.neq==0 and not any(m.body_mocapid>=0)
-    assert s.g.top=='arc' and s.g.high_deg>=s.g.initial_deg>=5.
+    assert s.g.top in ('arc','circlemesh') and s.g.high_deg>=s.g.initial_deg>=5.
     a=s.end-s.g.bend*5./s.g.high_deg
     x0,rot=s.frame(a)
     xyz=q[:,36:39]
@@ -150,7 +157,8 @@ def toward_ok(rollback,lateral):
 @torch.inference_mode()
 def trial(item,inspect=None):
     name,mass,resist,seed,reserve,single,branch,gate,*opt=item
-    gain,minimum=opt or (0.,0.)
+    gain,minimum=opt[:2] or (0.,0.)
+    hull=opt[2] if len(opt)>2 else 0
     record,net=actor_for(name)
     scene=Scene(**record['scene'])
     cfg=Task(**record['task'])
@@ -161,6 +169,10 @@ def trial(item,inspect=None):
     s=profile_for(scene.course)
     test=replace(scene,mass=mass,rolling=.001*resist,dt=.002,collision='shell',sole_tau=.006,ball_tau=.016)
     if single:test=replace(test,course=dict(test.course,single_ccd=True))
+    if hull:
+        from .crest_scene import hull_course
+        test=replace(test,course=hull_course(test.course,hull))
+        s=profile_for(test.course)
     m=build(test)
     r=Recording(m,test.dt,cfg.horizon)
     g=r.gauge=CrestMeter(m,r.dec,s)
@@ -194,6 +206,7 @@ def trial(item,inspect=None):
         planned=bool(trace[2][:,19].max()<2.)
         for k in ['chest_task','path','loaded','engaged','clean']:
             out[k]=out[k] and planned
+    if len(opt)>2:out.update(hull_facets=hull)
     if opt:
         out.update(knee_gain=gain,preview_N=minimum,knee_samples=guard.hits if guard else 0,
                    model_samples=len(guard.fixes) if guard else 0,
@@ -223,6 +236,7 @@ def main():
     p.add_argument('--gate',type=float,default=.5)
     p.add_argument('--knee-gain',type=float,nargs='+')
     p.add_argument('--preview-N',type=float,nargs='+')
+    p.add_argument('--hull',type=int,nargs='+',help='0 for original cylinder, 64-512 for continuous convex surface')
     p.add_argument('--threads',type=int,default=2)
     o=p.parse_args()
     assert all(z>0. for z in o.mass+o.rolling)
@@ -230,6 +244,8 @@ def main():
     jobs=list(product(o.models,o.mass,o.rolling,o.seeds,o.reserve,o.single,o.branch,[o.gate]))
     if o.knee_gain or o.preview_N:
         jobs=[base+extra for base in jobs for extra in product(o.knee_gain or [0.],o.preview_N or [0.])]
+    if o.hull:
+        jobs=[base+((0.,0.) if len(base)==8 else ())+ (facets,) for base in jobs for facets in o.hull]
     meta=dict(cases=jobs,sha256=[sha256(Path(k).read_bytes()).hexdigest() for k in o.models],version=mj.__version__)
     j=o.out.with_suffix('.json')
     if j.exists():assert json.loads(j.read_text())==json.loads(json.dumps(meta))

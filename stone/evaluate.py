@@ -131,6 +131,7 @@ def main():
     ap.add_argument('--preview-N',type=float,default=0.)
     ap.add_argument('--leg-odometry',action='store_true')
     ap.add_argument('--reserve',type=float)
+    ap.add_argument('--hull',type=int)
     ap.add_argument('--single-ccd',action='store_true')
     ap.add_argument('--lateral-power',type=int,choices=range(5))
     ap.add_argument('--branch',choices=[0,1],type=int,default=0)
@@ -177,6 +178,10 @@ def main():
             if args.rolling_mm is not None:
                 if not 0.<=args.rolling_mm<100.:raise ValueError('invalid rolling length')
                 overrides['rolling']=.001*args.rolling_mm
+            if args.hull:
+                from .crest_scene import hull_course
+                if args.single_ccd:raise ValueError("Change only one contact parameter at a time")
+                overrides['course']=hull_course(s['scene']['course'],args.hull)
             if args.single_ccd:
                 g=s['scene']['course']
                 if not g or g.get('kind')!='arc_crest':raise ValueError('Need a native crest')

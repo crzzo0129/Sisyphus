@@ -81,6 +81,29 @@ def training_facets(cfg,facets=64):
                                    warp_training=dict(chords=facets,sag_m=float(sag),primitive_box=True)))
 
 
+def hull_course(grade,facets=192):
+    """One convex surface from the last ramp through the arc to the deck.
+
+    A native-solver counterfactual, never used to update the reference or
+    fit the network. Stations, radius, friction and feet are unchanged.
+    """
+    if not grade or grade.get('kind')!='arc_crest' or grade['hill']['top']!='arc':
+        raise ValueError('Need an analytic arc crest')
+    if grade.get('warp_training') or grade.get('single_ccd'):
+        raise ValueError('Independent native terrain test only')
+    assert [g['type'] for g in grade['shapes'][-3:]]==['box','cylinder','box']
+    assert 64<=facets<=512
+    hill=dict(grade['hill'],top='circlemesh',facets=facets)
+    shapes=grade['shapes'][:-3]+[dict(type='mesh',mesh='summit_hull')]
+    return dict(grade,hill=hill,shapes=shapes)
+
+def hull_normal(s,pos):
+    """Ideal continuous normal including both tangent rays."""
+    x,_,z=pos-s.center
+    angle=max(-np.deg2rad(s.g.initial_deg),
+              min(np.deg2rad(s.g.high_deg-s.g.initial_deg),np.arctan2(-x,z)))
+    return np.array([-np.sin(angle),0.,np.cos(angle)])
+
 def build(cfg):
     grade=cfg.course
     assert grade['kind']=='arc_crest' and grade['initial_deg']==cfg.slope
@@ -91,9 +114,16 @@ def build(cfg):
     contact=root.find('contact')
     pairs=[p for p in contact if 'floor' in (p.get('geom1'),p.get('geom2'))]
     for p in pairs:contact.remove(p)
+    if grade['hill']['top']=='circlemesh':
+        s=profile(grade)
+        verts=s.hull_points()
+        ET.SubElement(root.find('asset'),'mesh',name='summit_hull',
+                      vertex=' '.join(map(str,verts.ravel())),inertia='convex')
     for i,shape in enumerate(grade['shapes']):
         label='floor' if not i else f'grade_{i:03d}'
         geom=deepcopy(floor)
+        if shape['type']=='mesh':
+            for key in ('size','pos','quat'):geom.attrib.pop(key,None)
         geom.attrib.update(shape)
         geom.attrib['name']=label
         world.append(geom)
