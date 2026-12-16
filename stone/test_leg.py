@@ -55,6 +55,9 @@ def test():
             vfake[:,:3]=-999
             vfake[:,35:]=-999
             real=a.observe()
+            teacher=a.observe(privileged=True)
+            assert not torch.equal(teacher,a.observe(qfake,vfake,privileged=True))
+            assert torch.equal(real,a.observe())
             a.velocity_ema.zero_()
             a.start.fill_(-999)
             assert torch.equal(real,a.observe(qfake,vfake))

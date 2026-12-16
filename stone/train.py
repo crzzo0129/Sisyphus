@@ -86,7 +86,11 @@ def run(a):
     if a.lateral_power and (a.inputs!='kinematic' or a.lateral_power not in (1,2,3,4)):
         raise ValueError('support weighting needs a leg-state actor and powers 1 through 4')
     if a.reserve and a.mode!='transfer':raise ValueError('Reserve requires a transfer policy')
-    task=Task(reserve=a.reserve,lateral_power=a.lateral_power,deck_weight=a.deck_weight,assurance=a.assurance,alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
+    if (a.mentor or a.asymmetric or a.reset_jitter) and a.mode!='transfer':
+        raise ValueError('Transfer task required')
+    if a.reset_jitter<0 or a.imitate<0 or (bool(a.imitate)!=bool(a.mentor)):
+        raise ValueError('Check jitter, mentor and imitation arguments')
+    task=Task(reset_jitter=a.reset_jitter,reserve=a.reserve,lateral_power=a.lateral_power,deck_weight=a.deck_weight,assurance=a.assurance,alternate=a.alternate,inputs=a.inputs,mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
               action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth,
               load_weight=a.load_weight,slip_weight=a.slip_weight,motion=a.motion,drive=a.drive,min_speed=a.min_speed,risk=a.risk,release=a.release,contact_slip=a.contact_slip,pacing=a.pacing)
     path=Path(a.out).resolve()
@@ -132,8 +136,27 @@ def run(a):
             zero_tactile(model.actor)
             zero_tactile(model.critic)
         print('TRANSFER',a.init,flush=True)
+    mentor=None
+    if a.mentor:
+        import hashlib
+        parent=torch.load(a.mentor,map_location=dev,weights_only=True)
+        parent_cfg=Task(**parent['task'])
+        if parent_cfg.inputs!='full' or task.inputs=='full' or task.deck_weight or parent_cfg.deck_weight:
+            raise ValueError('Mentor needs an unmodified, fully observed reference task')
+        for name in ('motion','alternate','smooth','action_scale','prior','horizon'):
+            if getattr(parent_cfg,name)!=getattr(task,name):raise ValueError('Mentor mismatch '+name)
+        for name,field in ((task.motion,'motion_sha256'),(task.alternate,'alternate_sha256')):
+            if name:
+                raw=Path(__file__).with_name('cycle_'+name+'.json').read_bytes().replace(b'\r\n',b'\n')
+                if hashlib.sha256(raw).hexdigest()!=parent[field]:raise ValueError('Mentor reference changed')
+        mentor=mlp(parent['obs_dim'],parent['width'],29,.02).to(dev)
+        mentor.load_state_dict({k[6:]:v for k,v in parent['model'].items() if k.startswith('actor.')})
+        mentor.eval().requires_grad_(False)
+        print('Mentor full-state residuals at student states',a.mentor,a.imitate,flush=True)
     def buf(*shape):return torch.empty((T,N,*shape),device=dev)
     obs,A,old_mu,old_lps,V,reward,done,adv,extras=buf(env.obs_dim),buf(29),buf(29),buf(),buf(),buf(),buf(),buf(),buf(11)
+    labels=buf(29) if mentor is not None else None
+    privileged=buf(env.obs_dim) if a.asymmetric else None
     num_updates=math.ceil(a.steps/B)
     mb=min(B,a.mb)
     assert B%mb==0
@@ -156,7 +179,13 @@ def run(a):
         with torch.no_grad():
             for t in range(T):
                 x=env.observe()
-                mu,val=model(x)
+                full=env.observe(privileged=True) if (a.asymmetric or mentor is not None) else None
+                if a.asymmetric:
+                    privileged[t]=full
+                    mu=model.actor(x)
+                    val=model.critic(full).squeeze(-1)
+                else:mu,val=model(x)
+                if mentor is not None:labels[t]=mentor(full)
                 raw=mu+std*torch.randn_like(mu)
                 obs[t]=x
                 A[t]=raw
@@ -171,7 +200,8 @@ def run(a):
                 env.reset(stop)
                 done[t]=stop
                 extras[t]=inf
-            nxt=model.critic(env.observe()).squeeze(-1)
+            last=env.observe(privileged=True) if a.asymmetric else env.observe()
+            nxt=model.critic(last).squeeze(-1)
             gae=0.
             for t in reversed(range(T)):
                 mask=1.-done[t]
@@ -192,12 +222,21 @@ def run(a):
             kl_epoch=0.
             for j in range(0,B,mb):
                 idx=perm[j:j+mb]
-                mu,y=model(states[idx])
+                if a.asymmetric:
+                    mu=model.actor(states[idx])
+                    y=model.critic(privileged.flatten(0,1)[idx]).squeeze(-1)
+                else:mu,y=model(states[idx])
                 loss_v=(y-ret[idx]).square().mean()
                 ratio=(logp(actions[idx],mu,std)-lp0[idx]).clamp(-12.,12.).exp()
                 g=ga[idx]
                 loss_pi=-torch.minimum(g*ratio,g*ratio.clamp(.80,1.20)).mean()
                 reg=.005*(mu.abs()-1.4).clamp(min=0.).square().mean()
+                if mentor is not None:
+                    target_actions=labels.flatten(0,1)[idx]
+                    # The student alone drives every rollout. Penalize departure
+                    # from the mentor, then relax towards task-specific control.
+                    imitation=(mu.clamp(-1.8,1.8)-target_actions.clamp(-1.8,1.8)).square().mean()
+                    reg=reg+a.imitate*(1.-.8*fraction)*imitation
                 loss=loss_pi+.5*loss_v+reg
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
@@ -226,6 +265,8 @@ def run(a):
             wall=time.time()-t0
             row=dict(it=step,steps=B*step,ctrl_s=int((step-start)*B/wall),wall=round(wall,1),
                      std=round(std,4),kl=round(kl,5),lr=round(lr,8),mse=round(vals.item()/nupdate,4))
+            if mentor is not None:
+                row['mentor_rmse']=float((labels-old_mu).square().mean().sqrt().item())
             if engine.cuda:
                 row['solver_cap_fraction_last_substep']=round(float((engine.solver_niter>=sc.iterations).float().mean().item()),5)
                 row['max_nefc_last_substep']=int(engine.nefc.max().item())
@@ -252,7 +293,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
-                    motion='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
+                    motion='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,mentor='',imitate=0.,reset_jitter=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():
@@ -260,6 +301,7 @@ def main():
     ap.add_argument('--alternate',default='')
     ap.add_argument('--inputs',choices=['full','robot','inertial','tactile','kinematic'],default='full')
     ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--asymmetric',action='store_true')
     ap.add_argument('--fresh-touch',action='store_true')
     ap.add_argument('--matched',action='store_true')
     ap.add_argument('--torso-mesh',action='store_true')

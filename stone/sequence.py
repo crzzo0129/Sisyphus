@@ -150,6 +150,16 @@ class Transfer:
             q[:,37]+=a[:,1]
             v[:,0]+=a[:,2]*5
             v[:,1]+=a[:,3]*5
+        if not deterministic and self.cfg.reset_jitter:
+            # Independently sampled start-state perturbations, never mid-step.
+            # Moving initializations keep the lighter noise schedule above.
+            scale=(i.remainder(self.frames)==0).float()*self.cfg.reset_jitter
+            z=(torch.rand((self.n,6),device=self.device)*2.-1.)
+            q[:,36]=self.refq[i,36]+torch.where(scale>0.,.012*z[:,0].abs()*scale,q[:,36]-self.refq[i,36])
+            q[:,37]=self.refq[i,37]+torch.where(scale>0.,.020*z[:,1]*scale,q[:,37]-self.refq[i,37])
+            v[:,0:2]=torch.where((scale>0.)[:,None],self.refv[i,0:2]+.018*z[:,2:4]*scale[:,None],v[:,0:2])
+            v[:,35:37]+=.018*z[:,4:6]*scale[:,None]
+            q[:,7:36]+=scale[:,None]*(.0015*torch.randn_like(q[:,7:36])).clamp(-.004,.004)
         for field,val in ((e.qpos,q),(e.qvel,v),(e.qacc_warmstart,torch.zeros_like(v))):
             field.copy_(torch.where(done[:,None],val,field))
         e.time.copy_(torch.where(done,0.,e.time))
@@ -178,7 +188,7 @@ class Transfer:
         self.touch=torch.cat((total/75.,f[:,19:20]/85.,f[:,22:24]/300.,cop.flatten(1)*3.),dim=1)
         self.slow=.82*self.slow+.18*self.touch
 
-    def observe(self,qobs=None,vobs=None):
+    def observe(self,qobs=None,vobs=None,*,privileged=False):
         e=self.eng
         q=(e.qpos if qobs is None else qobs).float()
         v=(e.qvel if vobs is None else vobs).float()
@@ -196,23 +206,23 @@ class Transfer:
         off=(loc-goal)*15.
         base_v=2.*(v[:,:3]-w[:,:3])
         ball_v=v[:,35:41]
-        if self.cfg.inputs in ('inertial','robot','tactile','kinematic'):
+        if not privileged and self.cfg.inputs in ('inertial','robot','tactile','kinematic'):
             # Preserve dimensionality for transfer of the actor. Remove ball position,
             # velocity, orientation, integrated progress and all derived observations.
             tick[:,3:5]=0.
             tick[:,6]=0.
             off=torch.zeros_like(off)
             ball_v=torch.zeros_like(ball_v)
-        if self.cfg.inputs in ('inertial','tactile'):
+        if not privileged and self.cfg.inputs in ('inertial','tactile'):
             # Ideal IMU attitude, body angular velocity and 29 joint encoders.
             # The motion clock and its fixed reference do not sense the world.
             tick[:,1:3]=0.
             base_v=torch.zeros_like(base_v)
-        if self.estimate is not None:
+        if not privileged and self.estimate is not None:
             tick[:,1]=(r[:,1]+self.estimate.delta[:,1])*4.
             tick[:,2]=10.*self.estimate.delta[:,2]
             base_v=2.*self.estimate.rate
-        if self.tactile:
+        if not privileged and self.tactile:
             # Reuse 17 masked scalars. The clock and future reference are
             # unchanged. The pressure channels do not include sphere pose.
             tick[:,1:5]=self.touch[:,:4]
