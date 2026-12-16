@@ -80,6 +80,62 @@ The trajectory screen checks duration, final displacement, lateral drift and rol
 
 Learned-policy checkpoints, videos, proprietary assets and machine-specific logs are excluded from this repository. A seed and a training recipe do not guarantee identical learned weights across hardware.
 
+## Paired policies and 500 Hz validation
+
+[Training configurations](stone/recipes.json) use repository-relative paths. The recipe command prints the full training command. Add `--run` to start one process. The intermediate checkpoints are essential, because fine tuning from the final policy would be a different experiment. The following three lines train the ancestor and both descendants. Each run has 2,048 worlds, 32 policy steps per update and ten physics steps per policy step. Training can be resumed from the same output directory.
+
+```bash
+python -m stone.recipe base --run
+python -m stone.recipe randomize --run
+python -m stone.recipe paired16 --run
+```
+
+| Recipe | Parent and iteration | Question |
+|---|---|---|
+| base | random initialization | Can one actor follow an exchange from palms to chest on a fixed grade? |
+| randomize, robot, inertial, pressure | base at 750 | How much does the input mask matter with the same mass and slope randomization? |
+| paired16, robot16 | randomize or robot at 750 | Can one set of weights follow either reference as a 12° slope rises to 16°? |
+| pause18 | paired16 at 250 | Can the palms stop and restart the ball on 18°? The head and its collision shape are retained. |
+| assurance | randomize at 750 | What changes when substep load, stop speed and the first servo effort enter the reward? |
+| newtouch | inertial at 2000 | Do pressure inputs help when their initial network columns are zero? |
+
+Inertial observations keep ideal root orientation, angular velocity, joint state, action history, clock and the fixed reference. Robot observations also retain absolute lateral position, height and linear velocity. The pressure option uses the inertial set and adds readings from the last complete control interval and a low-pass filter. None of these three actors is given the measured ball pose. The assessor and training reward use simulation state.
+
+```bash
+python -m stone.test_course --name pause18
+python -m stone.test_branch
+python -m stone.test_assurance
+python -m stone.screen --test
+python -m stone.screen runs/randomize/iter00250.pt results/tests/check --threads 3
+python -m stone.screen runs/paired16/iter00250.pt results/tests/choice --threads 3 --rows 1 --slope 11 12 13 --mass 26 28 30 32 34 --branch -1 0 1 --goal 5.8
+python -m stone.evaluate runs/paired16/iter00250.pt --out results/choice --seconds 36.5 --dt .002 --shell --sole-tau .006 --ball-tau .016 --shoulder-gate .5
+python -m stone.quality results/choice.npz
+```
+
+Branch 0 gives the palm-to-chest reference, 1 keeps the palms, and −1 decides once at 14.80 s from the largest shoulder-axis RMS torque divided by its actuator limit, sampled at 50 Hz over the previous 1.52 s. This hand-designed rule commits before the previews diverge. It does not communicate mass or slope. The low-level actor can still have privileged observations. The rule has no claim of optimality.
+
+The native screen distinguishes path success, uninterrupted support from the first physical sample and continuous support following an initial catch within 50 ms. The last score only exempts an initial air gap between palms and ball. Neither the ground contacts nor the rest of the episode are given a grace period. After capture the full support, end-speed, joint, collision and contact-mode checks apply. Torque saturation is a separate column. Five test rows reuse one nominal state and four perturbations at every mass/grade pair. A grid is a paired stress test, not 125 independent draws from a deployment distribution.
+
+## Additional whole-body feedback experiments
+
+Run the following commands in their indicated directories. They regenerate continuous dynamic trajectories from initial conditions and then audit the commands. Choose a fresh output prefix for the stepping tests.
+
+```bash
+cd brace/pivot
+python run_controls.py upper180 upper180low palm90
+python run_steps.py twofeet
+cd ../../gait_seed
+python restart.py release pause_trial --index 2
+python validate_steep.py pause_trial
+python pause_analysis.py pause_trial
+python pause_dataset.py pause_trial
+python rolling_balance.py pause_trial
+python hand_margin.py margin_trial --floor 36 --stress --compound
+python stress_review.py margin_trial_load margin_trial_compound
+```
+
+[Chest, shoulder and back](brace/pivot/README.md) and [moving both feet](brace/pivot/STEPS.md) document different episodes with a freely moving sphere. The steep pause uses the original head geometry. The upper-body rotation uses an initially headless collision model throughout.
+
 ## 中文入口
 
 [变坡手胸交接和同速对照](hand_reach/TRANSFER.md) · [上陡坡与消融](gait_seed/STEEP_RESULTS.md)
