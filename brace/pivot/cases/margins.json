@@ -1,0 +1,27 @@
+{
+  "rightonly": {
+    "adjust": {
+      "left": false,
+      "right": 0.045
+    },
+    "reference_sha256": {
+      "t": "bc48020cfa020760d693a79ef8465708600e3c714a0dabfdc06374d4927d8671",
+      "qpos": "9f0c9ec43d74347159b3dd5dfe6c0d36a478ab54f89a37c00e71e0dbf156e319",
+      "qvel": "ed1b351db0fcc02d80d59bef612f0f292ca6d1437fb6d0c9c51e84bdca3cd305",
+      "ctrl": "5b4a42e0c060488f8fd5db217265cd3f9d6a3fc73ed5e98786f89c8d329f19c0"
+    }
+  },
+  "clearance": {
+    "adjust": {
+      "left": true,
+      "right": 0.045,
+      "walking_left": 0.034
+    },
+    "reference_sha256": {
+      "t": "bc48020cfa020760d693a79ef8465708600e3c714a0dabfdc06374d4927d8671",
+      "qpos": "ebb6d90e058df6a2eb20834f34ef404234753631dde34730ac42fde59a01085e",
+      "qvel": "69f79de602b0373c1b566f759333ff780ae51e354995886f27deb145f206a15c",
+      "ctrl": "e8dd7ff950febbcec9be148ab26bf059fb2d854fc5aeeae767fa7176956d9517"
+    }
+  }
+}
