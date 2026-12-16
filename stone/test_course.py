@@ -57,7 +57,8 @@ def check(name='ramp16',n=0):
             p2=gpu.gauge.force.cpu().numpy()
             qe=np.abs(gpu.qpos.cpu().numpy()-cpu.qpos.numpy()).max()
             re=float((r2.cpu()-r1).abs().max())
-            print('abs CPU/GPU',qe,re,'force',np.abs(p1-p2).max())
+            print('abs CPU/GPU',qe,re,'force',np.abs(p1-p2).max(),'candidates/world',float(gpu.ncandidates[0])/n)
+            assert gpu.check()
             assert qe<.0015 and re<.05
 if __name__=='__main__':
     p=argparse.ArgumentParser()

@@ -205,6 +205,7 @@ def run(a):
             if engine.cuda:
                 row['solver_cap_fraction_last_substep']=round(float((engine.solver_niter>=sc.iterations).float().mean().item()),5)
                 row['max_nefc_last_substep']=int(engine.nefc.max().item())
+                row['candidate_mean_last_substep']=float(engine.ncandidates[0])/N
             for i,name in enumerate(env.metrics):
                 row[name]=round(float(report[i]),5)
             row.update(done_length=round(float(report[12]),2),done_progress=round(float(report[13]),4),n_done=round(float(report[-1]),1))

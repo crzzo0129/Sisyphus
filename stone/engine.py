@@ -32,13 +32,19 @@ class Engine:
             # Replace per-world GPU printf with the aggregate diagnostic in train.py.
             # Keep all memory/contact/constraint overflow errors enabled.
             self.wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
-            self.contacts,self.constraints=(50,256) if cfg.course else (34,168)
+            # An 18-plane incline produces many broad-phase candidates even
+            # with only one load-bearing plane. Allocate for both passes.
+            self.contacts,self.constraints=(128,256) if cfg.course else (48,192)
             self.d=mw.make_data(self.m,nworld=n,nconmax=self.contacts,njmax=self.constraints)
             fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xquat','qfrc_actuator','time']
             for k in fields:
                 setattr(self,k,wp.to_torch(getattr(self.d,k)))
             self.ncon=wp.to_torch(self.d.nacon)
             self.nefc=wp.to_torch(self.d.nefc)
+            self.ncandidates=wp.to_torch(self.d.ncollision)
+            self.flags=wp.to_torch(self.d.overflow)
+            self.faults=torch.zeros_like(self.flags)
+            self.fatal=int(mw.OverflowType.ALL & ~(mw.OverflowType.ITERATIONS|mw.OverflowType.LS_ITERATIONS))
             self.solver_niter=wp.to_torch(self.d.solver_niter)
             # Compile on a valid state before capturing. Training will reset all rows.
             from .model import nominal
@@ -55,6 +61,7 @@ class Engine:
                 if self.gauge: self.gauge.out.zero_()
                 for k in range(self.dec):
                     mw.step(self.wm,self.d)
+                    self.faults.bitwise_or_(self.flags)
                     if self.gauge: self.gauge.sense(k)
             self.graph=capture.graph
         else:
@@ -74,6 +81,10 @@ class Engine:
         if self.cuda:
             nefc=self.nefc.max().item()
             ncon=self.ncon[0].item()
+            candidates=self.ncandidates[0].item()
+            fault=int((self.faults & self.fatal).max().item())
+            if fault or candidates>=self.n*self.contacts:
+                raise RuntimeError(f'contact or dynamics fault: {fault}, candidates={candidates}, capacity={self.n*self.contacts}')
             if nefc>=self.constraints or ncon>=self.n*self.contacts:
                 raise RuntimeError(f'capacity: contacts={ncon} constraints={nefc}')
         return bool(torch.isfinite(self.qpos).all())
