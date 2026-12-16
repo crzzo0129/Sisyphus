@@ -1,0 +1,1945 @@
+{
+  "gate": {
+    "trigger_s": 24.196,
+    "s": 5.425075094339622,
+    "load_N": 80.90274406274753,
+    "grade_deg": 14.99376699083024,
+    "cycle": 32
+  },
+  "physical_shoulder_Nm": 25.0,
+  "modes": [
+    "hands",
+    "hybrid"
+  ],
+  "planner_reference_Nm": [
+    25,
+    22,
+    19,
+    16,
+    13,
+    10,
+    7
+  ],
+  "criterion": "Original strict criteria. Reference x 0.94 is the QP upper bound.",
+  "scope": "Nominal-plant feasibility replay from the same detected state. The stored position-controller commands were integrated with no physical derating. The exact replay tests the feasibility of a voluntary planning limit, not a new policy optimization.",
+  "records": [
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 25,
+      "actual_planner_upper_Nm": 23.5,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 0.8479954790665545,
+      "min_foot_N": 78.20523651102843,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 23.500001311461027,
+      "equal_height": {
+        "100": {
+          "seconds": 1.9814278622108428,
+          "end_s": 26.177427862210845,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 56.270549919964154,
+              "left_positive_J": 55.949048634250374,
+              "right_positive_J": 56.60895122957719,
+              "net_J": 48.8803422301723,
+              "norm_sq_Nm2s": 769.8086170453244,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 140.27131645806384,
+              "left_positive_J": 139.68909013769908,
+              "right_positive_J": 140.88091346559816,
+              "net_J": 129.13313829092232,
+              "norm_sq_Nm2s": 970.5645612199421,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 142.24311147922964,
+              "left_positive_J": 141.3354481866138,
+              "right_positive_J": 143.71429974912422,
+              "net_J": 111.99700460858455,
+              "norm_sq_Nm2s": 5008.848995341456,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 7.571504309950939,
+              "left_positive_J": 7.495920869249071,
+              "right_positive_J": 7.657105686366819,
+              "net_J": 4.901206882761481,
+              "norm_sq_Nm2s": 1416.113066438744,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 290.0859322472444,
+              "left_positive_J": 288.5204591935619,
+              "right_positive_J": 292.2523189010892,
+              "net_J": 246.03134978226834,
+              "norm_sq_Nm2s": 7395.526623000143,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "200": {
+          "seconds": 4.455578550990851,
+          "end_s": 28.651578550990852,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 111.97175306896027,
+              "left_positive_J": 111.3732385581634,
+              "right_positive_J": 112.59993334658762,
+              "net_J": 96.21650081741296,
+              "norm_sq_Nm2s": 1712.699871080514,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 259.8788923289778,
+              "left_positive_J": 258.868731904942,
+              "right_positive_J": 260.9373284150578,
+              "net_J": 237.09653355855244,
+              "norm_sq_Nm2s": 2076.8134944255103,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 280.87452428254574,
+              "left_positive_J": 279.078035524706,
+              "right_positive_J": 283.9362123379204,
+              "net_J": 219.26527258499246,
+              "norm_sq_Nm2s": 10799.333238644736,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 17.117641341636826,
+              "left_positive_J": 16.94167190856802,
+              "right_positive_J": 17.31222677968363,
+              "net_J": 11.015497081299445,
+              "norm_sq_Nm2s": 3263.0410929158356,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 557.8710579531603,
+              "left_positive_J": 554.8884393382161,
+              "right_positive_J": 562.1857675326618,
+              "net_J": 467.37730322484435,
+              "norm_sq_Nm2s": 16139.187825986082,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "300": {
+          "seconds": 7.117276472128456,
+          "end_s": 31.313276472128457,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 168.4550256510816,
+              "left_positive_J": 167.5801543188685,
+              "right_positive_J": 169.37325264366052,
+              "net_J": 143.58565216793147,
+              "norm_sq_Nm2s": 2718.4493360475626,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 380.35411861233376,
+              "left_positive_J": 378.86766566181336,
+              "right_positive_J": 381.9147470621139,
+              "net_J": 345.1506654458345,
+              "norm_sq_Nm2s": 3250.052402301871,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 420.3979077267665,
+              "left_positive_J": 417.7712606302708,
+              "right_positive_J": 425.1151872306791,
+              "net_J": 328.38690812630574,
+              "norm_sq_Nm2s": 16855.318528641168,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 27.063731086911353,
+              "left_positive_J": 26.797977971441235,
+              "right_positive_J": 27.358536492994826,
+              "net_J": 17.3131543268776,
+              "norm_sq_Nm2s": 5254.397370602211,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 827.8157574260117,
+              "left_positive_J": 823.4369042635254,
+              "right_positive_J": 834.3884707857878,
+              "net_J": 690.8507278990178,
+              "norm_sq_Nm2s": 25359.768301545253,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "350": {
+          "seconds": 8.450997099941866,
+          "end_s": 32.64699709994187,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 198.20341724079634,
+              "left_positive_J": 197.17672498015298,
+              "right_positive_J": 199.28094107513442,
+              "net_J": 168.79830366574507,
+              "norm_sq_Nm2s": 3207.699163771684,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 444.18527535130113,
+              "left_positive_J": 442.4061327390864,
+              "right_positive_J": 446.0530358696581,
+              "net_J": 402.8048081960872,
+              "norm_sq_Nm2s": 3824.7709892491143,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 489.44127228257645,
+              "left_positive_J": 486.45735423075575,
+              "right_positive_J": 494.9241016407812,
+              "net_J": 382.96791862142277,
+              "norm_sq_Nm2s": 19828.81639237698,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 31.721760548498523,
+              "left_positive_J": 31.412178502853603,
+              "right_positive_J": 32.062444720640144,
+              "net_J": 20.214033163528867,
+              "norm_sq_Nm2s": 6221.0878871295745,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 965.3483081823761,
+              "left_positive_J": 960.2756654726958,
+              "right_positive_J": 973.0395822310795,
+              "net_J": 805.9867599810387,
+              "norm_sq_Nm2s": 29874.675268755673,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "400": {
+          "seconds": 9.781418192491188,
+          "end_s": 33.977418192491186,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 225.15150754590923,
+              "left_positive_J": 224.0000800825175,
+              "right_positive_J": 226.3601514232005,
+              "net_J": 191.13889751093194,
+              "norm_sq_Nm2s": 3725.397069094188,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 500.92849986057445,
+              "left_positive_J": 498.9647761178919,
+              "right_positive_J": 502.99277680747696,
+              "net_J": 453.2855128744796,
+              "norm_sq_Nm2s": 4424.287393239867,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 560.0813050044108,
+              "left_positive_J": 556.6313744639197,
+              "right_positive_J": 566.4487592254682,
+              "net_J": 437.6621340122066,
+              "norm_sq_Nm2s": 22922.267771108065,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 37.00696715181303,
+              "left_positive_J": 36.64964022700482,
+              "right_positive_J": 37.398543825481646,
+              "net_J": 23.633304167536668,
+              "norm_sq_Nm2s": 7248.896321997917,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 1098.0167720167983,
+              "left_positive_J": 1092.2457908088163,
+              "right_positive_J": 1106.8400798584266,
+              "net_J": 914.5809510542229,
+              "norm_sq_Nm2s": 34595.451486345875,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 25,
+      "actual_planner_upper_Nm": 23.5,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 1.2436358385095048,
+      "min_foot_N": 88.495598747761,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 23.500003799233163,
+      "equal_height": {
+        "100": {
+          "seconds": 2.3628698895299287,
+          "end_s": 26.55886988952993,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 53.12874401902125,
+              "left_positive_J": 52.848063182604605,
+              "right_positive_J": 53.42766500420853,
+              "net_J": 42.46943021951651,
+              "norm_sq_Nm2s": 789.1028471483635,
+              "peak_Nm": 23.500001311461027
+            },
+            "arms": {
+              "positive_J": 129.7528675050266,
+              "left_positive_J": 129.27399504742613,
+              "right_positive_J": 130.25881644802882,
+              "net_J": 115.49915865565364,
+              "norm_sq_Nm2s": 986.2847387851523,
+              "peak_Nm": 23.500001311461027
+            },
+            "legs": {
+              "positive_J": 164.6556995999333,
+              "left_positive_J": 163.62246507623058,
+              "right_positive_J": 166.53727572552285,
+              "net_J": 129.37857583785058,
+              "norm_sq_Nm2s": 5937.635108394477,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 9.486692723324515,
+              "left_positive_J": 9.382717053521102,
+              "right_positive_J": 9.604452766761748,
+              "net_J": 5.313482053623083,
+              "norm_sq_Nm2s": 1624.8160304547437,
+              "peak_Nm": 37.64607935243713
+            },
+            "all": {
+              "positive_J": 303.8952598282844,
+              "left_positive_J": 302.2791771771778,
+              "right_positive_J": 306.40054494031347,
+              "net_J": 250.19121654712734,
+              "norm_sq_Nm2s": 8548.735877634375,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "200": {
+          "seconds": 5.338610276174034,
+          "end_s": 29.534610276174035,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 23.966294581186208,
+          "groups": {
+            "shoulder": {
+              "positive_J": 106.97810191927167,
+              "left_positive_J": 106.44112217329882,
+              "right_positive_J": 107.54050928218483,
+              "net_J": 83.51656731647499,
+              "norm_sq_Nm2s": 1287.3206353036965,
+              "peak_Nm": 23.500003799233163
+            },
+            "arms": {
+              "positive_J": 276.5674956202347,
+              "left_positive_J": 275.68118400031915,
+              "right_positive_J": 277.49119622420403,
+              "net_J": 245.66652857740195,
+              "norm_sq_Nm2s": 1868.607765119172,
+              "peak_Nm": 23.500003799233163
+            },
+            "legs": {
+              "positive_J": 355.84973119147213,
+              "left_positive_J": 353.60436012686927,
+              "right_positive_J": 359.9129696663625,
+              "net_J": 276.65485003917394,
+              "norm_sq_Nm2s": 13472.6214222527,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 16.66879777202313,
+              "left_positive_J": 16.484966672570476,
+              "right_positive_J": 16.900844452154466,
+              "net_J": 3.578892042952565,
+              "norm_sq_Nm2s": 3276.509479638851,
+              "peak_Nm": 41.858410442887035
+            },
+            "all": {
+              "positive_J": 649.0860245837299,
+              "left_positive_J": 645.7705107997589,
+              "right_positive_J": 654.3050103427211,
+              "net_J": 525.9002706595285,
+              "norm_sq_Nm2s": 18617.73866701072,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "300": {
+          "seconds": 8.000538853131447,
+          "end_s": 32.19653885313145,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 40.64737141793008,
+          "groups": {
+            "shoulder": {
+              "positive_J": 152.55086543502262,
+              "left_positive_J": 151.78545800271115,
+              "right_positive_J": 153.3467799965365,
+              "net_J": 125.11003830998547,
+              "norm_sq_Nm2s": 1481.6624219640157,
+              "peak_Nm": 23.500003799233163
+            },
+            "arms": {
+              "positive_J": 392.2495148971318,
+              "left_positive_J": 391.06021244700446,
+              "right_positive_J": 393.4821141142546,
+              "net_J": 355.7189771239822,
+              "norm_sq_Nm2s": 2320.2900634149482,
+              "peak_Nm": 23.500003799233163
+            },
+            "legs": {
+              "positive_J": 516.2837407240829,
+              "left_positive_J": 512.8448424603922,
+              "right_positive_J": 521.9495021073151,
+              "net_J": 413.08895604323845,
+              "norm_sq_Nm2s": 19268.38536043618,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 20.701853004532264,
+              "left_positive_J": 20.500192975310785,
+              "right_positive_J": 20.969366298376457,
+              "net_J": 3.1446245472714094,
+              "norm_sq_Nm2s": 4184.104386815988,
+              "peak_Nm": 41.858410442887035
+            },
+            "all": {
+              "positive_J": 929.2351086257469,
+              "left_positive_J": 924.4052478827075,
+              "right_positive_J": 936.4009825199462,
+              "net_J": 771.9525577144921,
+              "norm_sq_Nm2s": 25772.779810667118,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "350": {
+          "seconds": 9.334875897624055,
+          "end_s": 33.53087589762406,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 45.35104929400002,
+          "groups": {
+            "shoulder": {
+              "positive_J": 175.1972180023916,
+              "left_positive_J": 174.3325462771396,
+              "right_positive_J": 176.09528767626693,
+              "net_J": 145.78299456956663,
+              "norm_sq_Nm2s": 1575.7998797532348,
+              "peak_Nm": 23.500003799233163
+            },
+            "arms": {
+              "positive_J": 448.3776051833008,
+              "left_positive_J": 447.0557098117876,
+              "right_positive_J": 449.7463864819841,
+              "net_J": 409.05152236840297,
+              "norm_sq_Nm2s": 2539.1845368974514,
+              "peak_Nm": 23.500003799233163
+            },
+            "legs": {
+              "positive_J": 590.5387431656953,
+              "left_positive_J": 586.5911814601369,
+              "right_positive_J": 596.9528606811277,
+              "net_J": 475.62563530596856,
+              "norm_sq_Nm2s": 22037.48714741723,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 22.599032944695022,
+              "left_positive_J": 22.393552496568148,
+              "right_positive_J": 22.88193255391201,
+              "net_J": 2.8512340658302158,
+              "norm_sq_Nm2s": 4618.746900200047,
+              "peak_Nm": 41.858410442887035
+            },
+            "all": {
+              "positive_J": 1061.5153812936912,
+              "left_positive_J": 1056.0404437684927,
+              "right_positive_J": 1069.5811797170238,
+              "net_J": 887.5283917402019,
+              "norm_sq_Nm2s": 29195.418584514737,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        },
+        "400": {
+          "seconds": 10.669345376404205,
+          "end_s": 34.86534537640421,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 48.613840523374044,
+          "groups": {
+            "shoulder": {
+              "positive_J": 198.06332233012438,
+              "left_positive_J": 197.07495470668817,
+              "right_positive_J": 199.08745703250662,
+              "net_J": 166.67361706696224,
+              "norm_sq_Nm2s": 1675.4587403087803,
+              "peak_Nm": 23.500003799233163
+            },
+            "arms": {
+              "positive_J": 507.2395395488787,
+              "left_positive_J": 505.75759296629377,
+              "right_positive_J": 508.7713910898234,
+              "net_J": 465.0963753712423,
+              "norm_sq_Nm2s": 2770.1595751540303,
+              "peak_Nm": 23.500003799233163
+            },
+            "legs": {
+              "positive_J": 676.5263167409407,
+              "left_positive_J": 671.8805606720861,
+              "right_positive_J": 683.8560543697675,
+              "net_J": 549.2508639432166,
+              "norm_sq_Nm2s": 25084.659263148576,
+              "peak_Nm": 70.5674248020924
+            },
+            "waist": {
+              "positive_J": 24.73609815824722,
+              "left_positive_J": 24.51980280417559,
+              "right_positive_J": 25.03845712928765,
+              "net_J": 2.7129555149066955,
+              "norm_sq_Nm2s": 5092.67279615803,
+              "peak_Nm": 41.858410442887035
+            },
+            "all": {
+              "positive_J": 1208.5019544480665,
+              "left_positive_J": 1202.1579564425556,
+              "right_positive_J": 1217.6659025888785,
+              "net_J": 1017.0601948293654,
+              "norm_sq_Nm2s": 32947.491634460646,
+              "peak_Nm": 70.5674248020924
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 22,
+      "actual_planner_upper_Nm": 20.68,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 0.5082281410260236,
+      "min_foot_N": 110.65441066121505,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 20.680001232896373,
+      "equal_height": {
+        "100": {
+          "seconds": 2.03486196905271,
+          "end_s": 26.23086196905271,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 54.228410953158146,
+              "left_positive_J": 53.9450826325692,
+              "right_positive_J": 54.53133434744886,
+              "net_J": 45.464565180990895,
+              "norm_sq_Nm2s": 753.3417955339227,
+              "peak_Nm": 20.680001232896373
+            },
+            "arms": {
+              "positive_J": 138.97443594692453,
+              "left_positive_J": 138.44980039829846,
+              "right_positive_J": 139.52856835785894,
+              "net_J": 126.57414709634628,
+              "norm_sq_Nm2s": 956.5311519766852,
+              "peak_Nm": 20.680001232896373
+            },
+            "legs": {
+              "positive_J": 143.7997009935641,
+              "left_positive_J": 142.88796096264863,
+              "right_positive_J": 145.2096147027936,
+              "net_J": 111.8374142467263,
+              "norm_sq_Nm2s": 5216.4390944805145,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 8.036316756198666,
+              "left_positive_J": 7.968600876417737,
+              "right_positive_J": 8.117358424017635,
+              "net_J": 5.425059337269254,
+              "norm_sq_Nm2s": 1447.7615250233628,
+              "peak_Nm": 36.528665906512735
+            },
+            "all": {
+              "positive_J": 290.8104536966873,
+              "left_positive_J": 289.30636223736485,
+              "right_positive_J": 292.8555414846702,
+              "net_J": 243.83662068034187,
+              "norm_sq_Nm2s": 7620.731771480562,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        },
+        "200": {
+          "seconds": 4.466867241297541,
+          "end_s": 28.66286724129754,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 99.27458964864304,
+              "left_positive_J": 98.70811870902047,
+              "right_positive_J": 99.87278143010036,
+              "net_J": 82.9034202895752,
+              "norm_sq_Nm2s": 1627.4987988098035,
+              "peak_Nm": 20.680001232896373
+            },
+            "arms": {
+              "positive_J": 242.10013970620457,
+              "left_positive_J": 241.10486278035472,
+              "right_positive_J": 243.14618464059583,
+              "net_J": 218.10595315939327,
+              "norm_sq_Nm2s": 1978.3877882533766,
+              "peak_Nm": 20.680001232896373
+            },
+            "legs": {
+              "positive_J": 269.6624481387968,
+              "left_positive_J": 267.75784952659154,
+              "right_positive_J": 272.5559345124076,
+              "net_J": 211.113782488028,
+              "norm_sq_Nm2s": 11205.650454752935,
+              "peak_Nm": 84.63994549390846
+            },
+            "waist": {
+              "positive_J": 13.599928916956365,
+              "left_positive_J": 13.505527303474054,
+              "right_positive_J": 13.719954528662477,
+              "net_J": 8.612873265798363,
+              "norm_sq_Nm2s": 3240.249814224124,
+              "peak_Nm": 36.528665906512735
+            },
+            "all": {
+              "positive_J": 525.3625167619577,
+              "left_positive_J": 522.3682396104203,
+              "right_positive_J": 529.4220736816659,
+              "net_J": 437.8326089132196,
+              "norm_sq_Nm2s": 16424.288057230435,
+              "peak_Nm": 84.63994549390846
+            }
+          }
+        },
+        "300": {
+          "seconds": 7.129086779443604,
+          "end_s": 31.325086779443605,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 141.33072064480416,
+              "left_positive_J": 140.49347102406512,
+              "right_positive_J": 142.21304588609615,
+              "net_J": 115.95330105408924,
+              "norm_sq_Nm2s": 2572.023872475273,
+              "peak_Nm": 20.680001232896373
+            },
+            "arms": {
+              "positive_J": 345.0533479742737,
+              "left_positive_J": 343.5758172154638,
+              "right_positive_J": 346.6068620430393,
+              "net_J": 308.04103791951957,
+              "norm_sq_Nm2s": 3080.7631409277333,
+              "peak_Nm": 20.680001232896373
+            },
+            "legs": {
+              "positive_J": 392.12710670158776,
+              "left_positive_J": 389.5063851513497,
+              "right_positive_J": 396.34505884305963,
+              "net_J": 307.6010777457306,
+              "norm_sq_Nm2s": 17466.005009659235,
+              "peak_Nm": 84.63994549390846
+            },
+            "waist": {
+              "positive_J": 19.729759688842115,
+              "left_positive_J": 19.60917561160718,
+              "right_positive_J": 19.888422783164028,
+              "net_J": 12.132717646533031,
+              "norm_sq_Nm2s": 5258.403922049612,
+              "peak_Nm": 36.528665906512735
+            },
+            "all": {
+              "positive_J": 756.9102143647035,
+              "left_positive_J": 752.6913779784207,
+              "right_positive_J": 762.8403436692629,
+              "net_J": 627.7748333117831,
+              "norm_sq_Nm2s": 25805.172072636582,
+              "peak_Nm": 84.63994549390846
+            }
+          }
+        },
+        "350": {
+          "seconds": 8.483608379370585,
+          "end_s": 32.679608379370585,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 163.50336802811793,
+              "left_positive_J": 162.53606867862442,
+              "right_positive_J": 164.52153673432326,
+              "net_J": 133.05250151153868,
+              "norm_sq_Nm2s": 3038.0297191453437,
+              "peak_Nm": 20.680001232896373
+            },
+            "arms": {
+              "positive_J": 400.978216754746,
+              "left_positive_J": 399.24111127427693,
+              "right_positive_J": 402.80288830673237,
+              "net_J": 356.8821511115119,
+              "norm_sq_Nm2s": 3631.6853409907426,
+              "peak_Nm": 20.680001232896373
+            },
+            "legs": {
+              "positive_J": 453.72377904149005,
+              "left_positive_J": 450.8954321268679,
+              "right_positive_J": 458.48451822797637,
+              "net_J": 355.5688289077384,
+              "norm_sq_Nm2s": 20540.36866237929,
+              "peak_Nm": 84.63994549390846
+            },
+            "waist": {
+              "positive_J": 22.750734864964365,
+              "left_positive_J": 22.61463232596779,
+              "right_positive_J": 22.93301445677021,
+              "net_J": 13.820130735332999,
+              "norm_sq_Nm2s": 6270.960439522364,
+              "peak_Nm": 36.528665906512735
+            },
+            "all": {
+              "positive_J": 877.4527306612005,
+              "left_positive_J": 872.7511757271127,
+              "right_positive_J": 884.2204209914789,
+              "net_J": 726.2711107545833,
+              "norm_sq_Nm2s": 30443.014442892396,
+              "peak_Nm": 84.63994549390846
+            }
+          }
+        },
+        "400": {
+          "seconds": 9.790809126638859,
+          "end_s": 33.98680912663886,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 184.00820793376536,
+              "left_positive_J": 182.90399751575956,
+              "right_positive_J": 185.1694976878528,
+              "net_J": 149.51186921445685,
+              "norm_sq_Nm2s": 3519.295029880736,
+              "peak_Nm": 20.680001232896373
+            },
+            "arms": {
+              "positive_J": 448.8740338435322,
+              "left_positive_J": 446.9181460331843,
+              "right_positive_J": 450.9286038737557,
+              "net_J": 398.76411743016394,
+              "norm_sq_Nm2s": 4187.3976573309665,
+              "peak_Nm": 20.680001232896373
+            },
+            "legs": {
+              "positive_J": 514.5044738470649,
+              "left_positive_J": 511.22865544174243,
+              "right_positive_J": 519.9984222584164,
+              "net_J": 404.04858510050235,
+              "norm_sq_Nm2s": 23680.24117881996,
+              "peak_Nm": 84.63994549390846
+            },
+            "waist": {
+              "positive_J": 25.825332894321356,
+              "left_positive_J": 25.67759695803648,
+              "right_positive_J": 26.024347910039488,
+              "net_J": 15.666206434010135,
+              "norm_sq_Nm2s": 7276.64355307703,
+              "peak_Nm": 36.528665906512735
+            },
+            "all": {
+              "positive_J": 989.2038405849185,
+              "left_positive_J": 983.8243984329631,
+              "right_positive_J": 996.9513740422116,
+              "net_J": 818.4789089646764,
+              "norm_sq_Nm2s": 35144.28238922796,
+              "peak_Nm": 84.63994549390846
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 22,
+      "actual_planner_upper_Nm": 20.68,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 1.331159701507545,
+      "min_foot_N": 14.274789382083966,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 20.680026417177892,
+      "equal_height": {
+        "100": {
+          "seconds": 2.3738763739329727,
+          "end_s": 26.569876373932974,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 52.48204234088032,
+              "left_positive_J": 52.21535125665166,
+              "right_positive_J": 52.76734984394695,
+              "net_J": 41.2738109976451,
+              "norm_sq_Nm2s": 774.8291481159359,
+              "peak_Nm": 20.680001784002084
+            },
+            "arms": {
+              "positive_J": 128.52608735294075,
+              "left_positive_J": 128.0588329106862,
+              "right_positive_J": 129.0217300789258,
+              "net_J": 113.788549719088,
+              "norm_sq_Nm2s": 971.0747175347184,
+              "peak_Nm": 20.680001784002084
+            },
+            "legs": {
+              "positive_J": 165.12511413236388,
+              "left_positive_J": 164.05679393354905,
+              "right_positive_J": 166.98655912907572,
+              "net_J": 129.388963970851,
+              "norm_sq_Nm2s": 6039.749254091183,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 9.754256560247004,
+              "left_positive_J": 9.649207937624956,
+              "right_positive_J": 9.871090047735212,
+              "net_J": 5.775827220030637,
+              "norm_sq_Nm2s": 1605.7317053195893,
+              "peak_Nm": 36.69300453856877
+            },
+            "all": {
+              "positive_J": 303.40545804555165,
+              "left_positive_J": 301.76483478186026,
+              "right_positive_J": 305.8793792557367,
+              "net_J": 248.9533409099696,
+              "norm_sq_Nm2s": 8616.555676945492,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        },
+        "200": {
+          "seconds": 5.341307003412563,
+          "end_s": 29.537307003412565,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 23.927879726950305,
+          "groups": {
+            "shoulder": {
+              "positive_J": 110.26739687590555,
+              "left_positive_J": 109.72422928035783,
+              "right_positive_J": 110.83686347511929,
+              "net_J": 85.97301590454222,
+              "norm_sq_Nm2s": 1273.3026364959758,
+              "peak_Nm": 20.680026417177892
+            },
+            "arms": {
+              "positive_J": 278.7527299503681,
+              "left_positive_J": 277.86561211949953,
+              "right_positive_J": 279.6789139785501,
+              "net_J": 247.25521345019968,
+              "norm_sq_Nm2s": 1858.3776756245873,
+              "peak_Nm": 22.917836597619495
+            },
+            "legs": {
+              "positive_J": 357.20938610265887,
+              "left_positive_J": 354.97158928887274,
+              "right_positive_J": 361.2374338454575,
+              "net_J": 277.6032068420618,
+              "norm_sq_Nm2s": 13563.21913443244,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 16.59597272686607,
+              "left_positive_J": 16.4133473364536,
+              "right_positive_J": 16.82244622246338,
+              "net_J": 3.974588175022139,
+              "norm_sq_Nm2s": 3253.812442944238,
+              "peak_Nm": 42.6665639625807
+            },
+            "all": {
+              "positive_J": 652.5580887798931,
+              "left_positive_J": 649.2505487448259,
+              "right_positive_J": 657.738794046471,
+              "net_J": 528.8330084672838,
+              "norm_sq_Nm2s": 18675.40925300127,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        },
+        "300": {
+          "seconds": 8.00025026361175,
+          "end_s": 32.19625026361175,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 40.55854322850241,
+          "groups": {
+            "shoulder": {
+              "positive_J": 155.80327715471435,
+              "left_positive_J": 155.02806460735673,
+              "right_positive_J": 156.60919507406896,
+              "net_J": 127.45833789773383,
+              "norm_sq_Nm2s": 1468.4380201433812,
+              "peak_Nm": 20.680026417177892
+            },
+            "arms": {
+              "positive_J": 394.91859402008356,
+              "left_positive_J": 393.7240831314314,
+              "right_positive_J": 396.1577041420941,
+              "net_J": 357.7273760502794,
+              "norm_sq_Nm2s": 2312.378647615842,
+              "peak_Nm": 22.917836597619495
+            },
+            "legs": {
+              "positive_J": 518.1454963523016,
+              "left_positive_J": 514.790032278768,
+              "right_positive_J": 523.7023351140334,
+              "net_J": 414.31434300358535,
+              "norm_sq_Nm2s": 19364.864594680155,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 20.668868650434867,
+              "left_positive_J": 20.46956416835142,
+              "right_positive_J": 20.930772610869198,
+              "net_J": 3.5401918153750676,
+              "norm_sq_Nm2s": 4164.530235308994,
+              "peak_Nm": 42.6665639625807
+            },
+            "all": {
+              "positive_J": 933.7329590228201,
+              "left_positive_J": 928.9836795785509,
+              "right_positive_J": 940.7908118669968,
+              "net_J": 775.5819108692398,
+              "norm_sq_Nm2s": 25841.77347760499,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        },
+        "350": {
+          "seconds": 9.336606684236358,
+          "end_s": 33.532606684236356,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 45.20904460131906,
+          "groups": {
+            "shoulder": {
+              "positive_J": 178.75515504425937,
+              "left_positive_J": 177.87975481579022,
+              "right_positive_J": 179.66390992654232,
+              "net_J": 148.34582461873418,
+              "norm_sq_Nm2s": 1564.1906839054936,
+              "peak_Nm": 20.680026417177892
+            },
+            "arms": {
+              "positive_J": 451.65414754891253,
+              "left_positive_J": 450.3269788813161,
+              "right_positive_J": 453.0289639969725,
+              "net_J": 411.5595436855724,
+              "norm_sq_Nm2s": 2534.802139858746,
+              "peak_Nm": 22.917836597619495
+            },
+            "legs": {
+              "positive_J": 592.5824245920389,
+              "left_positive_J": 588.7179483387862,
+              "right_positive_J": 598.8599843096647,
+              "net_J": 476.9631819902308,
+              "norm_sq_Nm2s": 22180.766857882256,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 22.645568757280586,
+              "left_positive_J": 22.439732913640036,
+              "right_positive_J": 22.924499188183027,
+              "net_J": 3.3320668633212356,
+              "norm_sq_Nm2s": 4604.998910966927,
+              "peak_Nm": 42.6665639625807
+            },
+            "all": {
+              "positive_J": 1066.8821408982321,
+              "left_positive_J": 1061.4846601337424,
+              "right_positive_J": 1074.8134474948204,
+              "net_J": 891.8547925391244,
+              "norm_sq_Nm2s": 29320.56790870792,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        },
+        "400": {
+          "seconds": 10.670094477492864,
+          "end_s": 34.866094477492865,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 48.480133153090605,
+          "groups": {
+            "shoulder": {
+              "positive_J": 201.46363914825804,
+              "left_positive_J": 200.46364267177137,
+              "right_positive_J": 202.49915430526661,
+              "net_J": 169.06076077562548,
+              "norm_sq_Nm2s": 1663.7882525232524,
+              "peak_Nm": 20.680026417177892
+            },
+            "arms": {
+              "positive_J": 510.60920512191126,
+              "left_positive_J": 509.12073829921655,
+              "right_positive_J": 512.1477700726314,
+              "net_J": 467.6784519847,
+              "norm_sq_Nm2s": 2766.3748129460905,
+              "peak_Nm": 22.917836597619495
+            },
+            "legs": {
+              "positive_J": 678.6870948991209,
+              "left_positive_J": 674.1432611161465,
+              "right_positive_J": 685.8434268174578,
+              "net_J": 550.6942123720914,
+              "norm_sq_Nm2s": 25219.556996576383,
+              "peak_Nm": 73.97392985627664
+            },
+            "waist": {
+              "positive_J": 24.79810417675413,
+              "left_positive_J": 24.58150673121885,
+              "right_positive_J": 25.095657527940517,
+              "net_J": 3.2203629160771454,
+              "norm_sq_Nm2s": 5078.596097893456,
+              "peak_Nm": 42.6665639625807
+            },
+            "all": {
+              "positive_J": 1214.0944041977862,
+              "left_positive_J": 1207.845506146582,
+              "right_positive_J": 1223.0868544180298,
+              "net_J": 1021.5930272728685,
+              "norm_sq_Nm2s": 33064.52790741594,
+              "peak_Nm": 73.97392985627664
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 19,
+      "actual_planner_upper_Nm": 17.86,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 0.6845700152116052,
+      "min_foot_N": 117.18574443928432,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 17.860001502665163,
+      "equal_height": {
+        "100": {
+          "seconds": 2.0720046838915653,
+          "end_s": 26.26800468389157,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 51.29100841540498,
+              "left_positive_J": 51.01152776176437,
+              "right_positive_J": 51.58651862250626,
+              "net_J": 41.91626287521941,
+              "norm_sq_Nm2s": 726.1211736073532,
+              "peak_Nm": 17.860001502665163
+            },
+            "arms": {
+              "positive_J": 134.53393349759773,
+              "left_positive_J": 134.0145127170761,
+              "right_positive_J": 135.0797362753367,
+              "net_J": 121.31998915545772,
+              "norm_sq_Nm2s": 927.3685415395739,
+              "peak_Nm": 17.860001502665163
+            },
+            "legs": {
+              "positive_J": 144.15177579442664,
+              "left_positive_J": 143.11888947399635,
+              "right_positive_J": 145.68259352190546,
+              "net_J": 112.60669448731713,
+              "norm_sq_Nm2s": 5256.861792803627,
+              "peak_Nm": 75.73437933454466
+            },
+            "waist": {
+              "positive_J": 8.426646617337909,
+              "left_positive_J": 8.373391507074116,
+              "right_positive_J": 8.495866016083415,
+              "net_J": 6.066375946704575,
+              "norm_sq_Nm2s": 1433.9848606724572,
+              "peak_Nm": 36.135319576961955
+            },
+            "all": {
+              "positive_J": 287.11235590936235,
+              "left_positive_J": 285.50679369814657,
+              "right_positive_J": 289.2581958133256,
+              "net_J": 239.99305958947943,
+              "norm_sq_Nm2s": 7618.2151950156585,
+              "peak_Nm": 75.73437933454466
+            }
+          }
+        },
+        "200": {
+          "seconds": 4.517316257020681,
+          "end_s": 28.713316257020683,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 96.7299901791689,
+              "left_positive_J": 96.16539895175242,
+              "right_positive_J": 97.32342402087703,
+              "net_J": 79.7921593571088,
+              "norm_sq_Nm2s": 1550.1973365895185,
+              "peak_Nm": 17.860001502665163
+            },
+            "arms": {
+              "positive_J": 238.6799901247918,
+              "left_positive_J": 237.65179844157396,
+              "right_positive_J": 239.75783313049067,
+              "net_J": 213.71015930524084,
+              "norm_sq_Nm2s": 1897.8129357852006,
+              "peak_Nm": 17.860001502665163
+            },
+            "legs": {
+              "positive_J": 275.48940934034016,
+              "left_positive_J": 273.4254827321398,
+              "right_positive_J": 278.6206841670481,
+              "net_J": 218.90112210462837,
+              "norm_sq_Nm2s": 11092.211735734318,
+              "peak_Nm": 86.78138870178329
+            },
+            "waist": {
+              "positive_J": 14.114586000107959,
+              "left_positive_J": 14.04100211216187,
+              "right_positive_J": 14.217964948148449,
+              "net_J": 9.48688035001037,
+              "norm_sq_Nm2s": 3109.5980063991638,
+              "peak_Nm": 36.135319576961955
+            },
+            "all": {
+              "positive_J": 528.28398546524,
+              "left_positive_J": 525.1182832858756,
+              "right_positive_J": 532.5964822456872,
+              "net_J": 442.0981617598796,
+              "norm_sq_Nm2s": 16099.622677918676,
+              "peak_Nm": 86.78138870178329
+            }
+          }
+        },
+        "300": {
+          "seconds": 7.1738837885148,
+          "end_s": 31.3698837885148,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 138.75979106393606,
+              "left_positive_J": 137.92608302428698,
+              "right_positive_J": 139.63848145397452,
+              "net_J": 113.18065199927031,
+              "norm_sq_Nm2s": 2440.766245515233,
+              "peak_Nm": 17.860001502665163
+            },
+            "arms": {
+              "positive_J": 341.4353807113735,
+              "left_positive_J": 339.9226867930833,
+              "right_positive_J": 343.02572021858754,
+              "net_J": 303.516061829882,
+              "norm_sq_Nm2s": 2943.6629117608513,
+              "peak_Nm": 17.860001502665163
+            },
+            "legs": {
+              "positive_J": 397.5357758345699,
+              "left_positive_J": 394.68742512083116,
+              "right_positive_J": 402.17561860108424,
+              "net_J": 316.85051991961683,
+              "norm_sq_Nm2s": 16967.008165906813,
+              "peak_Nm": 86.78138870178329
+            },
+            "waist": {
+              "positive_J": 20.353449511078505,
+              "left_positive_J": 20.25593740331022,
+              "right_positive_J": 20.496470135041598,
+              "net_J": 13.314164798813144,
+              "norm_sq_Nm2s": 4982.813542129041,
+              "peak_Nm": 36.135319576961955
+            },
+            "all": {
+              "positive_J": 759.3246060570218,
+              "left_positive_J": 754.8660493172247,
+              "right_positive_J": 765.6978089547134,
+              "net_J": 633.6807465483121,
+              "norm_sq_Nm2s": 24893.4846197967,
+              "peak_Nm": 86.78138870178329
+            }
+          }
+        },
+        "350": {
+          "seconds": 8.537527063460937,
+          "end_s": 32.73352706346094,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 160.14267137550644,
+              "left_positive_J": 159.17770031405433,
+              "right_positive_J": 161.16273392072125,
+              "net_J": 129.6357768485356,
+              "norm_sq_Nm2s": 2893.549376144356,
+              "peak_Nm": 17.860001502665163
+            },
+            "arms": {
+              "positive_J": 396.1255331723112,
+              "left_positive_J": 394.3823263661915,
+              "right_positive_J": 397.9640453970103,
+              "net_J": 351.0295937982403,
+              "norm_sq_Nm2s": 3480.976279011596,
+              "peak_Nm": 17.860001502665163
+            },
+            "legs": {
+              "positive_J": 454.52752162458887,
+              "left_positive_J": 451.4287749155278,
+              "right_positive_J": 459.79230060944013,
+              "net_J": 360.9452205531244,
+              "norm_sq_Nm2s": 19790.138890683782,
+              "peak_Nm": 86.78138870178329
+            },
+            "waist": {
+              "positive_J": 23.59015531029582,
+              "left_positive_J": 23.476991898217577,
+              "right_positive_J": 23.758577790474106,
+              "net_J": 15.357801322393527,
+              "norm_sq_Nm2s": 5952.518204120551,
+              "peak_Nm": 36.135319576961955
+            },
+            "all": {
+              "positive_J": 874.2432101071959,
+              "left_positive_J": 869.2880931799369,
+              "right_positive_J": 881.5149237969244,
+              "net_J": 727.3326156737583,
+              "norm_sq_Nm2s": 29223.63337381593,
+              "peak_Nm": 86.78138870178329
+            }
+          }
+        },
+        "400": {
+          "seconds": 9.834482190589412,
+          "end_s": 34.03048219058941,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 180.73606169742078,
+              "left_positive_J": 179.63618688037116,
+              "right_positive_J": 181.90033019021922,
+              "net_J": 146.43175622422808,
+              "norm_sq_Nm2s": 3334.223322398564,
+              "peak_Nm": 17.860001502665163
+            },
+            "arms": {
+              "positive_J": 444.51439055400783,
+              "left_positive_J": 442.52046698276934,
+              "right_positive_J": 446.61776483458607,
+              "net_J": 393.57574523285155,
+              "norm_sq_Nm2s": 3993.5870440837566,
+              "peak_Nm": 17.860001502665163
+            },
+            "legs": {
+              "positive_J": 519.1959329486591,
+              "left_positive_J": 515.6227030745857,
+              "right_positive_J": 525.25656686243,
+              "net_J": 414.56824039634733,
+              "norm_sq_Nm2s": 22806.956979515337,
+              "peak_Nm": 86.78138870178329
+            },
+            "waist": {
+              "positive_J": 26.566440629539862,
+              "left_positive_J": 26.444733303398337,
+              "right_positive_J": 26.749650278313368,
+              "net_J": 17.084254978508987,
+              "norm_sq_Nm2s": 6867.580932408577,
+              "peak_Nm": 36.135319576961955
+            },
+            "all": {
+              "positive_J": 990.2767641322067,
+              "left_positive_J": 984.5879033607534,
+              "right_positive_J": 998.6239819753295,
+              "net_J": 825.2282406077078,
+              "norm_sq_Nm2s": 33668.12495600767,
+              "peak_Nm": 86.78138870178329
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 19,
+      "actual_planner_upper_Nm": 17.86,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "quality",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 1.1834360526368215,
+      "min_foot_N": 1.466841572569942,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 17.860024915930254,
+      "equal_height": {}
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 16,
+      "actual_planner_upper_Nm": 15.04,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 1.2498781669769699,
+      "min_foot_N": 45.9128733681255,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 15.040001351978638,
+      "equal_height": {
+        "100": {
+          "seconds": 2.155675924208709,
+          "end_s": 26.35167592420871,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 46.57826718889865,
+              "left_positive_J": 46.34521351346055,
+              "right_positive_J": 46.82488590755481,
+              "net_J": 37.25569853264028,
+              "norm_sq_Nm2s": 684.9730078677484,
+              "peak_Nm": 15.040001351978638
+            },
+            "arms": {
+              "positive_J": 124.74432002692379,
+              "left_positive_J": 124.27423786904264,
+              "right_positive_J": 125.23598487578761,
+              "net_J": 111.4424576848759,
+              "norm_sq_Nm2s": 879.6616307892158,
+              "peak_Nm": 15.040001351978638
+            },
+            "legs": {
+              "positive_J": 144.13835326726633,
+              "left_positive_J": 143.08212679806272,
+              "right_positive_J": 145.6452570479989,
+              "net_J": 116.95010021420362,
+              "norm_sq_Nm2s": 5208.543176816674,
+              "peak_Nm": 73.95353528154617
+            },
+            "waist": {
+              "positive_J": 9.791698026010973,
+              "left_positive_J": 9.732943201244511,
+              "right_positive_J": 9.863384209305764,
+              "net_J": 7.740491472628934,
+              "norm_sq_Nm2s": 1401.0437391922483,
+              "peak_Nm": 34.74257247564295
+            },
+            "all": {
+              "positive_J": 278.67437132020103,
+              "left_positive_J": 277.08930786834986,
+              "right_positive_J": 280.7446261330923,
+              "net_J": 236.13304937170844,
+              "norm_sq_Nm2s": 7489.248546798138,
+              "peak_Nm": 73.95353528154617
+            }
+          }
+        },
+        "200": {
+          "seconds": 4.680355021593958,
+          "end_s": 28.87635502159396,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 90.26312925084767,
+              "left_positive_J": 89.77364646402943,
+              "right_positive_J": 90.77909734066085,
+              "net_J": 73.61470534664844,
+              "norm_sq_Nm2s": 1430.9199909071335,
+              "peak_Nm": 15.040001351978638
+            },
+            "arms": {
+              "positive_J": 231.99661409697438,
+              "left_positive_J": 231.01963934251552,
+              "right_positive_J": 233.013873607179,
+              "net_J": 206.49029719431314,
+              "norm_sq_Nm2s": 1782.7148840539608,
+              "peak_Nm": 15.040001351978638
+            },
+            "legs": {
+              "positive_J": 272.357517611444,
+              "left_positive_J": 270.59198396644354,
+              "right_positive_J": 275.28650708696114,
+              "net_J": 221.96431994652835,
+              "norm_sq_Nm2s": 10593.744906118816,
+              "peak_Nm": 82.1402784404198
+            },
+            "waist": {
+              "positive_J": 15.421190595471701,
+              "left_positive_J": 15.348347035379469,
+              "right_positive_J": 15.522757838082308,
+              "net_J": 11.33732025426228,
+              "norm_sq_Nm2s": 2915.842976358877,
+              "peak_Nm": 34.74257247564295
+            },
+            "all": {
+              "positive_J": 519.77532230389,
+              "left_positive_J": 516.9599703443384,
+              "right_positive_J": 523.8231385322225,
+              "net_J": 439.7919373951038,
+              "norm_sq_Nm2s": 15292.302766531653,
+              "peak_Nm": 82.1402784404198
+            }
+          }
+        },
+        "300": {
+          "seconds": 7.344468233477982,
+          "end_s": 31.540468233477984,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 129.779626283121,
+              "left_positive_J": 129.03170161477246,
+              "right_positive_J": 130.56545418994122,
+              "net_J": 105.6987303607773,
+              "norm_sq_Nm2s": 2230.6958859111155,
+              "peak_Nm": 15.040001351978638
+            },
+            "arms": {
+              "positive_J": 332.3044361077605,
+              "left_positive_J": 330.8391679456483,
+              "right_positive_J": 333.8283243633094,
+              "net_J": 294.2833672135222,
+              "norm_sq_Nm2s": 2738.971039292535,
+              "peak_Nm": 15.040001351978638
+            },
+            "legs": {
+              "positive_J": 394.2958430649487,
+              "left_positive_J": 391.728305782965,
+              "right_positive_J": 398.75232949376993,
+              "net_J": 322.6439805261058,
+              "norm_sq_Nm2s": 16154.330738420078,
+              "peak_Nm": 82.1402784404198
+            },
+            "waist": {
+              "positive_J": 21.188182445297354,
+              "left_positive_J": 21.106458606116682,
+              "right_positive_J": 21.318183450826133,
+              "net_J": 14.851926438898468,
+              "norm_sq_Nm2s": 4569.301780005374,
+              "peak_Nm": 34.74257247564295
+            },
+            "all": {
+              "positive_J": 747.7884616180066,
+              "left_positive_J": 743.6739323347299,
+              "right_positive_J": 753.8988373079055,
+              "net_J": 631.7792741785265,
+              "norm_sq_Nm2s": 23462.603557718,
+              "peak_Nm": 82.1402784404198
+            }
+          }
+        },
+        "350": {
+          "seconds": 8.646362328570746,
+          "end_s": 32.842362328570744,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 148.347395594273,
+              "left_positive_J": 147.46376000712914,
+              "right_positive_J": 149.27465995994356,
+              "net_J": 121.17071849935559,
+              "norm_sq_Nm2s": 2632.394274149132,
+              "peak_Nm": 15.040001351978638
+            },
+            "arms": {
+              "positive_J": 377.92917688779437,
+              "left_positive_J": 376.23199412785164,
+              "right_positive_J": 379.694147015184,
+              "net_J": 334.21656249707087,
+              "norm_sq_Nm2s": 3213.500526271436,
+              "peak_Nm": 15.040001351978638
+            },
+            "legs": {
+              "positive_J": 453.8607362074275,
+              "left_positive_J": 450.8178660467334,
+              "right_positive_J": 459.1012669760215,
+              "net_J": 372.33257478117275,
+              "norm_sq_Nm2s": 18939.348202809677,
+              "peak_Nm": 82.1402784404198
+            },
+            "waist": {
+              "positive_J": 24.012307347268866,
+              "left_positive_J": 23.926709860898086,
+              "right_positive_J": 24.153566450598785,
+              "net_J": 16.62391038525473,
+              "norm_sq_Nm2s": 5386.879474740666,
+              "peak_Nm": 34.74257247564295
+            },
+            "all": {
+              "positive_J": 855.8022204424908,
+              "left_positive_J": 850.9765700354832,
+              "right_positive_J": 862.9489804418042,
+              "net_J": 723.1730476634984,
+              "norm_sq_Nm2s": 27539.72820382178,
+              "peak_Nm": 82.1402784404198
+            }
+          }
+        },
+        "400": {
+          "seconds": 10.002401497857491,
+          "end_s": 34.19840149785749,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 168.5369886304192,
+              "left_positive_J": 167.53704528982973,
+              "right_positive_J": 169.5876659278316,
+              "net_J": 137.2322256977182,
+              "norm_sq_Nm2s": 3028.5531709499696,
+              "peak_Nm": 15.040001351978638
+            },
+            "arms": {
+              "positive_J": 431.2827594371687,
+              "left_positive_J": 429.33734101149344,
+              "right_positive_J": 433.3074918396587,
+              "net_J": 380.91700528510773,
+              "norm_sq_Nm2s": 3691.6789811463227,
+              "peak_Nm": 15.040001351978638
+            },
+            "legs": {
+              "positive_J": 515.4018408295386,
+              "left_positive_J": 512.1053064411348,
+              "right_positive_J": 521.2761079615071,
+              "net_J": 422.8483131358536,
+              "norm_sq_Nm2s": 21644.206845032168,
+              "peak_Nm": 82.1402784404198
+            },
+            "waist": {
+              "positive_J": 26.84660259702508,
+              "left_positive_J": 26.751809075775242,
+              "right_positive_J": 27.003894962252353,
+              "net_J": 18.289090685239337,
+              "norm_sq_Nm2s": 6219.455732250431,
+              "peak_Nm": 34.74257247564295
+            },
+            "all": {
+              "positive_J": 973.5312028637325,
+              "left_positive_J": 968.1944565284034,
+              "right_positive_J": 981.5874947634182,
+              "net_J": 822.0544091062006,
+              "norm_sq_Nm2s": 31555.341558428932,
+              "peak_Nm": 82.1402784404198
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 16,
+      "actual_planner_upper_Nm": 15.04,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 0.4767650479662322,
+      "min_foot_N": 36.23941468803882,
+      "min_upper_N": 10.544075607471132,
+      "peak_shoulder_Nm": 15.040022070825323,
+      "equal_height": {}
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 13,
+      "actual_planner_upper_Nm": 12.219999999999999,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "pass",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 16.425898910387815,
+      "min_foot_N": 10.403264834442293,
+      "min_upper_N": 13.876007389532129,
+      "peak_shoulder_Nm": 12.220053889503422,
+      "equal_height": {
+        "100": {
+          "seconds": 2.38599027985253,
+          "end_s": 26.581990279852533,
+          "stone_J": 29.42999999946564,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 45.77684493803425,
+              "left_positive_J": 45.57256299824041,
+              "right_positive_J": 45.99280931494306,
+              "net_J": 35.61991757389325,
+              "norm_sq_Nm2s": 631.3957913531648,
+              "peak_Nm": 12.220053889503422
+            },
+            "arms": {
+              "positive_J": 129.2975583693244,
+              "left_positive_J": 128.79588289580147,
+              "right_positive_J": 129.8170498509869,
+              "net_J": 114.64502087215796,
+              "norm_sq_Nm2s": 844.1068050254504,
+              "peak_Nm": 13.56946037755474
+            },
+            "legs": {
+              "positive_J": 149.26591851489138,
+              "left_positive_J": 148.25527561501428,
+              "right_positive_J": 150.77085265246427,
+              "net_J": 126.28191310804996,
+              "norm_sq_Nm2s": 5324.790746136073,
+              "peak_Nm": 70.61437518312347
+            },
+            "waist": {
+              "positive_J": 5.620276470826456,
+              "left_positive_J": 5.614768000538648,
+              "right_positive_J": 5.6404296327665,
+              "net_J": 4.411530488531995,
+              "norm_sq_Nm2s": 1309.3523614083283,
+              "peak_Nm": 33.08069016886129
+            },
+            "all": {
+              "positive_J": 284.1837533550422,
+              "left_positive_J": 282.6659265113544,
+              "right_positive_J": 286.2283321362177,
+              "net_J": 245.33846446873991,
+              "norm_sq_Nm2s": 7478.249912569851,
+              "peak_Nm": 70.61437518312347
+            }
+          }
+        },
+        "200": {
+          "seconds": 5.031400563711616,
+          "end_s": 29.22740056371162,
+          "stone_J": 58.85999999893128,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 96.63196647206465,
+              "left_positive_J": 96.17564914796338,
+              "right_positive_J": 97.108116266439,
+              "net_J": 83.1025224871239,
+              "norm_sq_Nm2s": 1336.576118443791,
+              "peak_Nm": 12.220053889503422
+            },
+            "arms": {
+              "positive_J": 244.82319733192037,
+              "left_positive_J": 243.83239830151285,
+              "right_positive_J": 245.84347682467114,
+              "net_J": 220.81558365674948,
+              "norm_sq_Nm2s": 1722.9698703699758,
+              "peak_Nm": 13.56946037755474
+            },
+            "legs": {
+              "positive_J": 267.52514727972397,
+              "left_positive_J": 265.51670863534247,
+              "right_positive_J": 270.2397863731273,
+              "net_J": 228.36568496038893,
+              "norm_sq_Nm2s": 10670.690285606572,
+              "peak_Nm": 73.21653608909145
+            },
+            "waist": {
+              "positive_J": 10.187826765656318,
+              "left_positive_J": 10.184950280203793,
+              "right_positive_J": 10.221740889054367,
+              "net_J": 7.6798385482618166,
+              "norm_sq_Nm2s": 2559.383015166699,
+              "peak_Nm": 33.08069016886129
+            },
+            "all": {
+              "positive_J": 522.5361713773007,
+              "left_positive_J": 519.5340572170591,
+              "right_positive_J": 526.3050040868529,
+              "net_J": 456.8611071654002,
+              "norm_sq_Nm2s": 14953.043171143241,
+              "peak_Nm": 73.21653608909145
+            }
+          }
+        },
+        "300": {
+          "seconds": 7.71329449410863,
+          "end_s": 31.909294494108632,
+          "stone_J": 88.28999999839691,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 141.196477934268,
+              "left_positive_J": 140.52526894648219,
+              "right_positive_J": 141.8971729207063,
+              "net_J": 124.77222129035849,
+              "norm_sq_Nm2s": 2030.054468096463,
+              "peak_Nm": 12.220053889503422
+            },
+            "arms": {
+              "positive_J": 353.0209085066759,
+              "left_positive_J": 351.58149322467807,
+              "right_positive_J": 354.5029208804603,
+              "net_J": 319.8042101309353,
+              "norm_sq_Nm2s": 2592.7726513147973,
+              "peak_Nm": 13.56946037755474
+            },
+            "legs": {
+              "positive_J": 381.1374424647387,
+              "left_positive_J": 378.27390050992807,
+              "right_positive_J": 384.86080616552744,
+              "net_J": 327.6092366656151,
+              "norm_sq_Nm2s": 15674.437624329163,
+              "peak_Nm": 73.21653608909145
+            },
+            "waist": {
+              "positive_J": 14.847875447554628,
+              "left_positive_J": 14.847876907347107,
+              "right_positive_J": 14.89335061660697,
+              "net_J": 11.001702618952727,
+              "norm_sq_Nm2s": 3776.688246044661,
+              "peak_Nm": 33.08069016886129
+            },
+            "all": {
+              "positive_J": 749.0062264189692,
+              "left_positive_J": 744.7032706419533,
+              "right_positive_J": 754.2570776625948,
+              "net_J": 658.415149415503,
+              "norm_sq_Nm2s": 22043.898521688618,
+              "peak_Nm": 73.21653608909145
+            }
+          }
+        },
+        "350": {
+          "seconds": 9.022809879036195,
+          "end_s": 33.2188098790362,
+          "stone_J": 103.00499999812973,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 161.56985947357254,
+              "left_positive_J": 160.7877792533762,
+              "right_positive_J": 162.38654371597508,
+              "net_J": 143.77408423450584,
+              "norm_sq_Nm2s": 2368.8648428561437,
+              "peak_Nm": 12.220053889503422
+            },
+            "arms": {
+              "positive_J": 402.7205257104402,
+              "left_positive_J": 401.07198961200214,
+              "right_positive_J": 404.41830596805227,
+              "net_J": 365.00330481646444,
+              "norm_sq_Nm2s": 3016.844751776461,
+              "peak_Nm": 13.56946037755474
+            },
+            "legs": {
+              "positive_J": 436.8227667353353,
+              "left_positive_J": 433.4679756118819,
+              "right_positive_J": 441.11036903849504,
+              "net_J": 376.64177777286613,
+              "norm_sq_Nm2s": 18151.771531796967,
+              "peak_Nm": 73.21653608909145
+            },
+            "waist": {
+              "positive_J": 17.15394512949788,
+              "left_positive_J": 17.154459555802923,
+              "right_positive_J": 17.204878596581157,
+              "net_J": 12.669750997544867,
+              "norm_sq_Nm2s": 4375.820531032203,
+              "peak_Nm": 33.08069016886129
+            },
+            "all": {
+              "positive_J": 856.6972375752734,
+              "left_positive_J": 851.6944247796871,
+              "right_positive_J": 862.7335536031285,
+              "net_J": 754.3148335868755,
+              "norm_sq_Nm2s": 25544.436814605633,
+              "peak_Nm": 73.21653608909145
+            }
+          }
+        },
+        "400": {
+          "seconds": 10.377589876847962,
+          "end_s": 34.57358987684796,
+          "stone_J": 117.71999999786256,
+          "seconds_derated": 0.0,
+          "chest_pct": 0.0,
+          "groups": {
+            "shoulder": {
+              "positive_J": 183.60137875850677,
+              "left_positive_J": 182.72007587204143,
+              "right_positive_J": 184.52326020976412,
+              "net_J": 164.29096758517926,
+              "norm_sq_Nm2s": 2713.008161094997,
+              "peak_Nm": 12.220053889503422
+            },
+            "arms": {
+              "positive_J": 458.485334035404,
+              "left_positive_J": 456.60624056411586,
+              "right_positive_J": 460.4210139694874,
+              "net_J": 416.1092194987632,
+              "norm_sq_Nm2s": 3450.9451387911295,
+              "peak_Nm": 13.56946037755474
+            },
+            "legs": {
+              "positive_J": 494.34374595310305,
+              "left_positive_J": 490.6619461021065,
+              "right_positive_J": 499.0377465088908,
+              "net_J": 426.8551622941937,
+              "norm_sq_Nm2s": 20603.222518004724,
+              "peak_Nm": 73.21653608909145
+            },
+            "waist": {
+              "positive_J": 19.480466920477873,
+              "left_positive_J": 19.482600687834406,
+              "right_positive_J": 19.537363815454754,
+              "net_J": 14.289862278284353,
+              "norm_sq_Nm2s": 4978.015019477885,
+              "peak_Nm": 33.08069016886129
+            },
+            "all": {
+              "positive_J": 972.3095469089849,
+              "left_positive_J": 966.7507873540568,
+              "right_positive_J": 978.9961242938328,
+              "net_J": 857.2542440712411,
+              "norm_sq_Nm2s": 29032.18267627373,
+              "peak_Nm": 73.21653608909145
+            }
+          }
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 13,
+      "actual_planner_upper_Nm": 12.219999999999999,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 211.92575314922556,
+      "min_foot_N": 0.0,
+      "min_upper_N": 0.0,
+      "peak_shoulder_Nm": 12.220427695732791,
+      "equal_height": {}
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 10,
+      "actual_planner_upper_Nm": 9.399999999999999,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 41.20044137129497,
+      "min_foot_N": 8.514631215971553,
+      "min_upper_N": 0.0,
+      "peak_shoulder_Nm": 9.400155508376116,
+      "equal_height": {}
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 10,
+      "actual_planner_upper_Nm": 9.399999999999999,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 115.62062413432628,
+      "min_foot_N": 8.594666685438916,
+      "min_upper_N": 0.0,
+      "peak_shoulder_Nm": 9.400267306440972,
+      "equal_height": {}
+    },
+    {
+      "mode": "hands",
+      "planner_reference_Nm": 7,
+      "actual_planner_upper_Nm": 6.58,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 190.61797266896986,
+      "min_foot_N": 7.387349860521534,
+      "min_upper_N": 0.0,
+      "peak_shoulder_Nm": 6.5809047456033944,
+      "equal_height": {}
+    },
+    {
+      "mode": "hybrid",
+      "planner_reference_Nm": 7,
+      "actual_planner_upper_Nm": 6.58,
+      "physical_plant_upper_Nm": 25.0,
+      "status": "fail",
+      "replay_abs_max": 0.0,
+      "physical_clipped_steps": 0,
+      "rollback_mm": 379.82814491284154,
+      "min_foot_N": 0.0,
+      "min_upper_N": 0.0,
+      "peak_shoulder_Nm": 6.581902649030354,
+      "equal_height": {}
+    }
+  ]
+}
