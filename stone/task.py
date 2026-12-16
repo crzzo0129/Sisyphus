@@ -29,6 +29,7 @@ class Task:
     motion: str=''
     drive: float=1.
     min_speed: float=0.
+    risk: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)
@@ -101,6 +102,8 @@ class Push:
         self.lower=self.arr(self.m.actuator_ctrlrange[:,0])
         self.upper=self.arr(self.m.actuator_ctrlrange[:,1])
         self.limits=self.arr(self.m.jnt_actfrcrange[self.m.actuator_trnid[:,0],1])
+        self.joint_low=self.arr(self.m.jnt_range[1:30,0])
+        self.joint_high=self.arr(self.m.jnt_range[1:30,1])
         self.footid=[self.m.geom(s+'_foot').id for s in ('left','right')]
         self.wrist=[self.m.body(s+'_wrist_yaw_link').id for s in ('left','right')]
         self.torso=self.m.body('torso_link').id
@@ -322,6 +325,12 @@ class Push:
         rates=.09*e2(v[:,6:35])+.045*norm2(v[:,3:6])+.55*e2(self.delta_action)
         rates+=.12*e2(self.prev)+.8*v[:,1].square()+1.3*v[:,36].square()+1.5*rollback.clamp(max=.3)
         rates+=.08*e2((e.qfrc_actuator.float()[:,6:35]/self.limits).clamp(-1.,1.))
+        if cfg.risk:
+            # Joint and actuator reserve, not a reward for one particular silhouette.
+            gap_lim=torch.minimum(q[:,7:36]-self.joint_low,self.joint_high-q[:,7:36])
+            prox=((.072-gap_lim)*15.).clamp(0.,2.).square().sum(-1)
+            peak_effort=(e.qfrc_actuator.float()[:,6:35].abs()/self.limits-.80).clamp(0.,.30)
+            rates+=cfg.risk*(.95*prox+11.*norm2(peak_effort)+.12*e2(self.delta_action))
         fail=((body[:,2]<anchor[2]-.165)|(body[:,2]>anchor[2]+.17)|
               (upper_z<.27)|(rel[:,0]>target_gap+.40)|(rel[:,0]<target_gap-.34)|
               (rel[:,1].abs()>.35)|(body[:,1].abs()>.60)|(ball[:,1].abs()>.67)|

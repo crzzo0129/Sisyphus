@@ -5,7 +5,7 @@ import mujoco as mj
 from .model import build, Scene
 
 class Engine:
-    def __init__(self,cfg,n,device,threads=1,pressure=False):
+    def __init__(self,cfg,n,device,threads=1,pressure=False,domain=None):
         self.gauge=None
         self.m=build(cfg)
         self.dec=round(.02/cfg.dt)
@@ -26,6 +26,9 @@ class Engine:
             self.stream=wp.stream_from_torch(self.ts)
             wp.set_stream(self.stream)
             self.wm=mw.put_model(self.m)
+            if domain is not None:
+                from .ensemble import assign
+                assign(self,domain)
             # Replace per-world GPU printf with the aggregate diagnostic in train.py.
             # Keep all memory/contact/constraint overflow errors enabled.
             self.wm.opt.warn_overflow &= ~(mw.OverflowType.ITERATIONS | mw.OverflowType.LS_ITERATIONS)
@@ -54,6 +57,7 @@ class Engine:
                     if self.gauge: self.gauge.sense(k)
             self.graph=capture.graph
         else:
+            if domain is not None: raise ValueError('Use one CPU Batch per configuration')
             if pressure: raise ValueError('Batch contact gauge needs Warp. Single CPU replay is supported.')
             from mujoco import batch
             self.d=batch.Batch(self.m,n,nthread=threads,persistent=True)
