@@ -1,0 +1,270 @@
+"""Full-body training tasks with a free, unactuated sphere.
+
+Coordinates in observations are in the local slope frame. They include privileged
+kinematics of the ball. No claim is made that the resulting actor is a blind policy.
+"""
+import json, math
+from dataclasses import dataclass
+from pathlib import Path
+import torch
+import numpy as np
+
+@dataclass
+class Task:
+    mode: str='hands'
+    speed: float=.27
+    period: float=.88
+    horizon: int=600
+    prior: float=1.
+    action_scale: float=1.
+    smooth: float=.35
+    noise: float=.004
+    moving_init: float=.55
+    style: float=1.
+    gait: float=1.
+    term: float=5.
+    start_phase: float=0.
+
+def norm2(x): return torch.sum(x*x,dim=-1)
+def e2(x): return torch.mean(x*x,dim=-1)
+
+class Push:
+    def __init__(self,eng,sc,cfg):
+        self.eng=eng
+        self.sc=sc
+        self.cfg=cfg
+        self.m=eng.m
+        self.n=n=eng.n
+        self.device=dev=eng.device
+        self.mode=cfg.mode
+        self.hand=cfg.mode in ('hands','both','free')
+        self.back=cfg.mode=='back'
+        self.brace=not self.hand
+        self.arr=lambda a:torch.as_tensor(a,device=dev,dtype=torch.float32)
+        self.ids=lambda a:torch.as_tensor(a,device=dev,dtype=torch.long)
+        self.horizon=cfg.horizon
+        ref=json.loads(Path(__file__).with_name('reference.json').read_text())
+        q=np.array(ref['q'])
+        u=np.array(ref['u'])
+        v=np.array(ref['v'])
+        palm=np.array(ref['palm'])
+        fw=np.array(ref['foot'])
+        hw=np.array(ref['hand'])
+        if cfg.mode=='both':
+            # Time-shift the second hand so both remain at mid contact.
+            for j in (0,1):
+                arm=slice(15+7*j,22+7*j)
+                off=11+22*j
+                q[:,7+arm.start:7+arm.stop]=q[off,7+arm.start:7+arm.stop]
+                u[:,arm]=u[off,arm]*.45+q[off,7+arm.start:7+arm.stop]*.55
+                palm[:,j]=palm[off,j]
+            hw[:]=.5
+            v[:,21:35]=0.
+        if self.brace:
+            tag=f"{cfg.mode}_{int(sc.head)}h_{int(sc.slope)}deg_{int(sc.mass)}kg"
+            info=ref['braces'][tag]
+            self.assisted=info['assisted']
+            qb=np.array(info['q'])
+            ub=np.array(info['u'])
+            cyclic=q[:,7:19]-q[:,7:19].mean(axis=0)
+            q[:]=qb
+            u[:]=ub
+            v[:]=0.
+            # A weak symmetric timing hint on top of static equilibrium targets.
+            a=.25 if not self.back else .14
+            u[:,:12]+=a*cyclic
+            hw[:]=0.
+            self.contact_gid=self.m.geom({'chest':'guard_sternum','shoulder':'left_shoulder_tip','back':'guard_chest'}[cfg.mode]).id
+            self.contact_radius=self.m.geom_size[self.contact_gid,0]
+        self.frames=len(q)
+        self.refq=self.arr(q)
+        self.refv=self.arr(v)
+        self.refu=self.arr(u)
+        self.fw=self.arr(fw)
+        self.hw=self.arr(hw)
+        self.palm=self.arr(palm)
+        self.rest=self.refq[0,7:36].clone()
+        self.initq=self.refq[0:1]
+        self.loopsteps=max(10,round(cfg.period/.02))
+        self.act_scale=cfg.action_scale*self.arr([.54,.36,.32,.56,.45,.26]*2+[.30,.30,.30]+[.45,.38,.35,.44,.60,.75,.60]*2)
+        self.lower=self.arr(self.m.actuator_ctrlrange[:,0])
+        self.upper=self.arr(self.m.actuator_ctrlrange[:,1])
+        self.limits=self.arr(self.m.jnt_actfrcrange[self.m.actuator_trnid[:,0],1])
+        self.footid=[self.m.geom(s+'_foot').id for s in ('left','right')]
+        self.wrist=[self.m.body(s+'_wrist_yaw_link').id for s in ('left','right')]
+        self.torso=self.m.body('torso_link').id
+        self.legids=[self.m.geom(s+'_thigh').id for s in ('left','right')]
+        self.knees=[self.m.geom(s+'_shin').id for s in ('left','right')]
+        self.idx_grid=self.ids(np.arange(n))
+        self.cnt=torch.zeros(n,device=dev,dtype=torch.long)
+        self.phase=self.cnt.clone()
+        self.prev=torch.zeros((n,29),device=dev)
+        self.distance=torch.zeros(n,device=dev)
+        self.start=self.distance.clone()
+        self.yaw0=self.distance.clone()
+        self.velocity_ema=self.distance.clone()
+        self.roll=self.distance.clone()
+        self.maxpos=self.distance.clone()
+        self.returns=self.distance.clone()
+        self.next_mask=torch.ones(n,dtype=torch.bool,device=dev)
+        self.reset_all()
+        self.obs_dim=self.observe().shape[1]
+        self.metrics=['reward','length','progress','vball','vbody','pitch','min_gap','foot_z','lateral','action','end']
+    def frame(self):
+        return (self.phase*self.frames)//self.loopsteps
+    def reset_all(self,deterministic=False,shift=0.):
+        self.reset(torch.ones(self.n,device=self.device,dtype=torch.bool),deterministic,shift)
+    def reset(self,done,deterministic=False,shift=0.):
+        # No physics engine reset is needed for a fixed topology with no actuators
+        # carrying internal state. Explicitly clear constraint warm starts on reset.
+        e=self.eng
+        if deterministic:
+            iphase=torch.full_like(self.phase,int(round(self.cfg.start_phase*self.loopsteps))%self.loopsteps)
+            moving=torch.zeros_like(self.cnt,dtype=torch.bool)
+        else:
+            moving=torch.rand(self.n,device=self.device)<self.cfg.moving_init
+            rand=torch.randint(self.loopsteps,(self.n,),device=self.device)
+            fixed=(rand%2)*(self.loopsteps//2)
+            iphase=torch.where(moving,rand,fixed)
+        self.phase=torch.where(done,iphase,self.phase)
+        ii=self.frame()
+        q=self.refq[ii].clone()
+        v=torch.where(moving[:,None],self.refv[ii],0.)
+        if not deterministic and self.cfg.noise:
+            noise=(torch.rand((self.n,4),device=self.device)-.5)*2*self.cfg.noise
+            q[:,36]+=noise[:,0].abs()
+            q[:,37]+=noise[:,1]
+            v[:,0]+=noise[:,2]*5
+            v[:,1]+=noise[:,3]*4
+        else:
+            q[:,37]+=shift
+        for field,new in ((e.qpos,q),(e.qvel,v),(e.qacc_warmstart,torch.zeros_like(v))):
+            field.copy_(torch.where(done[:,None],new,field))
+        e.time.copy_(torch.where(done,0.,e.time))
+        self.prev=torch.where(done[:,None],0.,self.prev)
+        self.cnt=torch.where(done,0,self.cnt)
+        self.start=torch.where(done,q[:,36],self.start)
+        self.maxpos=torch.where(done,q[:,36],self.maxpos)
+        self.velocity_ema=torch.where(done,v[:,35],self.velocity_ema)
+        self.returns=torch.where(done,0.,self.returns)
+    def observe(self):
+        e=self.eng
+        q=e.qpos.float()
+        v=e.qvel.float()
+        idx=self.frame()
+        ph=(2.*math.pi/self.loopsteps)*self.phase.float()
+        delta=q[:,36:39]-q[:,:3]
+        prior=self.refq[idx]
+        # Translation invariant. Observations include 29 joint errors to a constant
+        # nominal posture, previous bounded actions and both root and stone velocities.
+        ft=torch.stack((ph.sin(),ph.cos(),2*ph.sin()*ph.cos(),
+                        q[:,1]*4.,(q[:,2]-self.initq[0,2])*10.,
+                        (delta[:,0]-self.initq[0,36])*6.,delta[:,1]*7.,delta[:,2]*6.,
+                        self.velocity_ema*2.,(self.cnt.float()/14).clamp(max=1.)),dim=1)
+        obs=torch.cat((ft,(q[:,3:7]-self.initq[:,3:7])*6.,
+                       (q[:,7:36]-self.rest)*2.5,v[:,:3]*2.,v[:,3:6]*.6,
+                       v[:,6:35]*.18,v[:,35:38]*2.,v[:,38:41]*1.2,
+                       self.prev, (q[:,7:36]-prior[:,7:36])*2.5*self.cfg.prior),dim=1)
+        return torch.nan_to_num(obs).clamp_(-6.,6.)
+    def apply(self,raw):
+        idx=self.frame()
+        bounded=raw.clamp(-1.7,1.7)
+        filtered=self.cfg.smooth*self.prev+(1.-self.cfg.smooth)*bounded
+        self.delta_action=filtered-self.prev
+        self.prev=filtered
+        base=self.cfg.prior*self.refu[idx]+(1.-self.cfg.prior)*self.rest[None,:]
+        self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
+        self.eng.step()
+    def step(self,raw,reset=True):
+        self.apply(raw)
+        cfg=self.cfg
+        n=self.n
+        e=self.eng
+        q=e.qpos.float()
+        v=e.qvel.float()
+        pos=e.xpos
+        mat=e.xmat
+        i=self.frame()
+        self.cnt+=1
+        self.phase=(self.phase+1)%self.loopsteps
+        target=self.refq[self.frame()]
+        body=q[:,:3]
+        ball=q[:,36:39]
+        rel=ball-body
+        rb=mat[:,self.torso].float()
+        wrist=pos[:,self.wrist].float()
+        axis=mat[:,self.wrist,:,0].float()
+        pads=wrist+.105*axis
+        pr=ball[:,None,:]-pads
+        dist=pr.norm(dim=2)
+        gap=dist-self.sc.radius
+        normal=((pr*axis).sum(-1)/dist.clamp(min=.01)).clamp(-1.,1.)
+        bp=v[:,35]
+        vx=v[:,0]
+        self.velocity_ema=.88*self.velocity_ema+.12*bp
+        progress=ball[:,0]-self.start
+        self.maxpos=torch.maximum(self.maxpos,ball[:,0])
+        rollback=self.maxpos-ball[:,0]
+        torso_pitch=torch.atan2(rb[:,0,2],rb[:,2,2])
+        foot=e.geom_xpos[:,self.footid].float()
+        fz=(foot[:,:,2]-.008).clamp(min=0.)
+        anchor=self.initq[0]
+        target_gap=anchor[36]-anchor[0]
+        dv=self.velocity_ema-cfg.speed
+        track=torch.exp(-10*dv.square())
+        follow=torch.exp(-5*(vx-cfg.speed).square())
+        center=torch.exp(-32.*rel[:,1].square()-7.*body[:,1].square())
+        matchgap=torch.exp(-100*(rel[:,0]-target_gap).square())
+        # Upright relative to the desired load-bearing lean, with room for adaptation.
+        rorient=torch.exp(-25*norm2(q[:,3:7]-target[:,3:7]))
+        height=torch.exp(-130.*(q[:,2]-anchor[2]).square())
+        contact=torch.exp(-75.*gap.abs())*torch.exp(-12*(1-normal))
+        palm_mean=contact.mean(1)
+        intent=self.fw[i]
+        swing=(1.-intent)*(1.-intent)
+        foot_h=(fz-.028*swing).square()
+        feet_r=torch.exp(-1700.*foot_h).mean(1)
+        # Do not pay twice for momentum after letting go of the stone.
+        connected=torch.exp(-28.*(rel[:,0]-target_gap-.05).clamp(min=0.))
+        alive=1.1*height+.8*rorient+.55*center+.55*matchgap
+        motion=connected*(1.5*track+1.1*follow+1.8*bp.clamp(-.35,.65)+2.2*vx.clamp(-.35,.65))
+        posture=e2(q[:,7:22]-target[:,7:22])
+        body_ref=torch.exp(-18.*posture)
+        gait=cfg.gait*(.6*feet_r+.45*body_ref)
+        if self.hand:
+            # Transfer involves pressing with one aligned palm and returning the other.
+            wt=self.hw[i]
+            pressure=(wt*contact).sum(1)
+            path_err=norm2(pr+self.palm[i])
+            hand_track=torch.exp(-240.*path_err).mean(1)
+            align=torch.exp(-10*(1.-normal)).mean(1)
+            style=cfg.style*(.7*align+.7*hand_track+.9*pressure+.55*palm_mean)
+            style+=.3*torch.exp(-3.*e2(q[:,22:36]-target[:,22:36]))
+            # Protect the upper-body task against falling onto the stone.
+            style-=.45*(.96-rel[:,0]).clamp(min=0)*15.
+        else:
+            surface=e.geom_xpos[:,self.contact_gid].float()
+            dg=(ball-surface).norm(dim=-1)-self.sc.radius-self.contact_radius
+            target_tilt=target[:,5] if not self.back else target[:,4]
+            dist_r=torch.exp(-40*dg.abs())
+            style=cfg.style*(1.15*dist_r+.45*matchgap+.35*torch.exp(-4.*e2(q[:,22:36]-target[:,22:36])))
+            if self.mode!="back": style+=.6*palm_mean
+        # Distances and angles are shaping proxies. True forces and contact sets
+        # are judged offline from every physics substep, never from these rewards.
+        rates=.09*e2(v[:,6:35])+.045*norm2(v[:,3:6])+.55*e2(self.delta_action)
+        rates+=.12*e2(self.prev)+.8*v[:,1].square()+1.3*v[:,36].square()+1.5*rollback.clamp(max=.3)
+        rates+=.08*e2((e.qfrc_actuator.float()[:,6:35]/self.limits).clamp(-1.,1.))
+        fail=((body[:,2]<anchor[2]-.165)|(body[:,2]>anchor[2]+.17)|
+              (rb[:,2,2]<.27)|(rel[:,0]>target_gap+.40)|(rel[:,0]<target_gap-.34)|
+              (rel[:,1].abs()>.35)|(body[:,1].abs()>.60)|(ball[:,1].abs()>.67)|
+              (rollback>.39)|(ball[:,2]<self.sc.radius-.06)|
+              (~torch.isfinite(q).all(1))|(~torch.isfinite(v).all(1)))
+        timeout=(self.cnt>=self.horizon)&~fail
+        done=timeout|fail
+        rew=(alive+motion+style+gait-rates-.85).clamp(-6,15)*.2-cfg.term*fail
+        rew=torch.nan_to_num(rew,nan=-cfg.term)
+        self.returns+=rew
+        info=torch.stack((rew,self.cnt.float(),progress,bp,vx,torso_pitch,
+                          gap.min(1).values,fz.max(1).values,rel[:,1],e2(self.delta_action),done.float()),1).detach()
+        if reset: self.reset(done)
+        return rew,done,timeout,info

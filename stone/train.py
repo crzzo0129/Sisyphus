@@ -1,0 +1,202 @@
+"""PPO on full body 29 position targets. No frozen gait policy."""
+import argparse
+from dataclasses import asdict
+import json, math, os, time
+from pathlib import Path
+import numpy as np
+import torch
+from torch import nn
+from .engine import Engine, Scene
+from .task import Push, Task
+
+def mlp(n,h,out,size):
+    blocks=[]
+    for w in (h,h,h//2):
+        f=nn.Linear(n,w)
+        nn.init.orthogonal_(f.weight,math.sqrt(2))
+        nn.init.zeros_(f.bias)
+        blocks.extend((f,nn.ELU()))
+        n=w
+    last=nn.Linear(n,out)
+    nn.init.orthogonal_(last.weight,size)
+    nn.init.zeros_(last.bias)
+    return nn.Sequential(*blocks,last)
+
+class Net(nn.Module):
+    def __init__(self,obs,h):
+        super().__init__()
+        self.actor=mlp(obs,h,29,.02)
+        self.critic=mlp(obs,h,1,1.)
+    def forward(self,x):
+        return self.actor(x),self.critic(x).squeeze(-1)
+
+def logp(a,mu,std):
+    return -.5*(((a-mu)/std)**2).sum(-1)
+
+def save(file,model,opt,meta):
+    tmp=file.with_suffix('.partial')
+    info=dict(meta,model=model.state_dict(),optimizer=opt.state_dict())
+    torch.save(info,tmp)
+    os.replace(tmp,file)
+
+def episode_stats(info):
+    avg=info.mean(dim=(0,1))
+    mask=info[:,:,-1]
+    count=mask.sum()
+    complete=(info*mask[:,:,None]).sum((0,1))/count.clamp(min=1.)
+    return torch.cat((avg,complete,count[None]))
+
+def run(a):
+    torch.set_num_threads(a.torch_threads)
+    np.random.seed(a.seed)
+    torch.manual_seed(a.seed)
+    if a.device.startswith('cuda'):
+        torch.cuda.set_device(0)
+        torch.set_float32_matmul_precision('high')
+        print('GPU',torch.cuda.get_device_name(),torch.__version__,flush=True)
+    N,T=a.worlds,a.roll
+    B=N*T
+    dev=a.device
+    sc=Scene(slope=a.slope,mass=a.mass,head=a.mode not in ['chest','back'],
+             dt=a.dt,iterations=a.physics_iters,hand_mu=a.mu,wrist=a.wrist)
+    task=Task(mode=a.mode,speed=a.speed,period=a.period,horizon=a.horizon,prior=a.prior,noise=a.noise,
+              action_scale=a.scale,style=a.style,gait=a.gait,moving_init=a.moving,smooth=a.smooth)
+    path=Path(a.out).resolve()
+    path.mkdir(exist_ok=True,parents=True)
+    log=path/'history.jsonl'
+    print('SETUP',json.dumps(vars(a)),flush=True)
+    engine=Engine(sc,N,dev,a.threads)
+    env=Push(engine,sc,task)
+    print('READY',env.obs_dim,'observations',flush=True)
+    model=Net(env.obs_dim,a.width).to(dev)
+    opt=torch.optim.Adam([dict(params=model.actor.parameters(),lr=a.lr),dict(params=model.critic.parameters(),lr=a.vlr)],eps=1.e-5)
+    start=0
+    best=-1e10
+    lr=a.lr
+    target=a.kl
+    if a.resume and (path/'last.pt').exists():
+        old=torch.load(path/'last.pt',map_location=dev,weights_only=True)
+        if old['scene']!=asdict(sc) or old['task']!=asdict(task):
+            raise ValueError('incompatible resume')
+        model.load_state_dict(old['model'])
+        opt.load_state_dict(old['optimizer'])
+        start=old['iteration']
+        lr=old['lr']
+        best=old.get('best',best)
+        print('RESUME',start,flush=True)
+    elif a.init:
+        old=torch.load(a.init,map_location=dev,weights_only=True)
+        model.load_state_dict(old['model'])
+        print('TRANSFER',a.init,flush=True)
+    def buf(*shape):return torch.empty((T,N,*shape),device=dev)
+    obs,A,old_mu,old_lps,V,reward,done,adv,extras=buf(env.obs_dim),buf(29),buf(29),buf(),buf(),buf(),buf(),buf(),buf(11)
+    num_updates=math.ceil(a.steps/B)
+    mb=min(B,a.mb)
+    assert B%mb==0
+    t0=time.time()
+    refhash=__import__('hashlib').sha256(Path(__file__).with_name('reference.json').read_bytes()).hexdigest()
+    cfg=dict(scene=asdict(sc),task=asdict(task),width=a.width,obs_dim=env.obs_dim,reference_sha256=refhash,args=vars(a))
+    (path/'args.json').write_text(json.dumps(cfg,indent=2))
+    stats=[]
+    for step in range(start+1,num_updates+1):
+        fraction=(step-1)/num_updates
+        std=a.sigma+(a.end_sigma-a.sigma)*min(1.,fraction/.95)
+        with torch.no_grad():
+            for t in range(T):
+                x=env.observe()
+                mu,val=model(x)
+                raw=mu+std*torch.randn_like(mu)
+                obs[t]=x
+                A[t]=raw
+                old_mu[t]=mu
+                old_lps[t]=logp(raw,mu,std)
+                V[t]=val
+                rew,stop,to,inf=env.step(raw,reset=False)
+                # Time limits bootstrap at the last pre-reset state, falls terminate.
+                if (step-start)*T>=task.horizon:
+                    rew=rew+a.gamma*to*model.critic(env.observe()).squeeze(-1)
+                reward[t]=rew
+                env.reset(stop)
+                done[t]=stop
+                extras[t]=inf
+            nxt=model.critic(env.observe()).squeeze(-1)
+            gae=0.
+            for t in reversed(range(T)):
+                mask=1.-done[t]
+                delta=reward[t]+a.gamma*mask*nxt-V[t]
+                gae=delta+a.gamma*a.lam*mask*gae
+                adv[t]=gae
+                nxt=V[t]
+            ret=(adv+V).flatten()
+            ga=adv.flatten()
+            ga=(ga-ga.mean())/(ga.std()+1.e-6)
+        states,actions,lp0,mu0=obs.flatten(0,1),A.flatten(0,1),old_lps.flatten(),old_mu.flatten(0,1)
+        kl=0.
+        vals=0.
+        pnorm=0.
+        nupdate=0
+        for epoch in range(a.epochs):
+            perm=torch.randperm(B,device=dev)
+            kl_epoch=0.
+            for j in range(0,B,mb):
+                idx=perm[j:j+mb]
+                mu,y=model(states[idx])
+                loss_v=(y-ret[idx]).square().mean()
+                ratio=(logp(actions[idx],mu,std)-lp0[idx]).clamp(-12.,12.).exp()
+                g=ga[idx]
+                loss_pi=-torch.minimum(g*ratio,g*ratio.clamp(.80,1.20)).mean()
+                reg=.005*(mu.abs()-1.4).clamp(min=0.).square().mean()
+                loss=loss_pi+.5*loss_v+reg
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                pn=torch.nn.utils.clip_grad_norm_(model.actor.parameters(),1.)
+                torch.nn.utils.clip_grad_norm_(model.critic.parameters(),4.)
+                opt.step()
+                with torch.no_grad():
+                    kl_epoch=kl_epoch+.5*((mu-mu0[idx])/std).square().sum(-1).mean()
+                    vals=vals+loss_v.detach()
+                    pnorm=pnorm+pn
+                    nupdate+=1
+            kl=float(kl_epoch.item()/(B//mb))
+            if kl>target*2.5: lr=max(a.minlr,lr*.67)
+            elif kl<target*.55: lr=min(a.maxlr,lr*1.16)
+            opt.param_groups[0]['lr']=lr
+            if kl>target*5: break
+        stats.append(episode_stats(extras))
+        if step<=3 or step%a.log_every==0 or step==num_updates:
+            report=torch.stack(stats).mean(0).cpu().numpy()
+            stats.clear()
+            if not np.isfinite(report).all() or not engine.check() or not math.isfinite(kl):
+                raise ArithmeticError('nonfinite rollout or policy')
+            wall=time.time()-t0
+            row=dict(it=step,steps=B*step,ctrl_s=int((step-start)*B/wall),wall=round(wall,1),
+                     std=round(std,4),kl=round(kl,5),lr=round(lr,8),mse=round(vals.item()/nupdate,4))
+            for i,name in enumerate(env.metrics):
+                row[name]=round(float(report[i]),5)
+            row.update(done_length=round(float(report[12]),2),done_progress=round(float(report[13]),4),n_done=round(float(report[-1]),1))
+            with log.open('a') as f:
+                f.write(json.dumps(row)+'\n')
+            print("ITER",json.dumps({k:row[k] for k in ['it','ctrl_s','reward','length','vball','vbody','pitch','kl','done_length','done_progress']}),flush=True)
+            score=float(report[0])+.25*min(float(report[1])/max(task.horizon/2,1),1.0)+.20*float(report[3])
+            meta=dict(cfg,iteration=step,steps=step*B,lr=lr,best=max(best,score))
+            if score>best and step>=min(10,num_updates):
+                best=score
+                save(path/'best.pt',model,opt,meta)
+            if step%a.save_every==0 or step==num_updates or step==1:
+                save(path/'last.pt',model,opt,meta)
+            if step%a.archive==0 or step==num_updates:
+                save(path/f'iter{step:05d}.pt',model,opt,meta)
+    print('COMPLETE',num_updates*B,flush=True)
+
+def main():
+    ap=argparse.ArgumentParser()
+    for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
+                    slope=12.,mass=30.,dt=.004,physics_iters=6,speed=.27,period=.88,horizon=600,
+                    noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
+                    width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
+                    gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
+                    log_every=10,save_every=30,archive=250,init='').items():
+        ap.add_argument('--'+k.replace('_','-'),dest=k,default=v,type=type(v))
+    ap.add_argument('--resume',action='store_true')
+    run(ap.parse_args())
+if __name__=='__main__':main()

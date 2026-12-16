@@ -138,7 +138,9 @@ def scene_xml(cfg):
         add('hip_yaw','thigh',(.006,0,-.044),.044,(-.077,0,-.176))
         add('knee','shin',(.008,0,0),.038,(.026,0,-.24))
         add('shoulder_pitch','shoulder',(.001,.038*sign,0),.034)
-        add('shoulder_roll','deltoid',(.003,.005*sign,0),.037,(.002,0,-.073))
+        add('shoulder_roll','deltoid',(.003,.005*sign,0),.035,(.002,0,-.073))
+        add('shoulder_roll','shoulder_tip',(.029,.0155*sign,.005),.0185)
+        add('shoulder_roll','shoulder_back',(-.029,.0155*sign,.005),.0185)
         add('shoulder_yaw','arm',(.002,0,-.002),.032,(.015,0,-.075))
         add('elbow','forearm',(.004,0,-.008),.031,(.095,0,-.008))
         add('wrist_roll','cuff',(.008,0,0),.029,(.043,0,0))
@@ -165,6 +167,9 @@ def scene_xml(cfg):
             for target in (side+'_thigh',side+'_hip','guard_chest','guard_torso'):
                 pair(side+'_mount',target,dim=1)
             pair(side+'_forearm',side+'_thigh',dim=1)
+            for part in ('arm','forearm','cuff'):
+                for guard in ('guard_chest','guard_torso','guard_waist'):
+                    pair(side+'_'+part,guard,dim=1)
     pair('left_foot','right_foot',dim=1)
     if cfg.self_contact:
         pair('left_mount','right_mount',dim=1)
