@@ -1,0 +1,106 @@
+"""Deterministic native CPU evaluation, including the complete simulation state."""
+import argparse, json, hashlib
+from pathlib import Path
+import numpy as np
+import torch
+from dataclasses import asdict
+from .model import Scene, build
+from .task import Task, Push
+from .train import mlp
+from .engine import Single
+
+def policy(fn):
+    saved=torch.load(fn,map_location='cpu',weights_only=True)
+    actor=mlp(saved['obs_dim'],saved['width'],29,.02)
+    actor.load_state_dict({k[6:]:v.float() for k,v in saved['model'].items() if k.startswith('actor.')})
+    actor.eval()
+    ref=Path(__file__).with_name('reference.json').read_bytes().replace(b'\r\n',b'\n')
+    if saved['reference_sha256'] not in (hashlib.sha256(ref).hexdigest(),hashlib.sha256(ref.replace(b'\n',b'\r\n')).hexdigest()):
+        raise RuntimeError('reference.json differs from policy reference')
+    return saved,actor
+
+def export(saved,dest):
+    out={k:v for k,v in saved.items() if k not in ('optimizer','args','model')}
+    out['model']={k:v for k,v in saved['model'].items() if k.startswith('actor.')}
+    torch.save(out,dest)
+
+@torch.inference_mode()
+def rollout(saved,actor,seconds=18.,phase=0.,dy=0.,dx=0.,slope=None,mass=None,dt=None,
+            out=None,do_audit=False,noise=0.,seed=0):
+    scene=Scene(**saved['scene'])
+    cfg=Task(**saved['task'])
+    train_slope,train_mass=scene.slope,scene.mass
+    # Keep task and initialization fixed during all perturbations.
+    from dataclasses import replace
+    sim=replace(scene,slope=slope or scene.slope,mass=mass or scene.mass,dt=dt or scene.dt)
+    cfg.horizon=max(1,round(seconds*50))
+    cfg.start_phase=phase
+    m=build(sim)
+    eng=Single(m,sim.dt)
+    env=Push(eng,scene,cfg)
+    env.reset_all(True,dy)
+    eng.d.qpos[36]+=dx
+    rng=np.random.default_rng(seed)
+    if noise:
+        eng.d.qpos[7:36]+=rng.normal(0,noise,29)
+    initial=eng.d.qpos.copy()
+    states=[]
+    if out:
+        def record(d):
+            states.append((d.time,d.qpos.copy(),d.qvel.copy(),d.ctrl.copy()))
+        eng.callback=record
+    hist=[]
+    for step in range(cfg.horizon):
+        mu=actor(env.observe())
+        rew,stop,to,info=env.step(mu,reset=False)
+        hist.append(eng.d.qpos.copy())
+        if stop.item(): break
+    q=np.array(hist)
+    x=q[:,36]-initial[36]
+    row=dict(trained_steps=saved['steps'],mode=cfg.mode,phase=phase,mass=sim.mass,slope=sim.slope,
+            dt=sim.dt,dy=dy,dx=dx,noise_rad=noise,seed=seed,
+            seconds=round(eng.d.time,5),horizon=bool(to.item()),progress_m=round(float(x[-1]),6),
+            peak_progress_m=round(float(x.max()),6),max_y_m=round(float(abs(q[:,37]).max()),6),
+            distance_body_m=round(float(q[-1,0]-initial[0]),6),
+            peak_rollback_m=round(float((np.maximum.accumulate(x)-x).max()),6),
+            s3_time=float((np.argmax(x>=3)+1)*.02) if x.max()>=3 else None)
+    if out:
+        p=Path(out)
+        p.parent.mkdir(parents=True,exist_ok=True)
+        meta=dict(scene=asdict(sim),rollout=row,task=asdict(cfg),train_slope=train_slope,train_mass=train_mass)
+        t,q,v,u=map(np.asarray,zip(*states))
+        np.savez_compressed(p.with_suffix('.npz'),t=t,qpos=q,qvel=v,ctrl=u,meta=json.dumps(meta),
+                            qpos_final=eng.d.qpos,qvel_final=eng.d.qvel)
+        p.with_suffix('.summary.json').write_text(json.dumps(meta,indent=2))
+        if do_audit:
+            from .audit import audit
+            audit(m,dict(qpos=q,qvel=v,ctrl=u),p.parent/(p.stem+'_audit'),sim.slope)
+    return row
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('checkpoints',nargs='+')
+    ap.add_argument('--seconds',type=float,default=18.)
+    ap.add_argument('--out')
+    ap.add_argument('--export')
+    ap.add_argument('--phase',nargs='+',type=float,default=[0.])
+    for k in ['slope','mass','dt']:
+        ap.add_argument('--'+k,type=float)
+    for k in ['dy','dx','noise']:
+        ap.add_argument('--'+k,type=float,default=0.)
+    ap.add_argument('--seed',type=int,default=0)
+    ap.add_argument('--audit',action='store_true')
+    args=ap.parse_args()
+    torch.set_num_threads(1)
+    for fn in args.checkpoints:
+        s,actor=policy(fn)
+        if args.export:
+            assert len(args.checkpoints)==1
+            export(s,args.export)
+        if args.seconds<=0: continue
+        for phase in args.phase:
+            out=args.out
+            if out: assert len(args.phase)==len(args.checkpoints)==1
+            result=rollout(s,actor,args.seconds,phase,args.dy,args.dx,args.slope,args.mass,args.dt,out,args.audit,args.noise,args.seed)
+            print(json.dumps(result),flush=True)
+if __name__=='__main__':main()

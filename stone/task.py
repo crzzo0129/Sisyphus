@@ -183,7 +183,6 @@ class Push:
         q=e.qpos.float()
         v=e.qvel.float()
         pos=e.xpos
-        mat=e.xmat
         i=self.frame()
         self.cnt+=1
         self.phase=(self.phase+1)%self.loopsteps
@@ -191,9 +190,18 @@ class Push:
         body=q[:,:3]
         ball=q[:,36:39]
         rel=ball-body
-        rb=mat[:,self.torso].float()
         wrist=pos[:,self.wrist].float()
-        axis=mat[:,self.wrist,:,0].float()
+        if e.cuda:
+            # MuJoCo Warp stores Cartesian orientations in wxyz quaternions.
+            w,x,y,z=e.xquat[:,self.torso].unbind(-1)
+            upper_z=1-2*(x*x+y*y)
+            upper_x=2*(x*z+w*y)
+            w,x,y,z=e.xquat[:,self.wrist].unbind(-1)
+            axis=torch.stack((1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y)),dim=-1)
+        else:
+            rb=e.xmat[:,self.torso].float()
+            upper_z,upper_x=rb[:,2,2],rb[:,0,2]
+            axis=e.xmat[:,self.wrist,:,0].float()
         pads=wrist+.105*axis
         pr=ball[:,None,:]-pads
         dist=pr.norm(dim=2)
@@ -205,7 +213,7 @@ class Push:
         progress=ball[:,0]-self.start
         self.maxpos=torch.maximum(self.maxpos,ball[:,0])
         rollback=self.maxpos-ball[:,0]
-        torso_pitch=torch.atan2(rb[:,0,2],rb[:,2,2])
+        torso_pitch=torch.atan2(upper_x,upper_z)
         foot=e.geom_xpos[:,self.footid].float()
         fz=(foot[:,:,2]-.008).clamp(min=0.)
         anchor=self.initq[0]
@@ -255,7 +263,7 @@ class Push:
         rates+=.12*e2(self.prev)+.8*v[:,1].square()+1.3*v[:,36].square()+1.5*rollback.clamp(max=.3)
         rates+=.08*e2((e.qfrc_actuator.float()[:,6:35]/self.limits).clamp(-1.,1.))
         fail=((body[:,2]<anchor[2]-.165)|(body[:,2]>anchor[2]+.17)|
-              (rb[:,2,2]<.27)|(rel[:,0]>target_gap+.40)|(rel[:,0]<target_gap-.34)|
+              (upper_z<.27)|(rel[:,0]>target_gap+.40)|(rel[:,0]<target_gap-.34)|
               (rel[:,1].abs()>.35)|(body[:,1].abs()>.60)|(ball[:,1].abs()>.67)|
               (rollback>.39)|(ball[:,2]<self.sc.radius-.06)|
               (~torch.isfinite(q).all(1))|(~torch.isfinite(v).all(1)))

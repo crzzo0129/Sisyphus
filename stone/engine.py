@@ -18,14 +18,17 @@ class Engine:
             wp.set_device(str(self.device) if self.device.index is not None else 'cuda:0')
             self.wp=wp
             self.mw=mw
-            self.stream=wp.stream_from_torch(torch.cuda.current_stream(self.device))
+            # Graph capture cannot use the legacy CUDA null stream.
+            self.ts=torch.cuda.Stream(device=self.device)
+            self.ts.wait_stream(torch.cuda.current_stream(self.device))
+            torch.cuda.set_stream(self.ts)
+            self.stream=wp.stream_from_torch(self.ts)
             wp.set_stream(self.stream)
             self.wm=mw.put_model(self.m)
             self.d=mw.make_data(self.m,nworld=n,nconmax=34,njmax=168)
-            fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xmat','qfrc_actuator','time']
+            fields=['qpos','qvel','ctrl','qacc_warmstart','geom_xpos','xpos','xquat','qfrc_actuator','time']
             for k in fields:
                 setattr(self,k,wp.to_torch(getattr(self.d,k)))
-            self.xmat=self.xmat.view(n,-1,3,3)
             self.ncon=wp.to_torch(self.d.nacon)
             self.nefc=wp.to_torch(self.d.nefc)
             # Compile on a valid state before capturing. Training will reset all rows.
