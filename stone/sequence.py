@@ -374,6 +374,17 @@ class Transfer:
             sustain=sustain*(1.-free)
             support=support*(1.-free)-free*(load.amax(1)/22.).clamp(max=3.)
         if self.cfg.landing:support-=self.cfg.landing*landing
+        if self.cfg.touchdown:
+            # Contact frame approach speed comes from the elliptic normal
+            # constraint. This term is a training cost, never an actor input.
+            # Do not clip the measured peak at the older 877.5 N plateau.
+            raw=self.eng.gauge.force
+            feet=raw[:,:,22:24].sum(-1)
+            approach=raw[:,:,27:29].sum(-1)
+            excess=((feet.amax(1)-520.)/290.).clamp(0.,5.)
+            power=((approach.amax(1)-24.)/95.).clamp(0.,6.)
+            work=approach.sum(1)*self.sc.dt
+            support-=self.cfg.touchdown*(.7*excess.square()+.40*power+.64*work.clamp(0.,2.5))
         return (.87*share+.65*match+.48*sustain+.58*patch-peak.square()+support
                 -.025*unsafe.clamp(max=160.)-self.cfg.contact_slip*slide.clamp(max=.3))
 

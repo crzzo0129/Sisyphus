@@ -22,6 +22,9 @@ def _gather(n:wp.array(dtype=wp.int32), gid:wp.array(dtype=wp.vec2i),
         if foot!=lf and foot!=rf:return
         j=wp.where(foot==lf,22,23)
         wp.atomic_add(out,w,sub,j,normal)
+        # Approach power, evaluated at the normal constraint row before
+        # integration. Use only positive closing speeds; no signed cancellation.
+        wp.atomic_add(out,w,sub,j+5,normal*wp.max(0.,-vel[w,a]))
         k1=address[i,1]
         k2=address[i,2]
         if k1>=0 and k2>=0 and k1<vel.shape[1] and k2<vel.shape[1]:
@@ -45,7 +48,7 @@ class WarpGauge:
     def __init__(self,e):
         assert e.m.opt.cone==mj.mjtCone.mjCONE_ELLIPTIC
         self.labels=wp.array(label_map(e.m),dtype=wp.int32)
-        self.out=wp.zeros((e.n,e.dec,27),dtype=wp.float32)
+        self.out=wp.zeros((e.n,e.dec,29),dtype=wp.float32)
         self.force=wp.to_torch(self.out)
         c=e.d.contact
         self.args=[e.d.nacon,c.geom,c.worldid,c.efc_address,e.d.efc.force,self.labels,e.m.geom('stone').id,

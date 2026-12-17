@@ -43,6 +43,7 @@ class Task:
     reset_jitter: float=0.
     mobility: float=0.
     landing: float=0.
+    touchdown: float=0.
     handover: float=0.
     exchange: float=0.
     balance_gain: float=0.

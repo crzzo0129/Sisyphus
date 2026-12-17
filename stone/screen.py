@@ -27,7 +27,7 @@ class Meter:
     """Map compiled geometry pairs to normal force and tangential load rates."""
     def __init__(self,m,dec):
         assert m.opt.cone==mj.mjtCone.mjCONE_ELLIPTIC
-        self.out=np.zeros((1,dec,27),np.float32)
+        self.out=np.zeros((1,dec,29),np.float32)
         self.force=torch.from_numpy(self.out)
         names=[m.geom(i).name for i in range(m.ngeom)]
         ball=m.geom('stone').id
@@ -63,7 +63,12 @@ class Meter:
         slip=vals[loaded]*np.hypot(vel[idx+1],vel[idx+2])
         where=cats[loaded]
         F[24:27]=np.bincount(np.where(where<18,2,where-22),weights=slip,minlength=3)
-        self.out[0,k]=F[:27]
+        # The recorder's columns 27--30 retain the original ground and
+        # collision checks. Only the training gauge exposes impact channels.
+        self.out[0,k,:27]=F[:27]
+        feet=(where>=22)
+        self.out[0,k,27:29]=np.bincount(where[feet]-22,
+                weights=vals[loaded][feet]*np.maximum(0.,-vel[idx[feet]]),minlength=2)
         store[:]=F
 
 class Recording(Single):

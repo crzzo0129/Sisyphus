@@ -31,7 +31,7 @@ class CpuGauge:
         self.labels=label_map(m)
         self.floors=set(np.flatnonzero(self.labels==-1))
         self.foot={m.geom(s+'_foot').id:22+i for i,s in enumerate(['left','right'])}
-        self.out=np.zeros((1,dec,27),dtype=np.float32)
+        self.out=np.zeros((1,dec,29),dtype=np.float32)
         self.force=torch.from_numpy(self.out)
         self.tmp=np.empty(6)
     def sense(self,m,d,k):
@@ -42,6 +42,7 @@ class CpuGauge:
                 if j is not None and c.efc_address>=0:
                     mj.mj_contactForce(m,d,i,self.tmp)
                     self.out[0,k,j]+=self.tmp[0]
+                    self.out[0,k,j+5]+=self.tmp[0]*max(0.,-d.efc_vel[c.efc_address])
                     start=c.efc_address+1
                     self.out[0,k,j+2]+=self.tmp[0]*np.linalg.norm(d.efc_vel[start:start+2])
                 continue
