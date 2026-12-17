@@ -11,7 +11,7 @@ import numpy as np
 import mujoco as mj
 
 def build(name):
-    assert name in ('long30','march30','brisk30')
+    assert name in ('long30','march30','brisk30','clear30')
     root=Path(__file__).resolve().parents[2]/'stone'
     ref=root/('cycle_'+name+'.json')
     cases={'march30':'march30'}
@@ -19,7 +19,11 @@ def build(name):
         from run_dual_entry import dual_controller
         s,servos=dual_controller(load_case(cases[name]))
     else:
-        s,servos=build_long(load_case(name))
+        # The guarded run kept the long30 gains and tick indices. Its sampled
+        # measured trajectory incorporates both the modified shoulder target
+        # and the changed sphere-ground pair. Recompute the servo derivative
+        # on those measured states below.
+        s,servos=build_long(load_case('long30' if name=='clear30' else name))
     raw=ref.read_bytes()
     z=json.loads(raw)
     q=np.array(z['q']);v=np.array(z['v'])

@@ -1,5 +1,6 @@
 """Independent replay and kinematic separation audit. All probes read the actual rollout."""
 from scene import *
+from sphere_contact import ground_report
 import hashlib,itertools
 
 def digest(a):
@@ -52,6 +53,7 @@ def certify(name,skip=1,geometry=True,save=True,cut=.014):
     other=np.full(m.ngeom,.05)
     qerr=verr=0.
     ncon=np.zeros((len(u),2),int)
+    ground=np.zeros((len(u),6))
     hip_min=np.inf
     any_ext=False
     for k in range(len(u)):
@@ -62,6 +64,9 @@ def certify(name,skip=1,geometry=True,save=True,cut=.014):
         if np.any(d.qfrc_applied) or np.any(d.xfrc_applied):any_ext=True
         for j,c in enumerate(d.contact):
             i,l=c.geom
+            if (i==ball and l==floor) or (i==floor and l==ball):
+                mj.mj_contactForce(m,d,j,cf)
+                ground[k]+=cf
             if ball in (i,l) and floor not in (i,l):
                 mj.mj_contactForce(m,d,j,cf)
                 p[k,l if i==ball else i]+=max(cf[0],0.)
@@ -85,6 +90,7 @@ def certify(name,skip=1,geometry=True,save=True,cut=.014):
              duration=t[-1],steps=len(u),external=any_ext,geometry=geometry,geometry_stride=skip,pairs=len(pairs),
              geometry_cut_mm=cut*1000,self_gaps_mm=clashes,ball_gaps_mm=near,loaded_patches_over_quarter_N=hist,
              sole_points_min=ncon.min(axis=0),both_feet_four_point_fraction=np.mean(ncon.min(axis=1)==4))
+    rep['sphere_ground']=ground_report(name,task,m,q,v,ground,save)
     if save:dump(OUT/(name+'_verified.json'),rep)
     print(name,'q/v/F error',qerr,verr,rep['replay_max_force_err'],'both soles 4/4',rep['both_feet_four_point_fraction'],
           'min',rep['sole_points_min'],'self-gap',clashes[:5],flush=True)

@@ -1,0 +1,874 @@
+{
+  "rolling30raw": {
+    "dt_ms": 2.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 34750,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.243708949745207,
+    "ground_N": [
+      270.57182982530594,
+      292.6732057894912,
+      319.7744692468874
+    ],
+    "ground_sd_N": 8.589871165575405,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.7169415316794,
+      -7.083726638712484
+    ],
+    "slip_path_mm": 4.981672344459264,
+    "p95_slip_mm_s": 0.33590825056966,
+    "palm_advance_mm": 455.7665354678607,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9384758364312268
+    ],
+    "total_dx_mm": 3621.386863297897,
+    "cross_mm": -41.6623595884489,
+    "peak_to_trough_mm": 17.098939046990445,
+    "stop_speed_mm_s": 1.2244749151844532,
+    "min_push_N": 24.572840961271076,
+    "peak_push_N": 126.37664786498483,
+    "min_support_N": 141.64625792990188,
+    "tau_fraction": 0.7483053334599823,
+    "joint_margin_rad": 0.0017879528188367577,
+    "command_clip_fraction": 0.1033093525179856,
+    "torso_final_deg": 180.11472720755762,
+    "feet_final_deg": [
+      180.12398236805984,
+      179.83266474049714
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "dcfc374af27dfe25d9b2330cb0585ae7adb5d38fbdb8fe363f5be83404b647b3",
+      "qpos": "4f96ef4254bb2d6e76e784c64f5739ba5b7a68f5c58fe8aacf8c592be058608f",
+      "qvel": "f16eca10ffec2cafb671483af9c7efc14616b24c19746e43ddfad40b6c51f520",
+      "ctrl": "944435b85c44c2a86c3c2f293b490d78cb7452cd9068c0eaacbe12a9118a4583"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 1614,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4226909915275865,
+          -0.05064847353775104
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 262,
+        "miss": 1,
+        "min_max_gap_mm": [
+          -1.3147919702904964,
+          0.020081674913852154
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30rawwide": {
+    "dt_ms": 2.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      0.00011,
+      0.5,
+      2.0
+    ],
+    "steps": 34750,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.049294287480612,
+    "ground_N": [
+      270.73793721231993,
+      292.66221850238014,
+      319.71975304443055
+    ],
+    "ground_sd_N": 8.590235517033376,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -84.47963165403306,
+      -13.540158369296229
+    ],
+    "slip_path_mm": 4.949111428047104,
+    "p95_slip_mm_s": 0.3333633290068466,
+    "palm_advance_mm": 455.7157685810723,
+    "palm_fraction": 0.9998141263940521,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9388475836431227
+    ],
+    "total_dx_mm": 3621.3483294033445,
+    "cross_mm": -42.24523580931341,
+    "peak_to_trough_mm": 17.707072919623144,
+    "stop_speed_mm_s": 1.5170675354732504,
+    "min_push_N": 23.39872203336569,
+    "peak_push_N": 127.18674896801288,
+    "min_support_N": 94.8575593231366,
+    "tau_fraction": 0.749334886595301,
+    "joint_margin_rad": 0.0020850565089431394,
+    "command_clip_fraction": 0.10273381294964029,
+    "torso_final_deg": 180.11284841095681,
+    "feet_final_deg": [
+      180.13434480174126,
+      179.8349040199747
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "dcfc374af27dfe25d9b2330cb0585ae7adb5d38fbdb8fe363f5be83404b647b3",
+      "qpos": "f97181ff3bfef4f650ab15344aec1d19af0365f3f143d170ce24ec51da78d0de",
+      "qvel": "9d80af951c92eb70fb686f57709d1f437f8dcff28f947fff9201341fdb52c7af",
+      "ctrl": "e85d00d6cf803198f9f5688554dcb75e3b642e5f63b5703187523fadb2562015"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 1609,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4184380157357124,
+          -0.04589209100858138
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 266,
+        "miss": 1,
+        "min_max_gap_mm": [
+          -1.278086823492841,
+          0.025164359860885277
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30rawhalf": {
+    "dt_ms": 1.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 69500,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.268090000487808,
+    "ground_N": [
+      270.3244065407605,
+      292.6754981340169,
+      319.7538819436493
+    ],
+    "ground_sd_N": 8.592810915328155,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.42550981802897,
+      -7.046861691506479
+    ],
+    "slip_path_mm": 4.984477544914442,
+    "p95_slip_mm_s": 0.33544620438754075,
+    "palm_advance_mm": 455.7253061249483,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9388475836431227
+    ],
+    "total_dx_mm": 3621.3174772746897,
+    "cross_mm": -41.713256730622916,
+    "peak_to_trough_mm": 17.24518222344784,
+    "stop_speed_mm_s": 1.2219219557698466,
+    "min_push_N": 23.932485803684372,
+    "peak_push_N": 127.26244974509045,
+    "min_support_N": 85.51498355854656,
+    "tau_fraction": 0.7480519834228911,
+    "joint_margin_rad": 0.0046329588307917335,
+    "command_clip_fraction": 0.10215827338129496,
+    "torso_final_deg": 180.0308990185779,
+    "feet_final_deg": [
+      180.08893295284173,
+      179.64478652799977
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "98acb6b9bfef05858c7ee3decc0c656b38fb1e8faabf69232018bef9273e18f2",
+      "qpos": "a00865a2ac31bf02207fdd797c60823905db24d5ec6b77fcebfb4b27d0ceba81",
+      "qvel": "a0f8a3a12ec379b2555f40f752aa2e40d9b76e33dfadedd410131c56054171d4",
+      "ctrl": "246ae55cd49f5356f4120d696f1fb1c0626880e9939bc5fef3e67e19d2febcb5"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 3217,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4402064460923292,
+          -0.056091790053725
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 528,
+        "miss": 2,
+        "min_max_gap_mm": [
+          -1.341178709446167,
+          0.029425444864172867
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30rawfine": {
+    "dt_ms": 0.5,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 139000,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.2838035385030455,
+    "ground_N": [
+      270.4228908675657,
+      292.68808245577026,
+      319.811846508747
+    ],
+    "ground_sd_N": 8.60857643074627,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.84619404625957,
+      -7.0002257304135895
+    ],
+    "slip_path_mm": 4.985335399550676,
+    "p95_slip_mm_s": 0.3354313934097751,
+    "palm_advance_mm": 455.6986582514185,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9381040892193309
+    ],
+    "total_dx_mm": 3621.345551557141,
+    "cross_mm": -41.74498469777831,
+    "peak_to_trough_mm": 17.345554342722114,
+    "stop_speed_mm_s": 1.2240650793054562,
+    "min_push_N": 23.14581603720759,
+    "peak_push_N": 127.10818244327942,
+    "min_support_N": 55.45994929775077,
+    "tau_fraction": 0.7471471819287381,
+    "joint_margin_rad": 0.0032218520622526725,
+    "command_clip_fraction": 0.10129496402877698,
+    "torso_final_deg": 179.99384579716576,
+    "feet_final_deg": [
+      180.06656762489425,
+      179.56497962889247
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "914035a664efbf833b987d8511169e40f9dd175ca206d8a8921f273f2bd789e0",
+      "qpos": "9de35efe0504a4505c64d8e0a0f4290006c234fe15ffc09745b076015d5171dc",
+      "qvel": "06d5da796fea2409550078ac02369627a7cb7d45373873e2882396f5dea1e235",
+      "ctrl": "769ff315f2a0c5a1353d772e4a3e377c25160f7efabe86bdfebb8f1c7cfcec4d"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 6429,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4478885614314096,
+          -0.039666314929132085
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 1063,
+        "miss": 3,
+        "min_max_gap_mm": [
+          -1.3471986985837958,
+          0.028297322750336917
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30rawwidehalf": {
+    "dt_ms": 1.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      0.00011,
+      0.5,
+      2.0
+    ],
+    "steps": 69500,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.074405769636505,
+    "ground_N": [
+      270.43984896986393,
+      292.6652378485725,
+      319.758957924341
+    ],
+    "ground_sd_N": 8.595601015735268,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -85.0451372501615,
+      -13.49345691192827
+    ],
+    "slip_path_mm": 4.94913953171938,
+    "p95_slip_mm_s": 0.3329946630045509,
+    "palm_advance_mm": 455.6530443129966,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9388475836431227
+    ],
+    "total_dx_mm": 3621.281353221035,
+    "cross_mm": -42.27925127244576,
+    "peak_to_trough_mm": 17.85073748673849,
+    "stop_speed_mm_s": 1.5197585865483771,
+    "min_push_N": 22.756593620751463,
+    "peak_push_N": 127.2668668698536,
+    "min_support_N": 141.37492160698076,
+    "tau_fraction": 0.7482191379272543,
+    "joint_margin_rad": 0.00548804220523863,
+    "command_clip_fraction": 0.10215827338129496,
+    "torso_final_deg": 180.02212774344972,
+    "feet_final_deg": [
+      180.08430550936814,
+      179.64434421514764
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "98acb6b9bfef05858c7ee3decc0c656b38fb1e8faabf69232018bef9273e18f2",
+      "qpos": "22dafb7ee53b1df8854d942220af918409cd49beac92e6888764b27b4ed1737a",
+      "qvel": "dd4fea2fe473d4c011c9dfe07a705df34ed4da4b988a73af2a2a973fd4c51e50",
+      "ctrl": "256f2ba2ea60b9193c3579722e4ad8f22a04e75f07f41139521b9acd0c19be22"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 3215,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4367207281587024,
+          -0.006668853607449954
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 537,
+        "miss": 1,
+        "min_max_gap_mm": [
+          -1.309549889887518,
+          0.00671693907072779
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30rawwidefine": {
+    "dt_ms": 0.5,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      0.00011,
+      0.5,
+      2.0
+    ],
+    "steps": 139000,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.08504132908242,
+    "ground_N": [
+      270.3939101834058,
+      292.66943219641536,
+      319.8056440005362
+    ],
+    "ground_sd_N": 8.603461670474378,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -85.32067297539747,
+      -13.452253132095748
+    ],
+    "slip_path_mm": 4.949928611930609,
+    "p95_slip_mm_s": 0.33258794785659646,
+    "palm_advance_mm": 455.6304401560608,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.937918215613383
+    ],
+    "total_dx_mm": 3621.3107654289884,
+    "cross_mm": -42.30702871660975,
+    "peak_to_trough_mm": 17.919196564463835,
+    "stop_speed_mm_s": 1.5215688072236573,
+    "min_push_N": 22.43256355380868,
+    "peak_push_N": 127.08945369381873,
+    "min_support_N": 95.56114812321343,
+    "tau_fraction": 0.7476631886682111,
+    "joint_margin_rad": 0.0029569100700110873,
+    "command_clip_fraction": 0.10215827338129496,
+    "torso_final_deg": 179.98552162579543,
+    "feet_final_deg": [
+      180.06263884487953,
+      179.56429904877263
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "914035a664efbf833b987d8511169e40f9dd175ca206d8a8921f273f2bd789e0",
+      "qpos": "fb3573b7ce8a1498054091c1e2080f23645aaf5f90f5b7f9fb10856482d85d4c",
+      "qvel": "ddd117d0a1a5e1e44fa84b6fc20875bd67a8e680b1d3a9161f72f863924baf24",
+      "ctrl": "9fad11e59d3e41959199ac2c75f14ec95c6de377d7c1ce6e5a7c0ba9fcad0f33"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 6425,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4444378497726618,
+          -0.03309173505938734
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 1080,
+        "miss": 2,
+        "min_max_gap_mm": [
+          -1.3175974939928503,
+          0.0247420314346547
+        ]
+      }
+    },
+    "failures": [
+      "shoulder mesh"
+    ]
+  },
+  "rolling30": {
+    "dt_ms": 2.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      5e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 34750,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.244763353071607,
+    "ground_N": [
+      270.6120645556975,
+      292.67744068168344,
+      319.8499622775955
+    ],
+    "ground_sd_N": 8.5884467287424,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.68929911954235,
+      -8.311302166497114
+    ],
+    "slip_path_mm": 4.97706086934585,
+    "p95_slip_mm_s": 0.33532637145881844,
+    "palm_advance_mm": 455.7389593117774,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9369888475836431
+    ],
+    "total_dx_mm": 3621.3906108867786,
+    "cross_mm": -41.67240857907071,
+    "peak_to_trough_mm": 17.087967196746987,
+    "stop_speed_mm_s": 1.2204713563174687,
+    "min_push_N": 24.565255049560555,
+    "peak_push_N": 127.13452212506621,
+    "min_support_N": 82.30513511686004,
+    "tau_fraction": 0.7488579314814013,
+    "joint_margin_rad": 0.0016310426652304533,
+    "command_clip_fraction": 0.1033093525179856,
+    "torso_final_deg": 180.11890792879748,
+    "feet_final_deg": [
+      180.13424564288357,
+      179.83393160159324
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "dcfc374af27dfe25d9b2330cb0585ae7adb5d38fbdb8fe363f5be83404b647b3",
+      "qpos": "e3f50ed641dfa8fb30a1998a9c08d96b24753fc3fbca457ebf1eaea9278d695b",
+      "qvel": "84d2fc880e24d97d6c0fe7b7883b5d319c9258369dbd256bab1d896864eda678",
+      "ctrl": "844b0f5a4442edc63ba69bbcbef145268d59859206ec98a4cc7b4c78ddcc603f"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 1614,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.422668633390134,
+          -0.08868952693197318
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 260,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.3144144478518527,
+          -0.00022446895453498428
+        ]
+      }
+    },
+    "failures": []
+  },
+  "rolling30guard": {
+    "dt_ms": 2.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 34750,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.243708949745207,
+    "ground_N": [
+      270.695707227546,
+      292.67393019609597,
+      319.54078285953005
+    ],
+    "ground_sd_N": 8.59513693009192,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.51549738564866,
+      -7.088266695820522
+    ],
+    "slip_path_mm": 4.985185212631356,
+    "p95_slip_mm_s": 0.33607302701667296,
+    "palm_advance_mm": 455.7665354678607,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9384758364312268
+    ],
+    "total_dx_mm": 3621.3873898288616,
+    "cross_mm": -41.65679611976707,
+    "peak_to_trough_mm": 17.742783936597117,
+    "stop_speed_mm_s": 1.2235499227259214,
+    "min_push_N": 24.572840961271076,
+    "peak_push_N": 127.515916133418,
+    "min_support_N": 82.35137514280824,
+    "tau_fraction": 0.7483053334599823,
+    "joint_margin_rad": 0.004167043465485132,
+    "command_clip_fraction": 0.10244604316546763,
+    "torso_final_deg": 180.11594088717453,
+    "feet_final_deg": [
+      180.12656264850116,
+      179.8333229525592
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "dcfc374af27dfe25d9b2330cb0585ae7adb5d38fbdb8fe363f5be83404b647b3",
+      "qpos": "5a3052627d5ed03271a2aa132aa496302aaa89c81e26488fe1cd709c7e2b11ab",
+      "qvel": "98e3d7240307d7ec43ad4aab56d5e27b12e46463bcf2d0de862484f6d06c8eaf",
+      "ctrl": "ea76d4eb213498352ca8c71713b858d7505426dce89e197f77e94836f443c33f"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 1614,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4226909915275865,
+          -0.05064847353775104
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 204,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.3147919702904964,
+          -0.017327685439383345
+        ]
+      }
+    },
+    "failures": []
+  },
+  "rolling30guardhalf": {
+    "dt_ms": 1.0,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 69500,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.268090000487808,
+    "ground_N": [
+      270.7142192800368,
+      292.6861967313795,
+      319.4984363735786
+    ],
+    "ground_sd_N": 8.615219686454031,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.97401997221475,
+      -7.042152548208946
+    ],
+    "slip_path_mm": 4.985643039787874,
+    "p95_slip_mm_s": 0.335483222028441,
+    "palm_advance_mm": 455.7253061249483,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9388475836431227
+    ],
+    "total_dx_mm": 3621.31685175633,
+    "cross_mm": -41.72032027365494,
+    "peak_to_trough_mm": 17.664396623080947,
+    "stop_speed_mm_s": 1.2223149149015031,
+    "min_push_N": 23.932485803684372,
+    "peak_push_N": 127.26683697136221,
+    "min_support_N": 55.60505889813385,
+    "tau_fraction": 0.7480519834228911,
+    "joint_margin_rad": 0.0013372633555224778,
+    "command_clip_fraction": 0.10158273381294965,
+    "torso_final_deg": 180.02965106796225,
+    "feet_final_deg": [
+      180.08615961348264,
+      179.64393384954397
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "98acb6b9bfef05858c7ee3decc0c656b38fb1e8faabf69232018bef9273e18f2",
+      "qpos": "ba828a881fde00e6f6c36bb71ba64be2903ee5b3563f3ca85bc1d866fa56f8bf",
+      "qvel": "ba6fdfc072c16bf69aba8eec9e11c2615b59681492bad2ae86b6dc43609015bb",
+      "ctrl": "af7f84972894ad62bec0be25617c9207f13088789fad595f1026c19f6aa868b6"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 3217,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4402064460923292,
+          -0.056091790053725
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 408,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.341178709446167,
+          -0.05464620539996634
+        ]
+      }
+    },
+    "failures": []
+  },
+  "rolling30guardfine": {
+    "dt_ms": 0.5,
+    "solref": [
+      0.018,
+      1.0
+    ],
+    "solimp": [
+      0.94,
+      0.98,
+      4e-05,
+      0.5,
+      2.0
+    ],
+    "steps": 139000,
+    "duration_s": 69.5,
+    "pair_count": 1582,
+    "every_step": true,
+    "minimum_self_mm": 6.2838035385030455,
+    "ground_N": [
+      270.4811042400549,
+      292.6796756819616,
+      319.252967103251
+    ],
+    "ground_sd_N": 8.609411813817317,
+    "below_10N": 0,
+    "min_max_gap_um": [
+      -65.3492450144455,
+      -7.025338581656548
+    ],
+    "slip_path_mm": 4.988121525036013,
+    "p95_slip_mm_s": 0.33548595639269563,
+    "palm_advance_mm": 455.6986582514185,
+    "palm_fraction": 1.0,
+    "nine_cell_fraction": [
+      0.9981412639405205,
+      0.9381040892193309
+    ],
+    "total_dx_mm": 3621.346576075759,
+    "cross_mm": -41.73551909126064,
+    "peak_to_trough_mm": 17.376094554983013,
+    "stop_speed_mm_s": 1.2237384586985112,
+    "min_push_N": 23.14581603720759,
+    "peak_push_N": 127.69722775266506,
+    "min_support_N": 93.62304891881891,
+    "tau_fraction": 0.7471471819287381,
+    "joint_margin_rad": 0.0052900350735319845,
+    "command_clip_fraction": 0.10215827338129496,
+    "torso_final_deg": 179.99166340553091,
+    "feet_final_deg": [
+      180.06120513753308,
+      179.5630709503768
+    ],
+    "external": false,
+    "other_impulses": {},
+    "sha256": {
+      "t": "914035a664efbf833b987d8511169e40f9dd175ca206d8a8921f273f2bd789e0",
+      "qpos": "60578751d52c69d843a18c531e0c46a979dff92a77573b447894ae776ecadc70",
+      "qvel": "c40203647e7139eba9db6a5f842850b50bc419d1178c6e7571b8825ad0fb57da",
+      "ctrl": "30e20906849c8e3f2bc93a52d7d933dc914223637a9c8bac90bbeb8317a0beb2"
+    },
+    "initial_sha256": "d420562dd9787746a91a04b4dbbe27f5631db78a5fd5fb4b336fa2df539bab9a",
+    "replay": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shoulder": {
+      "right_shoulder_roll_link": {
+        "samples": 6428,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.4478885614314096,
+          -0.039666314929132085
+        ]
+      },
+      "right_shoulder_yaw_link": {
+        "samples": 818,
+        "miss": 0,
+        "min_max_gap_mm": [
+          -1.3471986985837958,
+          -0.002462378002165977
+        ]
+      }
+    },
+    "failures": []
+  }
+}

@@ -41,7 +41,7 @@ def main():
             if arg=='--init' and (Path(out)/'last.pt').is_file():continue
             if not path.is_file():ap.error('Missing '+str(path)+' (see --parents)')
         course=opts[opts.index('--motion')+1]
-        if course in ('ramp16','pause18','summit17','summit18','relay17','sharp18','soft17','heavy35','sprint19'):
+        if course in ('ramp16','pause18','summit17','summit18','relay17','sharp18','soft17','heavy35','sprint19','tower19'):
             subprocess.run([sys.executable,'-m','stone.test_course','--name',course,'--gpu','64'],check=True)
         if '--balance-gain' in opts or '--servo-gain' in opts:
             asset=Path(__file__).with_name('gain_'+course+'.npz')

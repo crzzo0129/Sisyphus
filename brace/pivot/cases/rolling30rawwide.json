@@ -1,0 +1,16 @@
+{
+  "tau": 0.018,
+  "impedance": [
+    0.94,
+    0.98,
+    0.00011
+  ],
+  "dt": 0.002,
+  "diagnostic": true,
+  "reference_sha256": {
+    "t": "dcfc374af27dfe25d9b2330cb0585ae7adb5d38fbdb8fe363f5be83404b647b3",
+    "qpos": "f97181ff3bfef4f650ab15344aec1d19af0365f3f143d170ce24ec51da78d0de",
+    "qvel": "9d80af951c92eb70fb686f57709d1f437f8dcff28f947fff9201341fdb52c7af",
+    "ctrl": "e85d00d6cf803198f9f5688554dcb75e3b642e5f63b5703187523fadb2562015"
+  }
+}

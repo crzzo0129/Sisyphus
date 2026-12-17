@@ -39,6 +39,15 @@ class StepFilm(Peak):
         self.feet[:,2]=.14
         self.b=gaussian_filter1d(self.q[:,:3],10.,axis=0,mode='nearest')
         self.s=gaussian_filter1d(self.q[:,36:39],10.,axis=0,mode='nearest')
+        self.ground=None
+        if 'sphere_ground' in proof:
+            f=proof['sphere_ground']
+            assert f['accepted'] and not f['below_10N'] and f['min_N']>=10.
+            assert all(x['stl_contact_fraction']==1. for x in proof['loaded_stl_pairs'].values())
+            g=np.load(path.with_name(path.stem+'_ground.npz'))
+            assert len(g['ground'])==proof['steps'] and float(g['dt'])==.002
+            np.testing.assert_allclose([g['ground'][:,0].min(),g['ground'][:,0].max()],[f['min_N'],f['max_N']])
+            self.ground=g['ground'][::10,0]
         self.labels=['左掌','右掌','胸部','右肩','上背']
         self.graph=Image.new('RGB',(1832,123),INK)
         draw=ImageDraw.Draw(self.graph)
@@ -99,8 +108,12 @@ class StepFilm(Peak):
             text(d,ox+160,1004,f'{self.foot[k,j]:.1f}°',41,PALETTE[j],True)
         text(d,904,1004,'沿坡推进',29,FAINT)
         text(d,1062,1004,f'{x:.3f} m',40,WHITE,True)
-        text(d,1876,985,'上坡方向为 0°',25,FAINT,anchor='rm')
-        text(d,1876,1028,'同一条连续轨迹  /  仿真法向力',25,FAINT,anchor='rm')
+        if self.ground is None:
+            text(d,1876,985,'上坡方向为 0°',25,FAINT,anchor='rm')
+            text(d,1876,1028,'同一条连续轨迹  /  仿真法向力',25,FAINT,anchor='rm')
+        else:
+            text(d,1438,1004,'球地法向力',29,FAINT)
+            text(d,1876,1004,f'{self.ground[k]:.1f} N',40,WHITE,True,'rm')
         return bg
 
 if __name__=='__main__':

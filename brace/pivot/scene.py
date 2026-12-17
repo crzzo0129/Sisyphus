@@ -41,6 +41,8 @@ class Task:
     stagger:float=0.
     toe_out:float=0.
     closure:float=.0006
+    ball_tau:float=.006
+    ball_impedance:tuple=(.94,.99,.0007)
 
 def mat(r,p,y):
     return matrix(quat(r,p,y))
@@ -85,6 +87,9 @@ def build_turn(task,physics=True):
             geom.set('solref','.012 1')
             geom.set('solimp','.50 .94 .003')
         for pair in contact.iter('pair'):
+            if pair.get('name')=='ball + floor':
+                pair.set('solref',fmt([task.ball_tau,1.]))
+                pair.set('solimp',fmt(task.ball_impedance))
             if '_pad_' in pair.get('name',''):
                 pair.set('friction',fmt([task.hand_mu,task.hand_mu]))
         if task.slip_ref>0:

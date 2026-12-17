@@ -1,0 +1,24 @@
+{
+  "tau": 0.018,
+  "impedance": [
+    0.94,
+    0.98,
+    4e-05
+  ],
+  "dt": 0.001,
+  "diagnostic": false,
+  "arm_adjustments": [
+    [
+      23,
+      38.3,
+      0.29,
+      0.09
+    ]
+  ],
+  "reference_sha256": {
+    "t": "98acb6b9bfef05858c7ee3decc0c656b38fb1e8faabf69232018bef9273e18f2",
+    "qpos": "ba828a881fde00e6f6c36bb71ba64be2903ee5b3563f3ca85bc1d866fa56f8bf",
+    "qvel": "ba6fdfc072c16bf69aba8eec9e11c2615b59681492bad2ae86b6dc43609015bb",
+    "ctrl": "af7f84972894ad62bec0be25617c9207f13088789fad595f1026c19f6aa868b6"
+  }
+}
