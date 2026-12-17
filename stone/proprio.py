@@ -49,8 +49,10 @@ class Proprio:
             self.deadline=first-11-3
         self.relax=None
         if cfg.deck_weight:
-            f=self.records[0]['loads'][:,:2].sum(1)
-            self.relax=int(torch.where(f>2.)[0][-1])+1
+            self.relax=[]
+            for ref in self.records:
+                f=ref['loads'][:,:2].sum(1)
+                self.relax.append(int(torch.where(f>2.)[0][-1])+1)
         self.fraction=fraction
         self.size=round(2*cfg.period*50)
         for ref in self.records:
@@ -126,7 +128,7 @@ class Proprio:
         tick[2]=10*self.delta[2]
         tick[5]=3*ref['speed'][k]
         if self.relax is not None:
-            mix=torch.as_tensor((k-self.relax)/34.,dtype=torch.float32).clamp(0.,1.)
+            mix=torch.as_tensor((k-self.relax[self.branch])/34.,dtype=torch.float32).clamp(0.,1.)
             tick[5]*=1.-mix
         features=torch.cat((tick,torch.zeros(3),7*(attitude-r[:4]),5*(position-r[4:]),
                             1.5*(r[4:]-self.rest),100.*inc,.7*omega,.25*rate,
@@ -146,11 +148,18 @@ class Proprio:
 
 def verify(model,trajectory,pressure,lateral_power=None,reserve=None):
     torch.set_num_threads(1)
-    actor=Proprio(model)
+    z=np.load(trajectory)
+    meta=json.loads(str(z['meta']))
+    config=meta['rollout'].get('shoulder_gate')
+    # Only the predeclared threshold is passed to an adaptive actor.
+    # Never use the recorded branch as input to the selector.
+    actor=Proprio(model,fraction=config['threshold'] if config else .5)
     if lateral_power is not None:actor.cfg.lateral_power=lateral_power
     if reserve is not None:actor.cfg.reserve=reserve
     actor.reset()
-    z=np.load(trajectory)
+    if actor.cfg.alternate and not config:
+        actor.branch=int(meta['task']['branch'])
+        actor.deadline=None
     a=np.load(pressure)
     q=z['qpos'][::10]
     v=z['qvel'][::10]
@@ -162,7 +171,7 @@ def verify(model,trajectory,pressure,lateral_power=None,reserve=None):
     assert sensor.shape==(len(q),71)
     u=np.stack([actor.act(r[:4],r[4:7],r[7:36],r[36:65],r[65:]) for r in sensor])
     err=np.max(abs(ctrl-np.repeat(u,10,axis=0)),axis=1)
-    expected=json.loads(str(z['meta']))['rollout'].get('shoulder_gate')
+    expected=config
     if expected:
         assert actor.branch==expected['branch'] and abs(actor.gate-expected['max_fraction'])<1.e-8
     ref=read(actor.cfg.alternate if actor.branch else actor.cfg.motion)
@@ -170,7 +179,7 @@ def verify(model,trajectory,pressure,lateral_power=None,reserve=None):
     delta=torch.stack(actor.estimated).numpy()
     drift=np.array(ref['q'])[:len(q),1]+delta[:,1]-q[:,1]
     report=dict(ticks=len(q),physics_steps=len(ctrl),sensor_shape=list(sensor.shape),
-                branch=actor.branch,ratio=actor.gate,peak_ctrl_error=float(err.max()),
+                threshold=actor.fraction if config else None,branch=actor.branch,ratio=actor.gate,peak_ctrl_error=float(err.max()),
                 differing_steps=int((err>0).sum()),peak_lateral_error_mm=float(abs(drift).max()*1000.),
                 end_lateral_error_mm=float(drift[-1]*1000.))
     print(report,flush=True)

@@ -148,6 +148,9 @@ class Stage:
             if typ==mj.mjtGeom.mjGEOM_MESH:
                 i=m.geom_dataid[j]
                 n=m.mesh(i).name
+                # Draw the profiled road below once, including the summit.
+                # A second untextured collision mesh used to obscure its surface.
+                if n=='summit_hull' and profile is not None and m.geom_bodyid[j]==0:continue
                 dark=any(k in n for k in ('pelvis','hip_pitch','waist_yaw','waist_roll','head_link','ankle_roll','wrist_pitch','wrist_roll','logo'))
                 if 'contour' in n: dark=False
                 col=ONYX if dark else PALE

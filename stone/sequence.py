@@ -443,6 +443,17 @@ class Transfer:
             tight=((.054-margin)*16.).clamp(0.,2.)
             tau=e.qfrc_actuator.float()[:,6:35].abs()/self.limits
             penalty+=cfg.risk*(.91*norm2(tight)+8.*norm2((tau-.84).clamp(0.,.2)))
+        if cfg.burden:
+            # Simulated end-of-tick torque and joint velocity are used only
+            # for the training cost. Native evaluation integrates all substeps.
+            # This discourages shoulder overload and positive mechanical work
+            # without altering actuator capacity or the observation mask.
+            tau=e.qfrc_actuator.float()[:,6:35]
+            amps=tau.abs()/self.limits
+            shoulder=torch.cat((amps[:,15:18],amps[:,22:25]),1)
+            high=norm2(((shoulder-.70)/.30).clamp(0.,1.))
+            power=(tau*v[:,6:35]).clamp(0.,300.).sum(1)
+            penalty+=cfg.burden*(.72*high+.07*norm2(shoulder)+.00145*power.clamp(max=650.))
         if cfg.mobility:
             # Also score the linear 12 ms preview. None of these terms alter
             # the joint limits, plant or triggers used for native evaluation.
