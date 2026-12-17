@@ -1,8 +1,9 @@
 """Transfer a measured loaded turn to a 29-output residual policy.
 
 Physical task and actuator limits come from the published turning controller.
-Only a sampled trajectory is used. No feedback matrix or global force from
-that controller participates in policy training or evaluating the actor.
+By default only the sampled trajectory is used. The explicitly named
+--balance-gain hybrid also uses the controller's feedback matrices.
+Neither configuration applies a force to the root or the ball.
 """
 from pathlib import Path
 from dataclasses import replace
@@ -47,6 +48,24 @@ def export(path,name):
     p.write_text(json.dumps(o,separators=(',',':'))+'\n',encoding='utf8',newline='\n')
     print('Wrote',p.name,len(q),meta['seconds'],p.stat().st_size)
 
+def task_for(cfg,cls):
+    # Old public plants have no ball_tau parameter. The original 6 ms pair
+    # remains unchanged when running the historical turn30 and long30 actors.
+    params={k:v for k,v in cfg.pivot.items() if k not in ('ball_tau','ball_impedance') or k in cls.__dataclass_fields__}
+    return replace(cls(**params),slope=cfg.slope,mass=cfg.mass)
+
+def floor_parameters(m,sc,ball):
+    tau=sc.pivot.get('ball_tau',.006)
+    assert .004<=tau<=.05
+    j,k=m.geom('floor').id,m.geom(ball).id
+    idx=np.flatnonzero(((m.pair_geom1==j)&(m.pair_geom2==k))|((m.pair_geom1==k)&(m.pair_geom2==j)))
+    assert len(idx)==1
+    m.pair_solref[idx[0],0]=tau
+    if 'ball_impedance' in sc.pivot:
+        low,high,width=sc.pivot['ball_impedance']
+        assert 0.<low<high<1. and 0.<width<=.01
+        m.pair_solimp[idx[0],:3]=[low,high,width]
+
 def build(cfg):
     """Keep the exact turning plant. Only rename the ball for common tools."""
     from brace.pivot.scene import Task,build_turn
@@ -54,7 +73,7 @@ def build(cfg):
     assert cfg.course is None and cfg.vest and not cfg.head and cfg.dt==.002
     assert cfg.radius==.72 and cfg.kappa==.4 and cfg.shoe_mu==.85 and cfg.ball_mu==.8
     assert cfg.hand_mu==plant['hand_mu'] and cfg.body_mu==plant['mu']
-    ref=replace(Task(**plant),slope=cfg.slope,mass=cfg.mass)
+    ref=task_for(cfg,Task)
     xml,_=build_turn(ref)
     root=ET.fromstring(xml)
     root.find(".//body[@name='ball']").set('name','boulder')
@@ -69,6 +88,7 @@ def build(cfg):
             values[3:]=cfg.rolling
             p.set('friction',' '.join(map(str,values)))
     m=dims(mj.MjModel.from_xml_string(ET.tostring(root,encoding='unicode')))
+    floor_parameters(m,cfg,'stone')
     assert m.neq==0 and not any(m.body_mocapid>=0) and m.opt.timestep==.002
     assert abs(m.body('boulder').mass[0]-cfg.mass)<1.e-6
     return m

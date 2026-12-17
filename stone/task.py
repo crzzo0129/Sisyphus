@@ -45,6 +45,8 @@ class Task:
     landing: float=0.
     handover: float=0.
     exchange: float=0.
+    balance_gain: float=0.
+    servo_gain: float=0.
 
 def norm2(x): return torch.sum(x*x,dim=-1)
 def e2(x): return torch.mean(x*x,dim=-1)

@@ -1,0 +1,190 @@
+{
+  "notes": [
+    "Vectors use the tangent, lateral and normal axes of the upper straight.",
+    "All component means include the complete specified half-open interval.",
+    "The simple ratio assumes a central push parallel to the incline, no acceleration or drag, and the same grade at the feet.",
+    "The measured ratio is a ratio of mean force components, not a bound on instantaneous friction.",
+    "Tile count is the reciprocal sum of squared fractions of that palm normal load on its nine tiles. Threshold 15 N per palm. It is not an area measurement.",
+    "Both coverage fractions count loaded palm frames, not force. At least three tiles must each carry at least 10 percent of the load. Broad requires a minor-axis pressure spread of at least 6 mm. Strict requires minor/major spreads of at least 8/10 mm.",
+    "Comparisons across payloads and different control recipes are descriptive."
+  ],
+  "rows": [
+    {
+      "name": "sharp18a",
+      "qhash": "9a5846974632352c8687bfa0b033dd023f3aea108b8fab04f1d06dbf0852b060",
+      "interval_s": [
+        19.02,
+        22.82
+      ],
+      "n": 1900,
+      "ball_mass_kg": 30.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 18.0,
+      "loaded_sole_grade_deg": [
+        15.832763675477365,
+        17.846923830250294
+      ],
+      "gravity_demand_N": 90.94370144624479,
+      "mean_hand_drive_N": 42.21662841030664,
+      "mean_chest_drive_N": 52.72290130009761,
+      "mean_ball_ground_drive_N": -4.507489453289396,
+      "mean_drive_N": 94.93952971040426,
+      "mean_direct_N": 95.94141038615321,
+      "mean_moment_over_R_N": -1.001880675748952,
+      "mean_robot_on_sphere_slope_N": [
+        95.94141038615332,
+        0.004186786309048984,
+        -0.0678189191285687
+      ],
+      "mean_foot_reaction_slope_N": [
+        196.78815276784206,
+        -0.4825002508382451,
+        310.9938747010109
+      ],
+      "rate_of_sphere_rolling_momentum_N": -0.5116611891299261,
+      "rate_of_robot_linear_momentum_N": [
+        -0.2226032485784984,
+        -0.48546249223764765,
+        -0.02348470910009673
+      ],
+      "mean_robot_force_closure_error_N": [
+        -0.0028831672278741283,
+        -0.0012245449096464633,
+        0.016843706242860385
+      ],
+      "mean_ball_rolling_error_N": 0.0,
+      "max_force_reciprocity_error_N": 5.684341886080802e-14,
+      "simple_central_force_ratio": 0.6172789347673028,
+      "measured_uphill_over_normal": 0.6327717964124983,
+      "mean_speed_m_s": 0.1552607516635934,
+      "pressure_tile_support_p05_p50_p95": [
+        5.5096594378720924,
+        7.985341502997506,
+        8.890491497595663
+      ],
+      "single_tile_above_80pct_fraction": 0.0,
+      "loaded_palm_frames": 1841,
+      "broad_palm_fraction": 0.9983704508419338,
+      "strict_palm_fraction": 0.9983704508419338,
+      "peak_foot_sum_N": 655.6538015055772
+    },
+    {
+      "name": "crest35c",
+      "qhash": "41eed45b0b87e62799b9763ddd3a6365a39a15909f077e40ceeae92ee2dbcaf6",
+      "interval_s": [
+        19.02,
+        22.82
+      ],
+      "n": 1900,
+      "ball_mass_kg": 35.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 17.0,
+      "loaded_sole_grade_deg": [
+        14.733764649411773,
+        16.384155276628267
+      ],
+      "gravity_demand_N": 100.38582481865771,
+      "mean_hand_drive_N": 51.27871842546559,
+      "mean_chest_drive_N": 54.86511106034316,
+      "mean_ball_ground_drive_N": -6.408387928644066,
+      "mean_drive_N": 106.14382948580875,
+      "mean_direct_N": 105.94581642282634,
+      "mean_moment_over_R_N": 0.19801306298241655,
+      "mean_robot_on_sphere_slope_N": [
+        105.9458164228263,
+        -0.16492792374367274,
+        1.6007649460003328
+      ],
+      "mean_foot_reaction_slope_N": [
+        201.34502013705972,
+        -0.593579655437411,
+        314.3779441264107
+      ],
+      "rate_of_sphere_rolling_momentum_N": -0.6503832614930096,
+      "rate_of_robot_linear_momentum_N": [
+        -0.2277202062758644,
+        -0.4261002296747974,
+        -0.04855095285830088
+      ],
+      "mean_robot_force_closure_error_N": [
+        -0.0010200813761801764,
+        -0.0025515020189408877,
+        0.04081910783241369
+      ],
+      "mean_ball_rolling_error_N": 0.0,
+      "max_force_reciprocity_error_N": 7.105427357601002e-14,
+      "simple_central_force_ratio": 0.626672713109919,
+      "measured_uphill_over_normal": 0.6404552987855259,
+      "mean_speed_m_s": 0.15738514023274644,
+      "pressure_tile_support_p05_p50_p95": [
+        4.521968344082153,
+        7.931923801685561,
+        8.942032886629287
+      ],
+      "single_tile_above_80pct_fraction": 0.000434593654932638,
+      "loaded_palm_frames": 2301,
+      "broad_palm_fraction": 0.9791395045632334,
+      "strict_palm_fraction": 0.9791395045632334,
+      "peak_foot_sum_N": 619.1158639359246
+    },
+    {
+      "name": "sprint19c",
+      "qhash": "7001670f826dad6d1aa3dcce53bcc1bb313fdba814d28423f7d7ee97fe43f23c",
+      "interval_s": [
+        19.02,
+        22.82
+      ],
+      "n": 1900,
+      "ball_mass_kg": 30.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 19.0,
+      "loaded_sole_grade_deg": [
+        16.471557622731247,
+        18.778272568959775
+      ],
+      "gravity_demand_N": 95.81470785833105,
+      "mean_hand_drive_N": 45.05601673691954,
+      "mean_chest_drive_N": 55.000857081482124,
+      "mean_ball_ground_drive_N": -4.331500668328919,
+      "mean_drive_N": 100.05687381840167,
+      "mean_direct_N": 101.69793230713967,
+      "mean_moment_over_R_N": -1.641058488737996,
+      "mean_robot_on_sphere_slope_N": [
+        101.69793230713978,
+        -0.11104409506110645,
+        0.5534926979688778
+      ],
+      "mean_foot_reaction_slope_N": [
+        208.19189305018315,
+        -0.07938311447385243,
+        309.77138802281024
+      ],
+      "rate_of_sphere_rolling_momentum_N": -0.08933470825828754,
+      "rate_of_robot_linear_momentum_N": [
+        0.006297862240159192,
+        0.03381826606668575,
+        -0.08219990146259858
+      ],
+      "mean_robot_force_closure_error_N": [
+        0.0019368676988316897,
+        -0.0021572854794317323,
+        0.04309143385965496
+      ],
+      "mean_ball_rolling_error_N": 1.4210854715202004e-14,
+      "max_force_reciprocity_error_N": 8.526512829121202e-14,
+      "simple_central_force_ratio": 0.6541498862846922,
+      "measured_uphill_over_normal": 0.6720823842996526,
+      "mean_speed_m_s": 0.15550016124445928,
+      "pressure_tile_support_p05_p50_p95": [
+        4.546321801434812,
+        8.111158499481991,
+        8.867979706740867
+      ],
+      "single_tile_above_80pct_fraction": 0.0010178117048346056,
+      "loaded_palm_frames": 1965,
+      "broad_palm_fraction": 0.9837150127226463,
+      "strict_palm_fraction": 0.9837150127226463,
+      "peak_foot_sum_N": 781.2937352383889
+    }
+  ]
+}

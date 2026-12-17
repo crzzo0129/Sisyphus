@@ -105,6 +105,10 @@ class Transfer:
         self.x0=zeros()
         self.returns=zeros()
         self.estimate=None
+        self.stabilizer=None
+        if cfg.balance_gain or cfg.servo_gain:
+            from .balance import Stabilizer
+            self.stabilizer=Stabilizer(self)
         if cfg.inputs=='kinematic':
             from .leg_state import Estimate
             self.estimate=Estimate(self)
@@ -276,6 +280,8 @@ class Transfer:
         self.delta_action=filtered-self.prev
         self.prev=filtered
         base=p.prior*self.refu[j]+(1.-p.prior)*self.rest
+        if self.stabilizer is not None:
+            base=base+self.stabilizer.correction(j,self.eng.qpos,self.eng.qvel,self.refq[j],self.refv[j])
         self.eng.ctrl.copy_((base+filtered*self.act_scale).clamp(self.lower,self.upper))
         if p.assurance or p.reserve:
             u=self.eng.ctrl.float()

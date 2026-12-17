@@ -1,0 +1,111 @@
+{
+  "approach_interval": [
+    0.0,
+    15.479999999999999
+  ],
+  "shared_steps": 7740,
+  "same_scene": true,
+  "same_prefix_hashes": {
+    "qpos": "43f64258b74621dfa1413fbcc6a80de3ce4bbc96d90d5d88219c4ceb076fc0e9",
+    "qvel": "70af130a109d9570b5e1ce326a7ee382a12abd337f4be8706583100b02527db5",
+    "ctrl": "897007e6a545969b06f4f7731784990926ccd3d067aa75a50363d00bc96853d8",
+    "tau": "90d75aa5cf8072ed43403329a787760729835a0500f01976300228e60ef8d193",
+    "pad_N": "7a04e72d1078a223a8c6df660b24b4ef7c58bb2eb05b16e645a6d1b4b26e11ed",
+    "sole_metrics": "488c29790ef1beaba38295d0e0295f563604c9db7ae01830e445f747dbd70eba",
+    "chest_N": "d32b566056e5531f28312ee75fc0b296b7beeba6a9dbe2d6103d22012d454a20",
+    "w_foot": "1371f7531bcfe01e1e1d7dd18925543da7ecc0f4b73a45bb0e284c3f2dc2a74d",
+    "w_hand": "0da10bad87cba9370571c991e5f75925b90b11bb50c44e0f326948d3f8efb510",
+    "moment_cost": "3dae3202d6455091487642e1a7167a6e52b6cb61554eeec9c92bab38b1d80f25",
+    "heel_toe_gap_m": "907cb668c4b8aefd9aef29f87113d186989e62bec06f4ac3621eb7cc9739159e",
+    "pad_delta": "2bb2d36c1b0487080e027179df6c66cfe67f9a189b97c927cc26c2397d441128",
+    "sole_cap_N": "4fefb7c9278fddd48610a412d485635d9483563a0af072440794ced34b1e60dd"
+  },
+  "cases": {
+    "crest35c": {
+      "reason": "complete",
+      "audit_passed": true,
+      "audit_failed": [],
+      "endpoint_s": 91.62,
+      "path_m": 12.905767310578707,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.0009177202002952356,
+      "max_gear_fraction": 0.9800145519955357,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 160.66112945099897,
+      "palm_capture": false,
+      "palms_only": false,
+      "qhash": "41eed45b0b87e62799b9763ddd3a6365a39a15909f077e40ceeae92ee2dbcaf6",
+      "flags": {}
+    },
+    "hands35c": {
+      "reason": "unstable",
+      "audit_passed": false,
+      "audit_failed": [
+        "intended_duration",
+        "upper_plane_and_deck",
+        "crown_and_level_contact",
+        "sole_support",
+        "only_planned_contacts",
+        "no_stationary_roll",
+        "stance",
+        "joint_margin",
+        "before_after_palm_handoffs"
+      ],
+      "endpoint_s": 18.802,
+      "path_m": 3.8878833225474927,
+      "peak_unintended_N": 140.95223698019592,
+      "collision_pairs": {
+        "chest_pad/shell_right_wrist_pitch_link": 140.95223698019592,
+        "chest_pad/right_bracket": 61.61010245986894
+      },
+      "min_joint_rad": -0.02456657615605784,
+      "max_gear_fraction": 0.9800114964246152,
+      "terminal_angle_deg": 17.0,
+      "peak_chest_N": 0.0,
+      "palm_capture": false,
+      "palms_only": true,
+      "qhash": "49c5e747a83f6a82eee74bebf0eaee1285585fb0ec0967c1951a50bdfa808c97",
+      "flags": {
+        "other_contact": {
+          "time_s": 18.614,
+          "ball_x_m": 5.308096302656464,
+          "lateral_base_mm": -123.73539407138014
+        },
+        "joint_limit": {
+          "time_s": 18.588,
+          "ball_x_m": 5.308756098281553,
+          "lateral_base_mm": -107.63345940091995
+        },
+        "base_over_80mm": {
+          "time_s": 18.534,
+          "ball_x_m": 5.308355580007373,
+          "lateral_base_mm": -80.55559165682047
+        }
+      }
+    },
+    "capture35c": {
+      "reason": "complete",
+      "audit_passed": true,
+      "audit_failed": [],
+      "endpoint_s": 91.62,
+      "path_m": 12.753214625871347,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.0009177202002952356,
+      "max_gear_fraction": 0.9800128887144359,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "016b946ed5897056d0a6e199819793b5720fde9bcf2b2a0d156e27d64676dbf6",
+      "flags": {}
+    }
+  },
+  "caveats": [
+    "The exchange changes upper-body posture, motion and load allocation. The palm comparator keeps the hardware and stops using the chest control mode.",
+    "The added lateral-capture comparator mirrors the exchange landing correction schedule while keeping its own palm targets.",
+    "An unstable endpoint is censored. Endpoint times and path lengths are not matched speed or efficiency comparisons.",
+    "Audit fields refer to the physics replay. Only completed trajectories with separate full validation count as successes."
+  ]
+}

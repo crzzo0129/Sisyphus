@@ -1,0 +1,197 @@
+{
+  "notes": [
+    "The support criterion is 10 N on both feet together and 10 N on palms and chest together whenever the ball grade is at least 5 degrees.",
+    "Positive gap means geometric separation. Negative gap means penetration under compliant contact.",
+    "The cylinder gap uses the lateral face. Coordinate checks exclude its end caps. Separating-axis bounds verify the other ground boxes are farther away."
+  ],
+  "rows": [
+    {
+      "name": "sprint19a",
+      "qhash": "e1dc9bd721e26202096f2426a973ac189e8a9f5527bf7fcd8a4df961fa5a7ba9",
+      "lost_hand_and_chest_frames": 2,
+      "lost_foot_frames": 0,
+      "events": [
+        {
+          "body": "upper",
+          "index": 13627,
+          "frame": {
+            "time_s": 27.254,
+            "upper_support_N": 0.0,
+            "both_feet_N": 221.3474489645905,
+            "grade_deg": 16.898489482971726,
+            "nearest_geom": "right_pad_8",
+            "min_upper_gap_um": 21.029399324912212,
+            "palm_gaps_um": [
+              211.92954891013915,
+              21.029399324912212
+            ],
+            "chest_gap_um": 3650.906932116449,
+            "geometric_contact_count": 0
+          },
+          "previous": {
+            "time_s": 27.252,
+            "upper_support_N": 43.54159053407147,
+            "both_feet_N": 219.85902837900457,
+            "grade_deg": 16.899446416870656,
+            "nearest_geom": "right_pad_8",
+            "min_upper_gap_um": -6.9108806545203905,
+            "palm_gaps_um": [
+              1261.5893886076535,
+              -6.9108806545203905
+            ],
+            "chest_gap_um": 3725.546778934996,
+            "geometric_contact_count": 3
+          },
+          "following": {
+            "time_s": 27.256,
+            "upper_support_N": 180.06807033344958,
+            "both_feet_N": 224.17637957300173,
+            "grade_deg": 16.897566301878953,
+            "nearest_geom": "left_pad_8",
+            "min_upper_gap_um": -877.7762520447707,
+            "palm_gaps_um": [
+              -877.7762520447707,
+              -106.98741142078916
+            ],
+            "chest_gap_um": 3553.5551028184063,
+            "geometric_contact_count": 15
+          }
+        },
+        {
+          "body": "upper",
+          "index": 14001,
+          "frame": {
+            "time_s": 28.002,
+            "upper_support_N": 0.0,
+            "both_feet_N": 314.0229748001612,
+            "grade_deg": 16.280223630124798,
+            "nearest_geom": "right_pad_8",
+            "min_upper_gap_um": 23.63239084979263,
+            "palm_gaps_um": [
+              12116.793843399588,
+              23.63239084979263
+            ],
+            "chest_gap_um": 48989.23764762575,
+            "geometric_contact_count": 0
+          },
+          "previous": {
+            "time_s": 28.0,
+            "upper_support_N": 39.701631585363124,
+            "both_feet_N": 315.07115262048814,
+            "grade_deg": 16.281740323688634,
+            "nearest_geom": "right_pad_8",
+            "min_upper_gap_um": -13.015247202985414,
+            "palm_gaps_um": [
+              12812.846395192311,
+              -13.015247202985414
+            ],
+            "chest_gap_um": 48796.79022561456,
+            "geometric_contact_count": 2
+          },
+          "following": {
+            "time_s": 28.004,
+            "upper_support_N": 49.61653943558751,
+            "both_feet_N": 311.90056003776687,
+            "grade_deg": 16.27874022374396,
+            "nearest_geom": "right_pad_6",
+            "min_upper_gap_um": -88.52010245785635,
+            "palm_gaps_um": [
+              11378.073992236448,
+              -88.52010245785635
+            ],
+            "chest_gap_um": 49169.699389012945,
+            "geometric_contact_count": 6
+          }
+        }
+      ],
+      "min_foot_N": 54.09860436004912,
+      "min_upper_while_loaded_N": 0.0
+    },
+    {
+      "name": "sprint19b",
+      "qhash": "48bc3ae092328985a9f03b350d024bff59ee8de9e4b8315bd723e55e7e09df01",
+      "lost_hand_and_chest_frames": 0,
+      "lost_foot_frames": 1,
+      "events": [
+        {
+          "body": "foot",
+          "index": 17180,
+          "frame": {
+            "time_s": 34.36,
+            "upper_support_N": 37.28864088117948,
+            "both_feet_N": 0.0,
+            "grade_deg": 12.451156053057337,
+            "foot": "left",
+            "axis_offset_m": 0.11921241275086598,
+            "sole_center_station_m": 6.585120450218521,
+            "closest_local_sole_mm": [
+              -11.527605888679464,
+              30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": 5.173467741315108,
+            "other_cylinder_gap_um": 7691.483854578963,
+            "noncylinder_box_lower_bound_um": 72725.54888145333,
+            "geometric_contact_count": 0
+          },
+          "previous": {
+            "time_s": 34.358000000000004,
+            "upper_support_N": 39.38390758305124,
+            "both_feet_N": 315.79744647937827,
+            "grade_deg": 12.452468916307328,
+            "foot": "left",
+            "axis_offset_m": 0.11961265398608445,
+            "sole_center_station_m": 6.585181488542549,
+            "closest_local_sole_mm": [
+              2.925684552102984,
+              30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": -50.07614570651242,
+            "other_cylinder_gap_um": 7285.453147810373,
+            "noncylinder_box_lower_bound_um": 71348.79910737935,
+            "geometric_contact_count": 2
+          },
+          "following": {
+            "time_s": 34.362,
+            "upper_support_N": 35.09629133827018,
+            "both_feet_N": 332.38027625840414,
+            "grade_deg": 12.449852417719546,
+            "foot": "left",
+            "axis_offset_m": 0.06112610177670411,
+            "sole_center_station_m": 6.5848349850871335,
+            "closest_local_sole_mm": [
+              44.78283668019809,
+              -30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": -457.43740574266667,
+            "other_cylinder_gap_um": 8099.345001868485,
+            "noncylinder_box_lower_bound_um": 74130.98709758504,
+            "geometric_contact_count": 2
+          }
+        }
+      ],
+      "min_foot_N": 0.0,
+      "min_upper_while_loaded_N": 11.380418830786716
+    },
+    {
+      "name": "sprint19c",
+      "qhash": "7001670f826dad6d1aa3dcce53bcc1bb313fdba814d28423f7d7ee97fe43f23c",
+      "lost_hand_and_chest_frames": 0,
+      "lost_foot_frames": 0,
+      "events": [],
+      "min_foot_N": 54.44861640628748,
+      "min_upper_while_loaded_N": 11.380418830786716
+    },
+    {
+      "name": "sprint19d",
+      "qhash": "0d75d1ca0fb60fb6097ad4ad37d926a1c49ca96c24b6a13d560fe3e944611741",
+      "lost_hand_and_chest_frames": 0,
+      "lost_foot_frames": 0,
+      "events": [],
+      "min_foot_N": 61.078351460947204,
+      "min_upper_while_loaded_N": 11.380418830786716
+    }
+  ]
+}

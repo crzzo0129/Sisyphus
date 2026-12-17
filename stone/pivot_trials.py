@@ -31,8 +31,12 @@ def save(path,scene,task,m,q,v,control):
     # Independent replay from the recorded first pose on the unrenamed plant.
     from brace.pivot.scene import Task as Case,make_turn
     if scene.rolling!=.015:raise ValueError('The standard verifier is calibrated for 15 mm')
-    case=replace(Case(**scene.pivot),mass=scene.mass,slope=scene.slope)
+    from .pivot import task_for,floor_parameters
+    case=task_for(scene,Case)
     model,d,_=make_turn(case,True)
+    floor_parameters(model,scene,'ball')
+    np.testing.assert_array_equal(m.pair_solref,model.pair_solref)
+    np.testing.assert_array_equal(m.pair_solimp,model.pair_solimp)
     n=len(q)-1
     assert n==len(control) and not model.neq and not any(model.body_mocapid>=0)
     d.qpos[:]=q[0]
@@ -47,6 +51,7 @@ def save(path,scene,task,m,q,v,control):
     tau=np.empty((n,29))
     cf=np.zeros(6)
     maxerr=np.zeros(2)
+    ground=np.zeros(n)
     for i,u in enumerate(control):
         d.ctrl[:]=u
         mj.mj_step(model,d)
@@ -58,6 +63,7 @@ def save(path,scene,task,m,q,v,control):
             a,b=c.geom
             if c.efc_address<0:continue
             mj.mj_contactForce(model,d,k,cf)
+            if ball in (a,b) and floor in (a,b):ground[i]+=cf[0]
             if ball in (a,b) and floor not in (a,b):
                 pressure[i,b if a==ball else a]+=cf[0]
             if floor in (a,b) and (a in ids or b in ids):
@@ -72,11 +78,12 @@ def save(path,scene,task,m,q,v,control):
     names=[model.geom(i).name for i in range(model.ngeom)]
     np.savez_compressed(path,qpos=q,qvel=v,ctrl=control,t=np.arange(n+1)*scene.dt,tau=tau,
         pressure=pressure,names=names,foot=foot,fr=fr,sole=sole,task=json.dumps(asdict(case)),
+        scene=json.dumps(asdict(scene)),ball_ground=ground,
         actor=json.dumps(asdict(task)),source='residual policy')
 
 @torch.inference_mode()
 def run(item,outfile=None):
-    name,slope,mass,dy,reserve,phase,off=item
+    name,slope,mass,dy,reserve,phase,off,*tau=item
     record,net=actor_for(name)
     cfg=Task(**record['task'])
     sc=Scene(**record['scene'])
@@ -84,6 +91,7 @@ def run(item,outfile=None):
     cfg.start_phase=phase
     if reserve is not None:cfg.reserve=reserve
     scene=replace(sc,mass=mass,slope=slope)
+    if tau and tau[0] is not None:scene=replace(scene,pivot={**scene.pivot,'ball_tau':tau[0]})
     m=build(scene)
     env=Recording(m,scene.dt,cfg.horizon)
     p=make_task(env,sc,cfg)
@@ -139,7 +147,8 @@ def run(item,outfile=None):
         joint_gap=range_gap,tau_peak=ratio.max(),sat_ms=1000.*saturated,ball_speed=tail,root_speed=rest,
         left_deg=angle[0],right_deg=angle[1],palm_left_s=spans[0],palm_right_s=spans[1],chest_s=spans[2],
         shoulder_s=spans[3],back_s=spans[4],min_overlap_s=min(overlaps),sole_min=floors.min(),sole_max=floors.max(),
-        floor_ball_min=f[:,27].min(),other=other.max(),support_min=all_load.min(),support_max=all_load.max(),
+        floor_imp=scene.pivot.get('ball_impedance',[.94,.99,.0007]),floor_tau=scene.pivot.get('ball_tau',.006),floor_ball_gap_um=(q[:,38].max()-.72)*1.e6,
+        floor_under10_ms=dt*1000*np.sum(f[:,27]<10.),floor_ball_min=f[:,27].min(),other=other.max(),support_min=all_load.min(),support_max=all_load.max(),
         under10_ms=dt*1000*np.sum(all_load<10.),sequence=sequence,reaches=reaches,supported=supported,bounded=bounded,
         passed=ok,clean=bool(ok and not saturated),sha256=hashlib.sha256(q.tobytes()).hexdigest())
 
@@ -152,11 +161,12 @@ def main():
     p.add_argument('--dy',type=float,nargs='+',default=[0.])
     p.add_argument('--reserve',type=float,nargs='+',default=[None])
     p.add_argument('--phase',type=float,nargs='+',default=[0.])
+    p.add_argument('--floor-tau',type=float,nargs='+',default=[None])
     p.add_argument('--off',action='store_true')
     p.add_argument('--save',action='store_true')
     p.add_argument('--threads',type=int,default=1)
     a=p.parse_args()
-    jobs=list(product(a.models,a.slope,a.mass,a.dy,a.reserve,a.phase,[a.off]))
+    jobs=list(product(a.models,a.slope,a.mass,a.dy,a.reserve,a.phase,[a.off],a.floor_tau))
     assert jobs and min(a.phase)>=0. and max(a.phase)<1. and (not a.save or len(jobs)==1)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     meta=dict(cases=jobs,sha256=[hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in a.models],version=mj.__version__)

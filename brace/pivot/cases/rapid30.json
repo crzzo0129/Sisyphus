@@ -1,0 +1,23 @@
+{
+  "source": "brisk30",
+  "reference_sha256": {
+    "t": "ae9136c5a5a857f597a6a2a042698a0ce60443432aa4b60239b6826e3c69656f",
+    "qpos": "b7d485ddbd913621a1b4ea7fc27a732767511680633be3e28b685af005e7fc7c",
+    "qvel": "413f376dc45492b1b359471da238f131ae9ecb3a90c8e6c3fc0c4e337a48f45d",
+    "ctrl": "408130143e3ac72027a562ac946a1e5d4accb5ba3e52fc26aeb25e6356c70cb1"
+  },
+  "timing": [
+    {
+      "stage": 3,
+      "speed": 1.5,
+      "shape": "constant",
+      "begin": 0.42
+    },
+    {
+      "stage": 4,
+      "speed": 1.25,
+      "shape": "ends",
+      "begin": 0.8
+    }
+  ]
+}

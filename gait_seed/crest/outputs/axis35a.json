@@ -1,0 +1,50 @@
+{
+  "source": "crest35a",
+  "qhash": "db507723a83155841ed881b3da023c05c30fd3f44ba93d27144a44f69574d4e3",
+  "count_loaded": 2,
+  "frames": 2,
+  "peak_N": 133.9464353324449,
+  "region_note": "Evaluated finite straight and plateau end contacts within 0.95 m of the base-x crossing.",
+  "contacts": [
+    {
+      "index": 22143,
+      "time_s": 44.286,
+      "surface": "straight",
+      "foot": "left_foot",
+      "angle_deg": 2.0687945423769527,
+      "offset_um": -0.44922021848919247,
+      "foot_xyz_mm": [
+        -89.99956593760714,
+        5.792749134697461,
+        -7.98756360314974
+      ],
+      "depth_um": 24.887938988770408,
+      "normal_N": 61.94713198820391,
+      "force_world_on_foot_N": [
+        47.22142528899241,
+        15.060752620607218,
+        64.44620593930178
+      ]
+    },
+    {
+      "index": 22144,
+      "time_s": 44.288000000000004,
+      "surface": "straight",
+      "foot": "left_foot",
+      "angle_deg": 2.2467544096051686,
+      "offset_um": -0.39014324191243605,
+      "foot_xyz_mm": [
+        -89.99962199262045,
+        5.29948460092671,
+        -7.990055363670095
+      ],
+      "depth_um": 19.90363598068313,
+      "normal_N": 133.9464353324449,
+      "force_world_on_foot_N": [
+        101.33853216238609,
+        36.34615958977488,
+        138.97462526272827
+      ]
+    }
+  ]
+}

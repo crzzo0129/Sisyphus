@@ -1,0 +1,84 @@
+{
+  "source": "sprint19b",
+  "qhash": "48bc3ae092328985a9f03b350d024bff59ee8de9e4b8315bd723e55e7e09df01",
+  "physical_checks": {
+    "no_external_support": true,
+    "actual_replay": true,
+    "intended_duration": true,
+    "upper_plane_and_deck": true,
+    "crown_and_level_contact": true,
+    "sphere_ground": true,
+    "sole_support": false,
+    "correct_normals": true,
+    "only_planned_contacts": true,
+    "no_stationary_roll": true,
+    "stance": true,
+    "no_rollback": true,
+    "joint_margin": true,
+    "no_saturation": true,
+    "continuous_loading": true,
+    "before_after_palm_handoffs": true,
+    "actual_chest_support": true,
+    "measured_forces": true,
+    "mechanical_audit": true
+  },
+  "handoffs_before_chest": {
+    "events": 42,
+    "dual_load": 42,
+    "median_overlap_ms": 123.0
+  },
+  "handoffs_after_chest": {
+    "events": 51,
+    "dual_load": 51,
+    "median_overlap_ms": 92.0
+  },
+  "handoffs_gravity_loaded": {
+    "events": 122,
+    "dual_load": 122,
+    "median_overlap_ms": 104.00000000000001
+  },
+  "handoffs_whole": {
+    "events": 160,
+    "dual_load": 128,
+    "median_overlap_ms": 98.0
+  },
+  "first_full_release_s": 67.248,
+  "release_speed_m_s": 0.1771811234706728,
+  "center_progress_after_release_m": 0.287012423568461,
+  "final_speed_mm_s": 0.03744537789539049,
+  "first_stable_below_5mm_s": 73.038,
+  "stable_below_5mm_s_duration": 7.942000000000012,
+  "first_rest_energy_J": 0.6597843752510774,
+  "residual_kinetic_J": 9.460646371185164e-07,
+  "coast_surface_work_J": -0.6587129512403959,
+  "coast_hands_work_J": 0.0,
+  "coast_extra_work_J": 0.0,
+  "max_abs_grade_in_coast": 1.7763568394002505e-15,
+  "final_feet_box_gap_to_deck_m": [
+    0.49624488793516325,
+    0.4379564845427881
+  ],
+  "final_pelvis_height_m": 0.7519265881683709,
+  "final_knee_rad": [
+    0.7034307635488364,
+    0.7222362044709012
+  ],
+  "final_torso_pitch_deg": 5.543619163231699,
+  "hands": [
+    {
+      "side": "left",
+      "nearest_gap_to_ball_m": 0.550354245645013,
+      "wrist_below_shoulder_m": 0.4453698771465531,
+      "wrist_forward_of_shoulder_m": 0.0714783220139879,
+      "wrist_below_elbow_m": 0.2655706849311165
+    },
+    {
+      "side": "right",
+      "nearest_gap_to_ball_m": 0.5525322593667759,
+      "wrist_below_shoulder_m": 0.4454617520113419,
+      "wrist_forward_of_shoulder_m": 0.07138952800638927,
+      "wrist_below_elbow_m": 0.26582796056690666
+    }
+  ],
+  "tracked_stop_energy_residual_J": -4.5347829445541166e-05
+}
