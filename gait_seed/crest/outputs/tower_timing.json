@@ -1,0 +1,546 @@
+{
+  "rows": [
+    {
+      "name": "tower19a",
+      "qhash": "c838829af40f8718a18ae30846e96eb1af5205127616f524fedb762724977b72",
+      "validated": false,
+      "angle_deg": 19.0,
+      "straight_length_m": 2.3760000000000003,
+      "ball_center": {
+        "frames": 7926,
+        "total_s": 15.852,
+        "bouts": 1,
+        "first_s": 17.192,
+        "end_s": 33.044000000000004,
+        "longest_s": 15.852,
+        "longest_interval_s": [
+          17.192,
+          33.044000000000004
+        ]
+      },
+      "ball_only_criterion": {
+        "frames": 6208,
+        "total_s": 12.416,
+        "bouts": 67,
+        "first_s": 19.182000000000002,
+        "end_s": 32.506,
+        "longest_s": 11.988,
+        "longest_interval_s": [
+          20.482,
+          32.47
+        ],
+        "min_sole_pair_N": 62.78935391596818,
+        "min_upper_N": 45.598635487773805,
+        "max_foot_pair_N": 793.0525314453794,
+        "mean_chest_N": 58.900202067795895,
+        "chest_share": 0.5629855448329117,
+        "chest_over_10_N_s": 12.416,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          17.08508301575148,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          17.08508301575148,
+          18.6851090293823,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          11.018054288593163,
+          10.955217015545742,
+          0.23932768422368764
+        ]
+      },
+      "sole_only_criterion": {
+        "frames": 6258,
+        "total_s": 12.516,
+        "bouts": 114,
+        "first_s": 27.95,
+        "end_s": 42.428000000000004,
+        "longest_s": 2.5220000000000002,
+        "longest_interval_s": [
+          33.968,
+          36.49
+        ],
+        "min_sole_pair_N": 76.91711680389156,
+        "min_upper_N": 0.0,
+        "max_foot_pair_N": 781.3249079599559,
+        "mean_chest_N": 32.76408764028152,
+        "chest_share": 0.36344892572556703,
+        "chest_over_10_N_s": 7.184,
+        "ball_grade_min_max_deg": [
+          13.004130859089287,
+          19.088301508135338
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          10.74083696666583,
+          10.785909383533445,
+          0.24549072039896766
+        ]
+      },
+      "simultaneous": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ],
+        "min_sole_pair_N": 189.2948243987795,
+        "min_upper_N": 52.29723101205748,
+        "max_foot_pair_N": 528.7649162207729,
+        "mean_chest_N": 57.47032970485104,
+        "chest_share": 0.5491919424997492,
+        "chest_over_10_N_s": 3.7960000000000003,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          9.076947872516769,
+          9.743682156389637,
+          0.2483332859558133
+        ]
+      },
+      "simultaneous_and_chest": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ],
+        "min_sole_pair_N": 189.2948243987795,
+        "min_upper_N": 52.29723101205748,
+        "max_foot_pair_N": 528.7649162207729,
+        "mean_chest_N": 57.47032970485104,
+        "chest_share": 0.5491919424997492,
+        "chest_over_10_N_s": 3.7960000000000003,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          9.076947872516769,
+          9.743682156389637,
+          0.2483332859558133
+        ]
+      }
+    },
+    {
+      "name": "tower19b",
+      "qhash": "b30886156d91bb7bc946c8e4433a79661bbe081f892949c223e4586e534c2bfd",
+      "validated": true,
+      "angle_deg": 19.0,
+      "straight_length_m": 2.3760000000000003,
+      "ball_center": {
+        "frames": 7926,
+        "total_s": 15.852,
+        "bouts": 1,
+        "first_s": 17.192,
+        "end_s": 33.044000000000004,
+        "longest_s": 15.852,
+        "longest_interval_s": [
+          17.192,
+          33.044000000000004
+        ]
+      },
+      "ball_only_criterion": {
+        "frames": 6208,
+        "total_s": 12.416,
+        "bouts": 67,
+        "first_s": 19.182000000000002,
+        "end_s": 32.506,
+        "longest_s": 11.988,
+        "longest_interval_s": [
+          20.482,
+          32.47
+        ],
+        "min_sole_pair_N": 62.78935391596818,
+        "min_upper_N": 45.598635487773805,
+        "max_foot_pair_N": 793.0525314453794,
+        "mean_chest_N": 58.900202067795895,
+        "chest_share": 0.5629855448329117,
+        "chest_over_10_N_s": 12.416,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          17.08508301575148,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          17.08508301575148,
+          18.6851090293823,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          11.018054288593163,
+          10.955217015545742,
+          0.23932768422368764
+        ]
+      },
+      "sole_only_criterion": {
+        "frames": 6250,
+        "total_s": 12.5,
+        "bouts": 117,
+        "first_s": 27.95,
+        "end_s": 42.428000000000004,
+        "longest_s": 2.5260000000000002,
+        "longest_interval_s": [
+          33.968,
+          36.494
+        ],
+        "min_sole_pair_N": 50.479574716104835,
+        "min_upper_N": 13.182784422891261,
+        "max_foot_pair_N": 815.2787108726611,
+        "mean_chest_N": 32.79562119667257,
+        "chest_share": 0.36328751024783124,
+        "chest_over_10_N_s": 7.174,
+        "ball_grade_min_max_deg": [
+          13.004049551955669,
+          19.088301508135338
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          10.852545068152924,
+          10.861572868629986,
+          0.24613208587275687
+        ]
+      },
+      "simultaneous": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ],
+        "min_sole_pair_N": 189.2948243987795,
+        "min_upper_N": 52.29723101205748,
+        "max_foot_pair_N": 528.7649162207729,
+        "mean_chest_N": 57.47032970485104,
+        "chest_share": 0.5491919424997492,
+        "chest_over_10_N_s": 3.7960000000000003,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          9.076947872516769,
+          9.743682156389637,
+          0.2483332859558133
+        ]
+      },
+      "simultaneous_and_chest": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ],
+        "min_sole_pair_N": 189.2948243987795,
+        "min_upper_N": 52.29723101205748,
+        "max_foot_pair_N": 528.7649162207729,
+        "mean_chest_N": 57.47032970485104,
+        "chest_share": 0.5491919424997492,
+        "chest_over_10_N_s": 3.7960000000000003,
+        "ball_grade_min_max_deg": [
+          19.00000000039291,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.0000000003929,
+          19.000000000392916
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.0000000003929,
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "contact_weighted_slip_mm_s": [
+          9.076947872516769,
+          9.743682156389637,
+          0.2483332859558133
+        ]
+      }
+    },
+    {
+      "name": "tower19x",
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "validated": true,
+      "angle_deg": 19.0,
+      "straight_length_m": 4.15136,
+      "ball_center": {
+        "frames": 14008,
+        "total_s": 28.016000000000002,
+        "bouts": 1,
+        "first_s": 17.192,
+        "end_s": 45.208,
+        "longest_s": 28.016000000000002,
+        "longest_interval_s": [
+          17.192,
+          45.208
+        ]
+      },
+      "ball_only_criterion": {
+        "frames": 12287,
+        "total_s": 24.574,
+        "bouts": 67,
+        "first_s": 19.182000000000002,
+        "end_s": 44.654,
+        "longest_s": 24.148,
+        "longest_interval_s": [
+          20.482,
+          44.63
+        ],
+        "min_sole_pair_N": 62.789353920998835,
+        "min_upper_N": 45.59863548736746,
+        "max_foot_pair_N": 793.0525314453761,
+        "mean_chest_N": 58.31211503212525,
+        "chest_share": 0.557409633280986,
+        "chest_over_10_N_s": 24.574,
+        "ball_grade_min_max_deg": [
+          19.000000000392912,
+          19.000000000392916
+        ],
+        "sole_grade_min_max_deg": [
+          17.085083015751483,
+          19.00000000039292
+        ],
+        "foot_pair_weighted_grade_deg": [
+          17.085083015751483,
+          18.840901510278492,
+          19.00000000039292
+        ],
+        "contact_weighted_slip_mm_s": [
+          11.08588913976192,
+          11.000071296165537,
+          0.24069156602967698
+        ]
+      },
+      "sole_only_criterion": {
+        "frames": 12366,
+        "total_s": 24.732,
+        "bouts": 117,
+        "first_s": 27.95,
+        "end_s": 54.588,
+        "longest_s": 16.144000000000002,
+        "longest_interval_s": [
+          36.252,
+          52.396
+        ],
+        "min_sole_pair_N": 40.27227023007908,
+        "min_upper_N": 16.44526000520012,
+        "max_foot_pair_N": 730.8718038871455,
+        "mean_chest_N": 44.93496140393497,
+        "chest_share": 0.4616080427873809,
+        "chest_over_10_N_s": 19.328,
+        "ball_grade_min_max_deg": [
+          13.004136862998969,
+          19.088705454940367
+        ],
+        "sole_grade_min_max_deg": [
+          19.000000000392905,
+          19.00000000039292
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.000000000392905,
+          19.000000000392912,
+          19.00000000039292
+        ],
+        "contact_weighted_slip_mm_s": [
+          11.025877534536486,
+          11.519604778343385,
+          0.2442905983550296
+        ]
+      },
+      "simultaneous": {
+        "frames": 7938,
+        "total_s": 15.876,
+        "bouts": 64,
+        "first_s": 27.95,
+        "end_s": 44.654,
+        "longest_s": 8.378,
+        "longest_interval_s": [
+          36.252,
+          44.63
+        ],
+        "min_sole_pair_N": 113.82186963368562,
+        "min_upper_N": 50.69673938805285,
+        "max_foot_pair_N": 623.8146769989542,
+        "mean_chest_N": 57.66930265194058,
+        "chest_share": 0.5516094735241445,
+        "chest_over_10_N_s": 15.876,
+        "ball_grade_min_max_deg": [
+          19.000000000392912,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.000000000392905,
+          19.00000000039292
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.000000000392905,
+          19.00000000039291,
+          19.00000000039292
+        ],
+        "contact_weighted_slip_mm_s": [
+          10.385003932290477,
+          10.480429850946871,
+          0.24417730434040896
+        ]
+      },
+      "simultaneous_and_chest": {
+        "frames": 7938,
+        "total_s": 15.876,
+        "bouts": 64,
+        "first_s": 27.95,
+        "end_s": 44.654,
+        "longest_s": 8.378,
+        "longest_interval_s": [
+          36.252,
+          44.63
+        ],
+        "min_sole_pair_N": 113.82186963368562,
+        "min_upper_N": 50.69673938805285,
+        "max_foot_pair_N": 623.8146769989542,
+        "mean_chest_N": 57.66930265194058,
+        "chest_share": 0.5516094735241445,
+        "chest_over_10_N_s": 15.876,
+        "ball_grade_min_max_deg": [
+          19.000000000392912,
+          19.000000000392912
+        ],
+        "sole_grade_min_max_deg": [
+          19.000000000392905,
+          19.00000000039292
+        ],
+        "foot_pair_weighted_grade_deg": [
+          19.000000000392905,
+          19.00000000039291,
+          19.00000000039292
+        ],
+        "contact_weighted_slip_mm_s": [
+          10.385003932290477,
+          10.480429850946871,
+          0.24417730434040896
+        ]
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "first": "tower19a",
+      "second": "tower19b",
+      "same_xml": true,
+      "prefix": {
+        "ctrl": {
+          "shared": 18012,
+          "first_difference_s": 36.024,
+          "prefix_hash": "ccc1522f246244800a64e211713885bd310949f0e7f10093e751ed8c10f68a5f"
+        },
+        "qpos": {
+          "shared": 18013,
+          "first_difference_s": 36.026,
+          "prefix_hash": "fbeecfc812a0ed8c464aab0b0b3e8a74002008028753c0a695564d02c0657959"
+        },
+        "qvel": {
+          "shared": 18013,
+          "first_difference_s": 36.026,
+          "prefix_hash": "bcd3fdbaf15199adbb54e34bd317373c3595e6081207d02e1db68cfae46c9db8"
+        },
+        "pad_delta": {
+          "shared": 18012,
+          "first_difference_s": 36.024,
+          "prefix_hash": "84f982701155edb05218962819afb04d568589ad79770a225aaca795a203e0e2"
+        },
+        "chest_N": {
+          "shared": 18016,
+          "first_difference_s": 36.032000000000004,
+          "prefix_hash": "52edcff3d0c1274d864f8cb337103f00a2f8dbe2bc6b8e946772d7c9e14d166a"
+        },
+        "pad_N": {
+          "shared": 18012,
+          "first_difference_s": 36.024,
+          "prefix_hash": "1e176cb1315ead40bd08d32fcb290e603b8f3ed88811a49b5b078d730012c81c"
+        },
+        "sole_metrics": {
+          "shared": 18012,
+          "first_difference_s": 36.024,
+          "prefix_hash": "9a6ed6b520b7d71946c333717172f001067ba5e5c55d09ec94210a303e69ba27"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Ball center counts the high straight by station of the surface projection alone.",
+    "Ball and foot criteria additionally require contact with the named straight and with no other ground geometry on each loaded body.",
+    "If a second geometry is present but carries zero load the same body still fails that conservative test.",
+    "The average grade under each qualifying loaded body must additionally match the nominal high straight within 1e-5 degrees.",
+    "A foot is loaded above 1e-8 N. Combined normal loads must exceed 10 N for a counted body or foot pair. Single stance is permitted.",
+    "Grade for each body is weighted by measured surface normal load. The foot range ignores individual feet under 5 N. The pair includes every load.",
+    "Contact-weighted slip is ordered left foot, right foot, sphere. Intervals are half-open."
+  ]
+}

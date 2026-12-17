@@ -1,0 +1,72 @@
+{
+  "notes": [
+    "Vectors use the tangent, lateral and normal axes of the upper straight.",
+    "All component means include the complete specified half-open interval.",
+    "The simple ratio assumes a central push parallel to the incline, no acceleration or drag, and the same grade at the feet.",
+    "The measured ratio is a ratio of mean force components, not a bound on instantaneous friction.",
+    "Tile count is the reciprocal sum of squared fractions of that palm normal load on its nine tiles. Threshold 15 N per palm. It is not an area measurement.",
+    "Both coverage fractions count loaded palm frames, not force. At least three tiles must each carry at least 10 percent of the load. Broad requires a minor-axis pressure spread of at least 6 mm. Strict requires minor/major spreads of at least 8/10 mm.",
+    "Comparisons across payloads and different control recipes are descriptive."
+  ],
+  "rows": [
+    {
+      "name": "tower19x",
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "interval_s": [
+        38.78,
+        44.1
+      ],
+      "n": 2660,
+      "ball_mass_kg": 30.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 19.0,
+      "loaded_sole_grade_deg": [
+        19.000000000392905,
+        19.00000000039292
+      ],
+      "gravity_demand_N": 95.81470785833103,
+      "mean_hand_drive_N": 47.864318356737364,
+      "mean_chest_drive_N": 51.71864127056058,
+      "mean_ball_ground_drive_N": -3.764880615417239,
+      "mean_drive_N": 99.58295962729794,
+      "mean_direct_N": 101.51007955280242,
+      "mean_moment_over_R_N": -1.9271199255044795,
+      "mean_robot_on_sphere_slope_N": [
+        101.51007955280232,
+        -0.0035173394045153353,
+        0.03986757975209343
+      ],
+      "mean_foot_reaction_slope_N": [
+        207.99895246225074,
+        -0.011007963498603654,
+        309.3359560813136
+      ],
+      "rate_of_sphere_rolling_momentum_N": 0.0033711535496604213,
+      "rate_of_robot_linear_momentum_N": [
+        0.00020956460560809997,
+        -0.006806036876854424,
+        -0.0009431207017831818
+      ],
+      "mean_robot_force_closure_error_N": [
+        0.002937331738440755,
+        -0.0006845872172338945,
+        0.04002782981900224
+      ],
+      "mean_ball_rolling_error_N": 1.4210854715202004e-14,
+      "max_force_reciprocity_error_N": 5.684341886080802e-14,
+      "simple_central_force_ratio": 0.6541498862846922,
+      "measured_uphill_over_normal": 0.6724047055414892,
+      "mean_speed_m_s": 0.1460475799018145,
+      "pressure_tile_support_p05_p50_p95": [
+        4.11814827020452,
+        7.749842112695907,
+        8.913006737680618
+      ],
+      "single_tile_above_80pct_fraction": 0.00033046926635822867,
+      "loaded_palm_frames": 3026,
+      "broad_palm_fraction": 0.9993390614672836,
+      "strict_palm_fraction": 0.9993390614672836,
+      "peak_foot_sum_N": 621.4139595098707
+    }
+  ]
+}

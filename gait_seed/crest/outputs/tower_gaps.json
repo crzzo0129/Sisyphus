@@ -1,0 +1,74 @@
+{
+  "notes": [
+    "The support criterion is 10 N on both feet together and 10 N on palms and chest together whenever the ball grade is at least 5 degrees.",
+    "Positive gap means geometric separation. Negative gap means penetration under compliant contact.",
+    "The cylinder gap uses the lateral face. Coordinate checks exclude its end caps. Separating-axis bounds verify the other ground boxes are farther away."
+  ],
+  "rows": [
+    {
+      "name": "tower19a",
+      "qhash": "c838829af40f8718a18ae30846e96eb1af5205127616f524fedb762724977b72",
+      "lost_hand_and_chest_frames": 1,
+      "lost_foot_frames": 0,
+      "events": [
+        {
+          "body": "upper",
+          "index": 18378,
+          "frame": {
+            "time_s": 36.756,
+            "upper_support_N": 0.0,
+            "both_feet_N": 300.5486606954009,
+            "grade_deg": 16.67335872817258,
+            "nearest_geom": "left_pad_0",
+            "min_upper_gap_um": 15.64857306213252,
+            "palm_gaps_um": [
+              15.64857306213252,
+              3061.9013954932275
+            ],
+            "chest_gap_um": 23505.595900249697,
+            "geometric_contact_count": 0
+          },
+          "previous": {
+            "time_s": 36.754,
+            "upper_support_N": 44.35673849674897,
+            "both_feet_N": 304.22675397937735,
+            "grade_deg": 16.6747499773735,
+            "nearest_geom": "left_pad_2",
+            "min_upper_gap_um": -5.1058644545687315,
+            "palm_gaps_um": [
+              -5.1058644545687315,
+              4016.745697118518
+            ],
+            "chest_gap_um": 23480.366750163183,
+            "geometric_contact_count": 4
+          },
+          "following": {
+            "time_s": 36.758,
+            "upper_support_N": 43.97034335214823,
+            "both_feet_N": 294.63008930763124,
+            "grade_deg": 16.67200135231772,
+            "nearest_geom": "left_pad_0",
+            "min_upper_gap_um": -97.2457398732418,
+            "palm_gaps_um": [
+              -97.2457398732418,
+              2091.9814818471937
+            ],
+            "chest_gap_um": 23489.238840229908,
+            "geometric_contact_count": 6
+          }
+        }
+      ],
+      "min_foot_N": 62.78935391596818,
+      "min_upper_while_loaded_N": 0.0
+    },
+    {
+      "name": "tower19b",
+      "qhash": "b30886156d91bb7bc946c8e4433a79661bbe081f892949c223e4586e534c2bfd",
+      "lost_hand_and_chest_frames": 0,
+      "lost_foot_frames": 0,
+      "events": [],
+      "min_foot_N": 50.479574716104835,
+      "min_upper_while_loaded_N": 11.38041883076968
+    }
+  ]
+}

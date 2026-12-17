@@ -1,0 +1,67 @@
+{
+  "qhash": "b30886156d91bb7bc946c8e4433a79661bbe081f892949c223e4586e534c2bfd",
+  "model_ablation": {
+    "equal_to_headed": {
+      "body_ipos": true,
+      "body_iquat": true,
+      "body_inertia": true,
+      "body_mass": true,
+      "jnt_actfrcrange": true,
+      "jnt_range": true,
+      "actuator_gainprm": true,
+      "actuator_ctrlrange": true,
+      "dof_damping": true,
+      "dof_armature": true,
+      "dof_frictionloss": true
+    },
+    "headless_torso_geoms": [
+      "shell_torso_link",
+      "shell_logo_link",
+      "chest_pad"
+    ],
+    "headed_torso_geoms": [
+      "shell_torso_link",
+      "shell_logo_link",
+      "shell_head_link"
+    ],
+    "robot_mass_kg": 33.341142000000005,
+    "torso_mass_kg": 7.818,
+    "torso_principal_inertia_kg_m2": [
+      0.121847,
+      0.109825,
+      0.0273735
+    ],
+    "torso_body_frame_com_m": [
+      0.00203158,
+      0.000339683,
+      0.184568
+    ]
+  },
+  "open_loop": {
+    "ctrl_substeps": {
+      "first_base_error_1cm_s": null,
+      "first_base_error_5cm_s": null,
+      "first_base_error_20cm_s": null,
+      "peak_qpos_difference": 0.0,
+      "peak_qvel_difference": 0.0,
+      "states_compared": 45050
+    },
+    "ctrl_first": {
+      "first_base_error_1cm_s": 1.986,
+      "first_base_error_5cm_s": 2.372,
+      "first_base_error_20cm_s": 2.868,
+      "peak_qpos_difference": 0.21974444962664064,
+      "peak_qvel_difference": 8.485839388085875,
+      "states_compared": 1435
+    },
+    "ctrl_mean": {
+      "first_base_error_1cm_s": 2.02,
+      "first_base_error_5cm_s": 2.516,
+      "first_base_error_20cm_s": 2.974,
+      "peak_qpos_difference": 0.20160321802974454,
+      "peak_qvel_difference": 4.785949734121309,
+      "states_compared": 1488
+    }
+  },
+  "description": "No feedback and no state restoration. Replay from the exact initial state. Terminate when pelvis position error exceeds 20 cm. This tests command compression, not whether a closed-loop 50 Hz policy could learn the task."
+}

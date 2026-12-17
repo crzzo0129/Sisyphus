@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "name": "tower19a",
+      "qhash": "c838829af40f8718a18ae30846e96eb1af5205127616f524fedb762724977b72",
+      "passed_validation": false,
+      "ball_segment": {
+        "frames": 7926,
+        "total_s": 15.852,
+        "bouts": 1,
+        "first_s": 17.192,
+        "end_s": 33.044000000000004,
+        "longest_s": 15.852,
+        "longest_interval_s": [
+          17.192,
+          33.044000000000004
+        ]
+      },
+      "simultaneous": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ]
+      },
+      "simultaneous_and_chest": {
+        "frames": 1898,
+        "total_s": 3.7960000000000003,
+        "bouts": 53,
+        "first_s": 27.95,
+        "end_s": 32.506,
+        "longest_s": 0.192,
+        "longest_interval_s": [
+          32.262,
+          32.454
+        ]
+      },
+      "straight_limits_m": [
+        5.35,
+        7.726
+      ],
+      "frames": 45050,
+      "witness": {
+        "first_frame": 16131,
+        "end_exclusive": 16227,
+        "period_s": [
+          32.262,
+          32.454
+        ],
+        "frames": 96,
+        "duration_s": 0.192,
+        "actual_grade_min_max_deg": [
+          19.000000000392905,
+          19.000000000392916
+        ],
+        "loaded_sole_samples": 162,
+        "chest_N_min_mean_max": [
+          35.39454700050683,
+          49.067567993267254,
+          80.54931995220075
+        ],
+        "foot_pair_N_min_mean_max": [
+          256.03814493501415,
+          332.27490751945317,
+          448.40396207412243
+        ],
+        "ball_ground_min_N": 258.67249808184835,
+        "chest_share": 0.42797203773009934,
+        "mean_world_torso_pitch_deg": 40.576145699234026,
+        "sole_force_ratio_p50_p95_max": [
+          0.7562491200404063,
+          0.8498522089888373,
+          0.8499999999999998
+        ],
+        "slip_foot_mm_s": 11.873873416889191,
+        "slip_ball_mm_s": 0.15773111918938282,
+        "slip_chest_mm_s": 235.25442730835445,
+        "slip_palm_mm_s": 11.374093273978177,
+        "ball_progress_m": 0.02665985464872378,
+        "center_projection_station_m": [
+          7.614639659743773,
+          7.641299514392497
+        ],
+        "cumulative_positive_joint_work_J": 15.319600984928428,
+        "alternation": {
+          "strong_support_bouts": [],
+          "alternating": [],
+          "transfers": 0,
+          "alternate_step_mm": [],
+          "same_foot_stride_mm": []
+        },
+        "force": null
+      },
+      "multiple_transfers": false
+    }
+  ],
+  "notes": [
+    "The longest unbroken same-plane chest interval is selected by the same geometric and load gates as grade_windows.py.",
+    "Every sample contains chest load above 10 N, normal load above 10 N at the ball and above 10 N on the two feet combined.",
+    "A loaded foot carries more than 1e-8 N. Any adjacent ground geometry in contact disqualifies a loaded body, even when that geometry is unloaded.",
+    "Dominance requires at least 75 percent of the foot-pair normal load on one foot continuously for 100 ms. Repeated same-side bouts do not add an exchange.",
+    "The multiple-transfer flag requires three or more exchanges and positive same-foot strides. It does not replace the independent 23 checks.",
+    "Station under each foot is the median projected geometric box center during its dominant bout. Surface shear divided by normal load counts each foot above 10 N.",
+    "Work uses positive actuator torque times instantaneous joint speed, with a left-endpoint 2 ms sum. It omits electrical losses and recovery.",
+    "Interval endpoints are half open. Every force comes from the independent physics replay."
+  ]
+}
