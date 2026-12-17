@@ -1,0 +1,364 @@
+[
+  {
+    "key": "mu08500_at00000",
+    "mu": 0.85,
+    "start_s": 0.0,
+    "frames": 51130,
+    "duration_s": 102.25999999999999,
+    "reason": "complete",
+    "complete": true,
+    "first": null,
+    "events": {},
+    "pre_fault": {
+      "foot_min_N": 40.27227023007908,
+      "foot_peak_N": 834.3148300936705,
+      "ball_min_N": 241.0579333437765,
+      "tangential_over_normal": 0.4980619599008987,
+      "near_cone_load_fraction": 0.21463998859746786,
+      "slip_mm_s": 10.386421895465096,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": {
+      "foot_min_N": 113.82186963368562,
+      "foot_peak_N": 623.8146769989542,
+      "ball_min_N": 257.2316797822778,
+      "tangential_over_normal": 0.728220252988771,
+      "near_cone_load_fraction": 0.3339100679653114,
+      "slip_mm_s": 11.107374739099619,
+      "unplanned_floor_N": 0.0
+    },
+    "all": {
+      "foot_min_N": 40.27227023007908,
+      "foot_peak_N": 834.3148300936705,
+      "ball_min_N": 241.0579333437765,
+      "tangential_over_normal": 0.4980619599008987,
+      "near_cone_load_fraction": 0.21463998859746786,
+      "slip_mm_s": 10.386421895465096,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 14.640618746121683,
+    "hash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0"
+  },
+  {
+    "key": "mu07500_at00000",
+    "mu": 0.75,
+    "start_s": 0.0,
+    "frames": 15985,
+    "duration_s": 31.97,
+    "reason": "other_contact",
+    "complete": false,
+    "first": "feet",
+    "events": {
+      "knee": [
+        30.488,
+        null,
+        19.0
+      ],
+      "contact": [
+        31.968,
+        null,
+        19.0
+      ],
+      "feet": [
+        17.990000000000002,
+        null,
+        19.0
+      ]
+    },
+    "pre_fault": {
+      "foot_min_N": 40.10036383176753,
+      "foot_peak_N": 972.4456349659017,
+      "ball_min_N": 247.53685666996557,
+      "tangential_over_normal": 0.5649844382239108,
+      "near_cone_load_fraction": 0.30871960033005236,
+      "slip_mm_s": 17.853269238354553,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": null,
+    "all": {
+      "foot_min_N": 0.0,
+      "foot_peak_N": 1157.4809713980937,
+      "ball_min_N": 242.8328327483774,
+      "tangential_over_normal": 0.6251050314134371,
+      "near_cone_load_fraction": 0.4768528512194566,
+      "slip_mm_s": 30.423129871918277,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 5.986129111144408,
+    "hash": "ab45adce89f51e1c29d8545c2bc9712a34c72d3b5deb61bdb490f36f308c4872",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0"
+  },
+  {
+    "key": "mu06000_at00000",
+    "mu": 0.6,
+    "start_s": 0.0,
+    "frames": 2942,
+    "duration_s": 5.884,
+    "reason": "other_contact",
+    "complete": false,
+    "first": "saturated",
+    "events": {
+      "saturated": [
+        1.23,
+        "right_hip_pitch_joint",
+        12.0
+      ],
+      "contact": [
+        5.882000000000001,
+        null,
+        12.532631213537881
+      ],
+      "weak": [
+        1.466,
+        null,
+        12.0
+      ],
+      "feet": [
+        1.256,
+        null,
+        12.0
+      ]
+    },
+    "pre_fault": {
+      "foot_min_N": 56.15949673930026,
+      "foot_peak_N": 663.4737078096301,
+      "ball_min_N": 273.34950131504576,
+      "tangential_over_normal": 0.47215241815649495,
+      "near_cone_load_fraction": 0.2925742992430708,
+      "slip_mm_s": 15.460023390148903,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": null,
+    "all": {
+      "foot_min_N": 0.0,
+      "foot_peak_N": 1046.5557587617784,
+      "ball_min_N": 258.8358665891038,
+      "tangential_over_normal": 0.5068216303583394,
+      "near_cone_load_fraction": 0.4803566434960272,
+      "slip_mm_s": 50.82409148095288,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 1.282337581756092,
+    "hash": "4a7c34a41ca52f03ecaaa5885b36983bef12158baf64d233039d10c47ca5a364",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0"
+  },
+  {
+    "key": "mu08400_at36252",
+    "mu": 0.84,
+    "start_s": 36.252,
+    "frames": 22500,
+    "duration_s": 45.0,
+    "reason": "complete",
+    "complete": false,
+    "first": null,
+    "events": {},
+    "pre_fault": {
+      "foot_min_N": 40.5690349200316,
+      "foot_peak_N": 621.2171435994275,
+      "ball_min_N": 257.48780923312563,
+      "tangential_over_normal": 0.7283147262523856,
+      "near_cone_load_fraction": 0.3521322992587832,
+      "slip_mm_s": 11.891997627511136,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": {
+      "foot_min_N": 40.5690349200316,
+      "foot_peak_N": 621.2171435994275,
+      "ball_min_N": 257.48780923312563,
+      "tangential_over_normal": 0.7283417068584387,
+      "near_cone_load_fraction": 0.3516700447981296,
+      "slip_mm_s": 11.879613786838906,
+      "unplanned_floor_N": 0.0
+    },
+    "all": {
+      "foot_min_N": 40.5690349200316,
+      "foot_peak_N": 834.3148300936705,
+      "ball_min_N": 246.95614010876088,
+      "tangential_over_normal": 0.6593192681775119,
+      "near_cone_load_fraction": 0.2903713828262436,
+      "slip_mm_s": 11.91205972692538,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 7.981207192183045,
+    "hash": "8bf408fbbfd2477d8e214294776d494a0980b58b5e06f4107f2fad9e2cabb36c",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0",
+    "prefix_steps": 18126,
+    "prefix_q_sha256": "2b4fac7367a5310039dc710a8294a7623b01444fb35a000ba393a23e7b92e72f"
+  },
+  {
+    "key": "mu07500_at36252",
+    "mu": 0.75,
+    "start_s": 36.252,
+    "frames": 21785,
+    "duration_s": 43.57,
+    "reason": "other_contact",
+    "complete": false,
+    "first": "feet",
+    "events": {
+      "joint": [
+        43.548,
+        "left_ankle_roll_joint",
+        19.0
+      ],
+      "knee": [
+        42.936,
+        null,
+        19.0
+      ],
+      "contact": [
+        43.568,
+        null,
+        19.0
+      ],
+      "weak": [
+        43.534,
+        null,
+        19.0
+      ],
+      "feet": [
+        36.616,
+        null,
+        19.0
+      ]
+    },
+    "pre_fault": {
+      "foot_min_N": 42.58345330444222,
+      "foot_peak_N": 981.9518306804064,
+      "ball_min_N": 256.3910246451629,
+      "tangential_over_normal": 0.713734951284479,
+      "near_cone_load_fraction": 0.7398939258637794,
+      "slip_mm_s": 44.463639936549356,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": {
+      "foot_min_N": 42.58345330444222,
+      "foot_peak_N": 981.9518306804064,
+      "ball_min_N": 256.3910246451629,
+      "tangential_over_normal": 0.713734951284479,
+      "near_cone_load_fraction": 0.7398939258637794,
+      "slip_mm_s": 44.463639936549356,
+      "unplanned_floor_N": 0.0
+    },
+    "all": {
+      "foot_min_N": 0.0,
+      "foot_peak_N": 1116.1199112368756,
+      "ball_min_N": 237.48260824157882,
+      "tangential_over_normal": 0.6547106317145376,
+      "near_cone_load_fraction": 0.34766196162815755,
+      "slip_mm_s": 18.250840024678048,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 7.691241293244405,
+    "hash": "7792451a4fc4083e71690181484e3e7710ee71c4c77c0e7acd244a7ea8274bcf",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0",
+    "prefix_steps": 18126,
+    "prefix_q_sha256": "2b4fac7367a5310039dc710a8294a7623b01444fb35a000ba393a23e7b92e72f"
+  },
+  {
+    "key": "mu06000_at36252",
+    "mu": 0.6,
+    "start_s": 36.252,
+    "frames": 18425,
+    "duration_s": 36.85,
+    "reason": "other_contact",
+    "complete": false,
+    "first": "feet",
+    "events": {
+      "knee": [
+        36.766,
+        null,
+        19.0
+      ],
+      "contact": [
+        36.848,
+        null,
+        19.0
+      ],
+      "weak": [
+        36.848,
+        null,
+        19.0
+      ],
+      "feet": [
+        36.274,
+        null,
+        19.0
+      ]
+    },
+    "pre_fault": {
+      "foot_min_N": 161.2280520578166,
+      "foot_peak_N": 703.8973508582465,
+      "ball_min_N": 259.55406586282334,
+      "tangential_over_normal": 0.6000000000000001,
+      "near_cone_load_fraction": 1.0,
+      "slip_mm_s": 198.4031894511411,
+      "unplanned_floor_N": 0.0
+    },
+    "common_clock": {
+      "foot_min_N": 161.2280520578166,
+      "foot_peak_N": 703.8973508582465,
+      "ball_min_N": 259.55406586282334,
+      "tangential_over_normal": 0.6000000000000001,
+      "near_cone_load_fraction": 1.0,
+      "slip_mm_s": 198.4031894511411,
+      "unplanned_floor_N": 0.0
+    },
+    "all": {
+      "foot_min_N": 0.0,
+      "foot_peak_N": 1359.1761167617417,
+      "ball_min_N": 246.95614010876088,
+      "tangential_over_normal": 0.6425057880488174,
+      "near_cone_load_fraction": 0.28674400536412353,
+      "slip_mm_s": 15.696896082735726,
+      "unplanned_floor_N": 0.0
+    },
+    "progress_m": 6.735990699892521,
+    "hash": "86aeb59033d3b82ae3a5fe7fb0237eb09e7eb56c633bab24109af809b39977f4",
+    "replay_error": [
+      0.0,
+      0.0
+    ],
+    "pairs": 40,
+    "expected_mu": 0.85,
+    "controller_hz": 500.0,
+    "version": "4.1.0",
+    "prefix_steps": 18126,
+    "prefix_q_sha256": "2b4fac7367a5310039dc710a8294a7623b01444fb35a000ba393a23e7b92e72f"
+  }
+]

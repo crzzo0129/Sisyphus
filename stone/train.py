@@ -112,14 +112,19 @@ def run(a):
     log=path/'history.jsonl'
     print('SETUP',json.dumps(vars(a)),flush=True)
     domain=None
-    if a.slope_span or a.mass_span or a.rolling_span_mm:
-        from .ensemble import draw,resistance
+    if a.shoe_floor and (not course or pivot):raise ValueError('Shoe ablation requires a summit course')
+    if a.slope_span or a.mass_span or a.rolling_span_mm or a.shoe_floor:
+        from .ensemble import draw,resistance,grip
         domain=draw(sc,N,a.slope_span,a.mass_span,a.seed+8801)
         weights=dict(slope=domain[0],mass=domain[1])
         if a.rolling_span_mm:
             r=resistance(sc,N,a.rolling_span_mm,a.seed+8802)
             weights['rolling_m']=r
             domain=(*domain,r)
+        if a.shoe_floor:
+            s=grip(sc,N,a.shoe_floor,a.seed+8803)
+            weights['shoe_mu']=s
+            domain=(*domain,s) if a.rolling_span_mm else (*domain,None,s)
         np.savez(path/'domains.npz',**weights)
     training_scene=sc
     if course and course.get('kind')=='arc_crest' and str(dev).startswith('cuda'):
@@ -312,7 +317,7 @@ def main():
     for k,v in dict(out='runs/debug',mode='hands',device='cuda',worlds=2048,roll=32,steps=60000000,
                     slope=12.,mass=30.,dt=.004,physics_iters=10,speed=.27,period=.88,horizon=600,
                     noise=.004,prior=1.,style=1.,gait=1.,mu=.55,wrist=2.,smooth=.35,scale=1.,moving=.55,
-                    motion='',balance_gain=0.,servo_gain=0.,pivot_floor=0.,pivot_impedance='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,mentor='',imitate=0.,reset_jitter=0.,mobility=0.,landing=0.,touchdown=0.,handover=0.,exchange=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,rolling_span_mm=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
+                    motion='',balance_gain=0.,servo_gain=0.,pivot_floor=0.,pivot_impedance='',drive=1.,min_speed=0.,risk=0.,assurance=0.,deck_weight=0.,lateral_power=0,reserve=0.,mentor='',imitate=0.,reset_jitter=0.,mobility=0.,landing=0.,touchdown=0.,handover=0.,exchange=0.,release=0.,contact_slip=0.,pacing=0.,slope_span=0.,mass_span=0.,rolling_span_mm=0.,shoe_floor=0.,body_mu=.35,pad_tau=.012,pad_shape='sphere',body_tau=.012,shear_tau=0.,sole_tau=.020,ball_tau=.012,load_weight=0.,slip_weight=0.,
                     width=256,sigma=.30,end_sigma=.105,lr=.00045,vlr=.0015,minlr=.000018,maxlr=.001,kl=.024,
                     gamma=.99,lam=.95,epochs=4,mb=8192,threads=4,torch_threads=1,seed=11,
                     log_every=10,save_every=30,archive=250,init='').items():

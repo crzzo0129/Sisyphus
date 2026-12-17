@@ -28,7 +28,26 @@ def resistance(cfg,n,span_mm,seed):
     r[0]=cfg.rolling
     return r
 
-def clone_fields(m,slopes,masses,rolling=None):
+def grip(cfg,n,lower,seed):
+    """Shoe traction sampled once per world, with an exact nominal world."""
+    if not 0.<lower<cfg.shoe_mu or n<2:raise ValueError('Check friction interval')
+    rng=np.random.default_rng(seed)
+    values=lower+(cfg.shoe_mu-lower)*(rng.permutation(n-1)+rng.random(n-1))/(n-1)
+    return np.r_[cfg.shoe_mu,values]
+
+def shoe_pairs(m):
+    feet=[m.geom(s+'_foot').id for s in ('left','right')]
+    ids=[]
+    for j,(a,b) in enumerate(zip(m.pair_geom1,m.pair_geom2)):
+        if a in feet and m.geom_bodyid[b]==0 or b in feet and m.geom_bodyid[a]==0:
+            g=b if a in feet else a
+            assert m.geom(g).name=='floor' or m.geom(g).name.startswith('grade_')
+            assert m.pair_dim[j]==3
+            ids.append(j)
+    assert len(ids)>=2 and len(ids)%2==0
+    return ids
+
+def clone_fields(m,slopes,masses,rolling=None,shoe=None):
     g=np.radians(slopes)
     gravity=-9.81*np.stack([np.sin(g),np.zeros_like(g),np.cos(g)],axis=-1)
     b=m.body('boulder').id
@@ -59,6 +78,12 @@ def clone_fields(m,slopes,masses,rolling=None):
         x=np.broadcast_to(m.pair_friction,(len(rolling),m.npair,5)).copy()
         x[:,ids,3:5]=rolling[:,None,None]
         out['pair_friction']=x
+    if shoe is not None:
+        ids=shoe_pairs(m)
+        if len(shoe)!=len(slopes) or np.min(shoe)<=0.:raise ValueError('Shoe coefficients')
+        if 'pair_friction' not in out:
+            out['pair_friction']=np.broadcast_to(m.pair_friction,(len(shoe),m.npair,5)).copy()
+        out['pair_friction'][:,ids,:2]=np.asarray(shoe)[:,None,None]
     return out
 
 def assign(eng,domain):
@@ -72,7 +97,8 @@ def assign(eng,domain):
         array=wp.array(np.ascontiguousarray(a,np.float32),dtype=old.dtype,device=old.device)
         assert array.shape==(eng.n,)+old.shape[1:],(name,array.shape,old.shape)
         setattr(dst,name,array)
-    if extra:print('DOMAINS rolling (m)',extra[0].min(),extra[0].max(),flush=True)
+    if len(extra)>1:print('DOMAINS shoe',extra[1].min(),extra[1].max(),flush=True)
+    if extra and extra[0] is not None:print('DOMAINS rolling (m)',extra[0].min(),extra[0].max(),flush=True)
     print('DOMAINS slope',slopes.min(),slopes.max(),'mass',masses.min(),masses.max(),flush=True)
 
 def check():

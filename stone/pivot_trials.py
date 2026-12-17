@@ -82,7 +82,7 @@ def save(path,scene,task,m,q,v,control):
         actor=json.dumps(asdict(task)),source='residual policy')
 
 @torch.inference_mode()
-def run(item,outfile=None):
+def run(item,outfile=None,inspector=None):
     name,slope,mass,dy,reserve,phase,off,*tau=item
     record,net=actor_for(name)
     cfg=Task(**record['task'])
@@ -94,6 +94,7 @@ def run(item,outfile=None):
     if tau and tau[0] is not None:scene=replace(scene,pivot={**scene.pivot,'ball_tau':tau[0]})
     m=build(scene)
     env=Recording(m,scene.dt,cfg.horizon)
+    if inspector is not None:env.gauge=inspector(m,env.dec)
     p=make_task(env,sc,cfg)
     p.reset_all(True,dy*.001)
     k0=int(p.phase.item())
@@ -140,7 +141,7 @@ def run(item,outfile=None):
     if outfile is not None:
         assert k0==0
         save(outfile,scene,cfg,m,q,v,np.array(ctrl).repeat(10,axis=0))
-    return dict(checkpoint=Path(name).stem,motion=cfg.motion,slope=slope,mass=mass,dy_mm=dy,reserve=cfg.reserve,
+    result=dict(checkpoint=Path(name).stem,motion=cfg.motion,slope=slope,mass=mass,dy_mm=dy,reserve=cfg.reserve,
         phase=k0,off=off,episode_s=n*dt,at_s=(k+1)*.02,horizon=finished,progress_m=x[-1]-x[0],
         entry_m=early[-1]-early[0],peak_entry_m=early.max()-early[0],rollback_m=roll,drift_m=max(abs(y)),
         target_error_m=np.linalg.norm(target[:,36:39]-real[:,36:39],axis=1).max(),
@@ -151,6 +152,9 @@ def run(item,outfile=None):
         floor_under10_ms=dt*1000*np.sum(f[:,27]<10.),floor_ball_min=f[:,27].min(),other=other.max(),support_min=all_load.min(),support_max=all_load.max(),
         under10_ms=dt*1000*np.sum(all_load<10.),sequence=sequence,reaches=reaches,supported=supported,bounded=bounded,
         passed=ok,clean=bool(ok and not saturated),sha256=hashlib.sha256(q.tobytes()).hexdigest())
+
+    if inspector is not None:result.update(env.gauge.report(result,q,v,f))
+    return result
 
 def main():
     p=argparse.ArgumentParser()

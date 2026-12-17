@@ -193,6 +193,7 @@ def trial(item,inspect=None):
     assert scene.course.get('kind')=='arc_crest' and 'warp_training' not in scene.course
     s=profile_for(scene.course)
     test=replace(scene,mass=mass,rolling=.001*resist,dt=.002,collision='shell',sole_tau=.006,ball_tau=.016)
+    if len(opt)>3:test=replace(test,shoe_mu=opt[3])
     if single:test=replace(test,course=dict(test.course,single_ccd=True))
     if hull:
         from .crest_scene import hull_course
@@ -249,7 +250,7 @@ def trial(item,inspect=None):
                curved_impulse=g.total,pass_normals=bool(g.max_error.max()<2.),
                passed=bool(out['clean'] and g.max_error.max()<2.))
     return dict(checkpoint=Path(name).stem,steps=record['steps'],motion=cfg.motion,mass=mass,
-                rolling_mm=resist,seed=seed,reserve=cfg.reserve,single=single,**out)
+                rolling_mm=resist,shoe_mu=test.shoe_mu,seed=seed,reserve=cfg.reserve,single=single,**out)
 
 def main():
     p=argparse.ArgumentParser()
@@ -265,6 +266,7 @@ def main():
     p.add_argument('--knee-gain',type=float,nargs='+')
     p.add_argument('--preview-N',type=float,nargs='+')
     p.add_argument('--hull',type=int,nargs='+',help='0 for original cylinder, 64-512 for continuous convex surface')
+    p.add_argument('--shoe-mu',type=float,nargs='+')
     p.add_argument('--threads',type=int,default=2)
     o=p.parse_args()
     assert all(z>0. for z in o.mass+o.rolling)
@@ -274,6 +276,9 @@ def main():
         jobs=[base+extra for base in jobs for extra in product(o.knee_gain or [0.],o.preview_N or [0.])]
     if o.hull:
         jobs=[base+((0.,0.) if len(base)==8 else ())+ (facets,) for base in jobs for facets in o.hull]
+    if o.shoe_mu:
+        assert min(o.shoe_mu)>0. and max(o.shoe_mu)<=2.
+        jobs=[base+(0.,)*(11-len(base))+(mu,) for base in jobs for mu in o.shoe_mu]
     meta=dict(cases=jobs,sha256=[sha256(Path(k).read_bytes()).hexdigest() for k in o.models],version=mj.__version__)
     j=o.out.with_suffix('.json')
     if j.exists():assert json.loads(j.read_text())==json.loads(json.dumps(meta))

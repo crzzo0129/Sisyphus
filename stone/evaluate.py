@@ -150,6 +150,7 @@ def main():
     ap.add_argument('--shear-tau',type=float)
     ap.add_argument('--pad-tau',type=float)
     ap.add_argument('--hand-mu',type=float)
+    ap.add_argument('--shoe-mu',type=float)
     ap.add_argument('--rolling-mm',type=float,help='sphere to ground rolling friction length, mm')
     args=ap.parse_args()
     torch.set_num_threads(1)
@@ -174,7 +175,7 @@ def main():
         for phase in args.phase:
             out=args.out
             if out: assert len(args.phase)==len(args.checkpoints)==1
-            overrides={k:getattr(args,k) for k in ('hand_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
+            overrides={k:getattr(args,k) for k in ('hand_mu','shoe_mu','sole_tau','body_tau','shear_tau','ball_tau','pad_shape') if getattr(args,k)!=None}
             if args.rolling_mm is not None:
                 if not 0.<=args.rolling_mm<100.:raise ValueError('invalid rolling length')
                 overrides['rolling']=.001*args.rolling_mm
