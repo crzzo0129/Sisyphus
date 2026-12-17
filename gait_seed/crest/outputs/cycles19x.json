@@ -1,0 +1,355 @@
+{
+  "pair": "match19x",
+  "rows": {
+    "relay": [
+      {
+        "index": 0,
+        "interval_s": [
+          38.78,
+          39.54
+        ],
+        "rise_m": 0.0361185469422664,
+        "mean_m_s": 0.1459728689400147,
+        "shoulder_peak_Nm": 18.580013177788743,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.752898235379273,
+        "leg_peak_Nm": 61.40485248500587,
+        "positive_J": 103.89569210531954,
+        "arm_positive_J": 62.45129625076227,
+        "leg_positive_J": 37.78154468811745,
+        "positive_per_m_J": 2876.519154311256
+      },
+      {
+        "index": 1,
+        "interval_s": [
+          39.54,
+          40.300000000000004
+        ],
+        "rise_m": 0.03615840764036346,
+        "mean_m_s": 0.1461353451287647,
+        "shoulder_peak_Nm": 18.523396049075856,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.749025166954792,
+        "leg_peak_Nm": 61.56573711751728,
+        "positive_J": 103.89036599381949,
+        "arm_positive_J": 62.336339511877725,
+        "leg_positive_J": 37.8885075119249,
+        "positive_per_m_J": 2873.2008064936786
+      },
+      {
+        "index": 2,
+        "interval_s": [
+          40.300000000000004,
+          41.06
+        ],
+        "rise_m": 0.03608355415097739,
+        "mean_m_s": 0.1458306094945398,
+        "shoulder_peak_Nm": 18.494513055169215,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.748733783112908,
+        "leg_peak_Nm": 61.62899435481003,
+        "positive_J": 103.87605128557396,
+        "arm_positive_J": 62.35809231448951,
+        "leg_positive_J": 37.80060283755479,
+        "positive_per_m_J": 2878.764404718716
+      },
+      {
+        "index": 3,
+        "interval_s": [
+          41.06,
+          41.82
+        ],
+        "rise_m": 0.03617693844439878,
+        "mean_m_s": 0.14620967935500756,
+        "shoulder_peak_Nm": 18.492284994402752,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.752292201830931,
+        "leg_peak_Nm": 61.493363117211715,
+        "positive_J": 103.97716782551237,
+        "arm_positive_J": 62.42169042249224,
+        "leg_positive_J": 37.87074973214616,
+        "positive_per_m_J": 2874.128444708427
+      },
+      {
+        "index": 4,
+        "interval_s": [
+          41.82,
+          42.58
+        ],
+        "rise_m": 0.03619155343643699,
+        "mean_m_s": 0.14626923883608772,
+        "shoulder_peak_Nm": 18.49560470690809,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.745487357716134,
+        "leg_peak_Nm": 61.530251746591304,
+        "positive_J": 103.95569879748972,
+        "arm_positive_J": 62.38190310282641,
+        "leg_positive_J": 37.89939291143094,
+        "positive_per_m_J": 2872.374599229803
+      },
+      {
+        "index": 5,
+        "interval_s": [
+          42.58,
+          43.34
+        ],
+        "rise_m": 0.03610344708644214,
+        "mean_m_s": 0.14591239015820598,
+        "shoulder_peak_Nm": 18.486415316126163,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.733704464334568,
+        "leg_peak_Nm": 58.80000198506088,
+        "positive_J": 103.8892909458446,
+        "arm_positive_J": 62.209958036657966,
+        "leg_positive_J": 37.95701084664124,
+        "positive_per_m_J": 2877.5449252007284
+      },
+      {
+        "index": 6,
+        "interval_s": [
+          43.34,
+          44.1
+        ],
+        "rise_m": 0.036125704917449514,
+        "mean_m_s": 0.1460029274000808,
+        "shoulder_peak_Nm": 18.499975244068153,
+        "shoulder_above_90pct_s": 0.0,
+        "shoulder_above_95pct_s": 0.0,
+        "arm_rms_Nm": 4.739015909378751,
+        "leg_peak_Nm": 61.408246491906255,
+        "positive_J": 103.83436095411679,
+        "arm_positive_J": 62.20450100352513,
+        "leg_positive_J": 37.913726658282016,
+        "positive_per_m_J": 2874.2514835734733
+      }
+    ],
+    "control": [
+      {
+        "index": 0,
+        "interval_s": [
+          38.78,
+          39.54
+        ],
+        "rise_m": 0.03611676867235434,
+        "mean_m_s": 0.14596366869700003,
+        "shoulder_peak_Nm": 24.5000002255113,
+        "shoulder_above_90pct_s": 0.176,
+        "shoulder_above_95pct_s": 0.044,
+        "arm_rms_Nm": 5.966238397952648,
+        "leg_peak_Nm": 78.89767384185531,
+        "positive_J": 89.38480805280943,
+        "arm_positive_J": 42.63068079824134,
+        "leg_positive_J": 44.36277959333855,
+        "positive_per_m_J": 2474.8838652675267
+      },
+      {
+        "index": 1,
+        "interval_s": [
+          39.54,
+          40.300000000000004
+        ],
+        "rise_m": 0.036139888497425235,
+        "mean_m_s": 0.1460622076726852,
+        "shoulder_peak_Nm": 24.500000229656777,
+        "shoulder_above_90pct_s": 0.18,
+        "shoulder_above_95pct_s": 0.044,
+        "arm_rms_Nm": 5.960231014479976,
+        "leg_peak_Nm": 78.42281191410633,
+        "positive_J": 89.38286316082454,
+        "arm_positive_J": 42.60784895691303,
+        "leg_positive_J": 44.37942447387155,
+        "positive_per_m_J": 2473.2467884396647
+      },
+      {
+        "index": 2,
+        "interval_s": [
+          40.300000000000004,
+          41.06
+        ],
+        "rise_m": 0.0361049193590697,
+        "mean_m_s": 0.14591737158621293,
+        "shoulder_peak_Nm": 24.50000022900136,
+        "shoulder_above_90pct_s": 0.178,
+        "shoulder_above_95pct_s": 0.046,
+        "arm_rms_Nm": 5.963914503856506,
+        "leg_peak_Nm": 79.08993973644421,
+        "positive_J": 89.40411246947718,
+        "arm_positive_J": 42.64682602233403,
+        "leg_positive_J": 44.349480200273454,
+        "positive_per_m_J": 2476.2307756551886
+      },
+      {
+        "index": 3,
+        "interval_s": [
+          41.06,
+          41.82
+        ],
+        "rise_m": 0.03607931086177409,
+        "mean_m_s": 0.14581607031036625,
+        "shoulder_peak_Nm": 24.500000206311434,
+        "shoulder_above_90pct_s": 0.18,
+        "shoulder_above_95pct_s": 0.05,
+        "arm_rms_Nm": 5.963849866145678,
+        "leg_peak_Nm": 78.97322301226588,
+        "positive_J": 89.35430448295432,
+        "arm_positive_J": 42.67734027785542,
+        "leg_positive_J": 44.31524785706754,
+        "positive_per_m_J": 2476.6078494482804
+      },
+      {
+        "index": 4,
+        "interval_s": [
+          41.82,
+          42.58
+        ],
+        "rise_m": 0.0361942098847296,
+        "mean_m_s": 0.1462809333604949,
+        "shoulder_peak_Nm": 24.500000198078887,
+        "shoulder_above_90pct_s": 0.176,
+        "shoulder_above_95pct_s": 0.046,
+        "arm_rms_Nm": 5.9599025770917535,
+        "leg_peak_Nm": 77.48786980463817,
+        "positive_J": 89.33470421401657,
+        "arm_positive_J": 42.65214886768311,
+        "leg_positive_J": 44.255323597103214,
+        "positive_per_m_J": 2468.2042928558867
+      },
+      {
+        "index": 5,
+        "interval_s": [
+          42.58,
+          43.34
+        ],
+        "rise_m": 0.035758575490040384,
+        "mean_m_s": 0.14452628675685056,
+        "shoulder_peak_Nm": 24.50000022602211,
+        "shoulder_above_90pct_s": 0.19,
+        "shoulder_above_95pct_s": 0.05,
+        "arm_rms_Nm": 5.97804743217892,
+        "leg_peak_Nm": 79.29534251870366,
+        "positive_J": 88.86941386043476,
+        "arm_positive_J": 42.48214435359826,
+        "leg_positive_J": 44.126033020933605,
+        "positive_per_m_J": 2485.2615811048463
+      },
+      {
+        "index": 6,
+        "interval_s": [
+          43.34,
+          44.1
+        ],
+        "rise_m": 0.032609464713078073,
+        "mean_m_s": 0.1317997615378645,
+        "shoulder_peak_Nm": 24.500001014482915,
+        "shoulder_above_90pct_s": 0.212,
+        "shoulder_above_95pct_s": 0.188,
+        "arm_rms_Nm": 6.294867525325329,
+        "leg_peak_Nm": 85.97087703733715,
+        "positive_J": 91.90677293547662,
+        "arm_positive_J": 44.29003973706503,
+        "leg_positive_J": 45.765840656953856,
+        "positive_per_m_J": 2818.407899183248
+      }
+    ]
+  },
+  "sustained": {
+    "relay": {
+      "shoulder_above_90pct_s": 0.0,
+      "shoulder_above_95pct_s": 0.0
+    },
+    "control": {
+      "shoulder_above_90pct_s": 1.292,
+      "shoulder_above_95pct_s": 0.46799999999999997
+    }
+  },
+  "qhash": {
+    "relay": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+    "control": "e775ee72300c7b86a3628c52ff9edd710e2586110293756c95f2c560146c5760"
+  },
+  "relay_minus_control": {
+    "rise_m": {
+      "min": -2.136520809230963e-05,
+      "max": 0.0035162402043714402,
+      "mean": 0.0005650021628376074,
+      "relay_lower": 2,
+      "relay_higher": 5
+    },
+    "mean_m_s": {
+      "min": -8.676209167313154e-05,
+      "max": 0.014203165862216316,
+      "mean": 0.002280965627318126,
+      "relay_lower": 2,
+      "relay_higher": 5
+    },
+    "shoulder_peak_Nm": {
+      "min": -6.013584909895947,
+      "max": -5.919987047722557,
+      "mean": -5.9896856836465435,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "shoulder_above_90pct_s": {
+      "min": -0.212,
+      "max": -0.176,
+      "mean": -0.18457142857142855,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "shoulder_above_95pct_s": {
+      "min": -0.188,
+      "max": -0.044,
+      "mean": -0.06685714285714285,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "arm_rms_Nm": {
+      "min": -1.5558516159465778,
+      "max": -1.211205847525184,
+      "mean": -1.2665563140462075,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "leg_peak_Nm": {
+      "min": -24.562630545430892,
+      "max": -15.957618058046862,
+      "mean": -18.615184366749624,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "positive_J": {
+      "min": 11.927588018640165,
+      "max": 15.019877085409846,
+      "mean": 14.240235533097577,
+      "relay_lower": 0,
+      "relay_higher": 7
+    },
+    "arm_positive_J": {
+      "min": 17.9144612664601,
+      "max": 19.820615452520926,
+      "mean": 19.48239308984872,
+      "relay_lower": 0,
+      "relay_higher": 7
+    },
+    "leg_positive_J": {
+      "min": -7.85211399867184,
+      "max": -6.169022174292365,
+      "mean": -6.634656316206326,
+      "relay_lower": 7,
+      "relay_higher": 0
+    },
+    "positive_per_m_J": {
+      "min": 55.84358439022526,
+      "max": 404.17030637391645,
+      "mean": 350.5629666116344,
+      "relay_lower": 0,
+      "relay_higher": 7
+    }
+  },
+  "notes": "Consecutive gait cycles within two deterministic episodes. Positive work uses measured joint displacement. These are not independent trials."
+}

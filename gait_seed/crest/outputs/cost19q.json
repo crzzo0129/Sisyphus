@@ -1,0 +1,206 @@
+{
+  "pair": "trial19q",
+  "rows": {
+    "relay": {
+      "name": "tower19x",
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "interval_s": [
+        38.78,
+        44.1
+      ],
+      "frames": 2660,
+      "kinetic_change_J": -0.00448157320793352,
+      "potential_change_J": 157.13196748529595,
+      "potential_sphere_J": 74.44558431422422,
+      "potential_robot_J": 82.68638317107172,
+      "max_power_reconstruction_error_W": 1.7763568394002505e-13,
+      "max_constraint_velocity_error": 0.0,
+      "max_wrench_component_error": 0.0,
+      "max_constraint_work_error_J": 9.237055564881302e-14,
+      "midpoint": {
+        "contacts_J": {
+          "foot_ground": {
+            "normal": -1.1337989956599361,
+            "sliding": -12.629699486071313,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -13.763498481731249
+          },
+          "palm_sphere": {
+            "normal": -2.405160153049016,
+            "sliding": -3.214333298953501,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -5.6194934520025175
+          },
+          "chest_sphere": {
+            "normal": -0.2359147919649416,
+            "sliding": -8.297120112084992,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -8.533034904049932
+          },
+          "sphere_ground": {
+            "normal": -0.007734463725995207,
+            "sliding": -0.02013567120897318,
+            "spinning": -0.04297903428985799,
+            "rolling": -3.0672646192478936,
+            "sum": -3.13811378847272
+          }
+        },
+        "actuator_J": 647.3211939970765,
+        "passive_J": -446.1294807378804,
+        "dry_joint_J": -13.071490989175228,
+        "other_constraint_J": 0.0,
+        "total_constraint_J": -44.12563161543155,
+        "unaccounted_J": 0.061404268323393296,
+        "discrete_dynamics_correction_J": 0.00019958792148067062,
+        "energy_quadrature_remainder_J": 0.061204680401912626
+      },
+      "left": {
+        "contacts_J": {
+          "foot_ground": {
+            "normal": -3.675492861691571,
+            "sliding": -12.701756752429581,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -16.37724961412115
+          },
+          "palm_sphere": {
+            "normal": -2.947073626550068,
+            "sliding": -3.29205162349302,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -6.239125250043088
+          },
+          "chest_sphere": {
+            "normal": -0.2725769996812315,
+            "sliding": -8.24748267558764,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -8.520059675268872
+          },
+          "sphere_ground": {
+            "normal": -0.007859063395682,
+            "sliding": -0.019791929870829644,
+            "spinning": -0.042942054990406216,
+            "rolling": -3.0669177843638242,
+            "sum": -3.137510832620742
+          }
+        },
+        "actuator_J": 641.6997338118147,
+        "passive_J": -446.4907061864331,
+        "dry_joint_J": -12.966416590684098,
+        "other_constraint_J": 0.0,
+        "total_constraint_J": -47.24036196273788,
+        "unaccounted_J": 9.158820249444304,
+        "discrete_dynamics_correction_J": 0.7224508971028492,
+        "energy_quadrature_remainder_J": 8.436369352341455
+      }
+    },
+    "control": {
+      "name": "palm19Q",
+      "qhash": "d0e8f6e6bea751dc47d39af2536bf335d4eee1871fa494dfa7ea3157322eee6c",
+      "interval_s": [
+        38.78,
+        44.1
+      ],
+      "frames": 2660,
+      "kinetic_change_J": 0.177444804978373,
+      "potential_change_J": 155.89448332256552,
+      "potential_sphere_J": 74.49759564260376,
+      "potential_robot_J": 81.39688767996176,
+      "max_power_reconstruction_error_W": 1.0302869668521453e-13,
+      "max_constraint_velocity_error": 0.0,
+      "max_wrench_component_error": 0.0,
+      "max_constraint_work_error_J": 1.0658141036401503e-13,
+      "midpoint": {
+        "contacts_J": {
+          "foot_ground": {
+            "normal": -0.48473331929700475,
+            "sliding": -14.527492884242536,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -15.01222620353954
+          },
+          "palm_sphere": {
+            "normal": -4.047869924159375,
+            "sliding": -4.1331228914715465,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -8.180992815630923
+          },
+          "chest_sphere": {
+            "normal": 0.0,
+            "sliding": 0.0,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": 0.0
+          },
+          "sphere_ground": {
+            "normal": 0.00418060131947134,
+            "sliding": -0.016393594016509295,
+            "spinning": -0.08438529896379744,
+            "rolling": -3.4639028303143875,
+            "sum": -3.5605011219752227
+          }
+        },
+        "actuator_J": 522.3859319214505,
+        "passive_J": -326.7226958957217,
+        "dry_joint_J": -12.952823340017638,
+        "other_constraint_J": 0.0,
+        "total_constraint_J": -39.706543481163365,
+        "unaccounted_J": 0.1152355829784284,
+        "discrete_dynamics_correction_J": -0.0024442763853884664,
+        "energy_quadrature_remainder_J": 0.11767985936381686
+      },
+      "left": {
+        "contacts_J": {
+          "foot_ground": {
+            "normal": -3.839686949649256,
+            "sliding": -14.994675230808621,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -18.834362180457877
+          },
+          "palm_sphere": {
+            "normal": -4.502709317047606,
+            "sliding": -4.311709544063854,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": -8.81441886111146
+          },
+          "chest_sphere": {
+            "normal": 0.0,
+            "sliding": 0.0,
+            "spinning": 0.0,
+            "rolling": 0.0,
+            "sum": 0.0
+          },
+          "sphere_ground": {
+            "normal": 0.003976716637477306,
+            "sliding": -0.015793573072659658,
+            "spinning": -0.08430114327263066,
+            "rolling": -3.46295649059819,
+            "sum": -3.559074490306003
+          }
+        },
+        "actuator_J": 516.5031378780093,
+        "passive_J": -327.1144320928878,
+        "dry_joint_J": -12.815377383518419,
+        "other_constraint_J": 0.0,
+        "total_constraint_J": -44.02323291539386,
+        "unaccounted_J": 10.70645525781623,
+        "discrete_dynamics_correction_J": 0.7834723943335895,
+        "energy_quadrature_remainder_J": 9.922982863482641
+      }
+    }
+  },
+  "notes": [
+    "Work on the entire mechanical system. Negative contact work is dissipation. A positive term can include recovery of elastic indentation or numerical error.",
+    "Normal and sliding are translational, spinning about the contact normal and rolling about its tangents are rotational.",
+    "Left uses rates at the start of the step. Midpoint uses average generalized endpoint rates at the current contact Jacobian and force.",
+    "Residual equals change in kinetic plus gravitational energy minus actuator, passive and constraint work. It includes integrator and force quadrature errors.",
+    "Motor net work at these sample rates and signed per-joint work from measured joint travel use different quadratures. Neither measures battery consumption."
+  ]
+}

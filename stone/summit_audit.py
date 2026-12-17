@@ -9,6 +9,7 @@ import mujoco as mj
 import numpy as np
 from .hill import profile_for
 from .reintegrate import from_file
+from .push_metrics import release_stats
 
 def replay(path):
     m,a,scene=from_file(path)
@@ -230,6 +231,10 @@ def replay(path):
         peak_effort=peak_tau.max(),sat_ms=1.e3*dt*(peak_tau.max(1)>=.9999).sum(),
         min_angle_rad=joint_gap.min(),min_knee_rad=q[:,[10,16]].min(),
         checks={k:bool(v) for k,v in checks.items()},passed=bool(all(checks.values())))
+    extras={'pushing','chest_task','no_saturation'}
+    result['delivery']=bool(all(v for k,v in checks.items() if k not in extras))
+    result['delivery_with_margin']=bool(result['delivery'] and checks['no_saturation'])
+    result['contact_diagnostics']=release_stats(total,loaded,arc,dt)
     path.with_suffix('.audit.json').write_text(json.dumps(result,indent=2)+'\n')
     np.savez_compressed(path.with_suffix('.audit.npz'),station=station,grade=grade,arc=arc,
                         rear=rear,wrench=wrench,chest_N=chest_N,transfer=np.array(dates),contact_error=errors)

@@ -1,0 +1,847 @@
+{
+  "rows": [
+    {
+      "name": "palm19T",
+      "qhash": "ceb5724ae911c5a564cb90581f0cac7bde335b77ee84aad767dec4db1beeae61",
+      "palms_only": true,
+      "diagnostic": false,
+      "strict": {
+        "frames": 8008,
+        "total_s": 16.016000000000002,
+        "bouts": 75,
+        "first_s": 26.972,
+        "end_s": 44.254,
+        "longest_s": 10.184000000000001,
+        "longest_interval_s": [
+          33.998,
+          44.182
+        ]
+      },
+      "fixed": {
+        "interval_s": [
+          38.78,
+          44.1
+        ],
+        "samples": 2660,
+        "actual_s": 5.32,
+        "same_face_and_loaded_samples": 2660,
+        "all_same_face_loaded": true,
+        "first_failed_s": null,
+        "contact_angle_range_deg": [
+          19.000000000392905,
+          19.00000000039292
+        ],
+        "min_ball_ground_N": 241.60736930883675,
+        "min_foot_pair_N": 111.78017593546352,
+        "min_drive_contact_N": 24.26037069484955,
+        "foot_pair_peak_N": 637.5035766941041,
+        "median_p95_peak_shear_over_normal": [
+          0.6533575308505377,
+          0.800686887109101,
+          0.8500000000000001
+        ],
+        "fraction_soles_above_10N_at_mu_084": 0.03626373626373627,
+        "ball_station_m": [
+          8.640907614954992,
+          9.405724067530468
+        ],
+        "ball_path_m": 0.7648164525754755,
+        "palm_swaps": 13,
+        "alternation": {
+          "strong_support_bouts": [
+            {
+              "start_s": 38.844,
+              "end_s": 39.094,
+              "side": "left",
+              "normal_min_N": 149.53338845564346,
+              "nominal_station_m": 7.222914086427446,
+              "station_span_mm": 2.082200368942466
+            },
+            {
+              "start_s": 39.226,
+              "end_s": 39.474000000000004,
+              "side": "right",
+              "normal_min_N": 133.334897865758,
+              "nominal_station_m": 7.278290558867684,
+              "station_span_mm": 2.3548225745058105
+            },
+            {
+              "start_s": 39.604,
+              "end_s": 39.854,
+              "side": "left",
+              "normal_min_N": 126.24306071062524,
+              "nominal_station_m": 7.3340108784109415,
+              "station_span_mm": 2.003239988292549
+            },
+            {
+              "start_s": 39.986000000000004,
+              "end_s": 40.234,
+              "side": "right",
+              "normal_min_N": 112.12719393389908,
+              "nominal_station_m": 7.389414909043548,
+              "station_span_mm": 2.352234500405004
+            },
+            {
+              "start_s": 40.366,
+              "end_s": 40.614000000000004,
+              "side": "left",
+              "normal_min_N": 149.519099954593,
+              "nominal_station_m": 7.444951734247716,
+              "station_span_mm": 2.065280771295974
+            },
+            {
+              "start_s": 40.746,
+              "end_s": 40.994,
+              "side": "right",
+              "normal_min_N": 136.0741702705916,
+              "nominal_station_m": 7.5002717542752855,
+              "station_span_mm": 2.437923130571562
+            },
+            {
+              "start_s": 41.124,
+              "end_s": 41.372,
+              "side": "left",
+              "normal_min_N": 149.67859512069262,
+              "nominal_station_m": 7.5558341501491,
+              "station_span_mm": 2.051544992964338
+            },
+            {
+              "start_s": 41.508,
+              "end_s": 41.754,
+              "side": "right",
+              "normal_min_N": 128.70631213077016,
+              "nominal_station_m": 7.611180977177069,
+              "station_span_mm": 2.2137382417222184
+            },
+            {
+              "start_s": 41.886,
+              "end_s": 42.134,
+              "side": "left",
+              "normal_min_N": 146.80189666005555,
+              "nominal_station_m": 7.666987409980779,
+              "station_span_mm": 2.0145596233920315
+            },
+            {
+              "start_s": 42.266,
+              "end_s": 42.514,
+              "side": "right",
+              "normal_min_N": 111.78017593546352,
+              "nominal_station_m": 7.722322769033665,
+              "station_span_mm": 2.351650673709571
+            },
+            {
+              "start_s": 42.644,
+              "end_s": 42.894,
+              "side": "left",
+              "normal_min_N": 149.66758511050833,
+              "nominal_station_m": 7.777660551484261,
+              "station_span_mm": 2.11882519061124
+            },
+            {
+              "start_s": 43.026,
+              "end_s": 43.276,
+              "side": "right",
+              "normal_min_N": 132.37643529797566,
+              "nominal_station_m": 7.833227598635162,
+              "station_span_mm": 2.1604557219863096
+            },
+            {
+              "start_s": 43.408,
+              "end_s": 43.656,
+              "side": "left",
+              "normal_min_N": 135.7264056606061,
+              "nominal_station_m": 7.884872442509816,
+              "station_span_mm": 3.1092874599130127
+            },
+            {
+              "start_s": 43.792,
+              "end_s": 44.036,
+              "side": "right",
+              "normal_min_N": 131.49957610531695,
+              "nominal_station_m": 7.9282456724482895,
+              "station_span_mm": 2.3560618058269256
+            }
+          ],
+          "alternating": [
+            {
+              "start_s": 38.844,
+              "end_s": 39.094,
+              "side": "left",
+              "normal_min_N": 149.53338845564346,
+              "nominal_station_m": 7.222914086427446,
+              "station_span_mm": 2.082200368942466
+            },
+            {
+              "start_s": 39.226,
+              "end_s": 39.474000000000004,
+              "side": "right",
+              "normal_min_N": 133.334897865758,
+              "nominal_station_m": 7.278290558867684,
+              "station_span_mm": 2.3548225745058105
+            },
+            {
+              "start_s": 39.604,
+              "end_s": 39.854,
+              "side": "left",
+              "normal_min_N": 126.24306071062524,
+              "nominal_station_m": 7.3340108784109415,
+              "station_span_mm": 2.003239988292549
+            },
+            {
+              "start_s": 39.986000000000004,
+              "end_s": 40.234,
+              "side": "right",
+              "normal_min_N": 112.12719393389908,
+              "nominal_station_m": 7.389414909043548,
+              "station_span_mm": 2.352234500405004
+            },
+            {
+              "start_s": 40.366,
+              "end_s": 40.614000000000004,
+              "side": "left",
+              "normal_min_N": 149.519099954593,
+              "nominal_station_m": 7.444951734247716,
+              "station_span_mm": 2.065280771295974
+            },
+            {
+              "start_s": 40.746,
+              "end_s": 40.994,
+              "side": "right",
+              "normal_min_N": 136.0741702705916,
+              "nominal_station_m": 7.5002717542752855,
+              "station_span_mm": 2.437923130571562
+            },
+            {
+              "start_s": 41.124,
+              "end_s": 41.372,
+              "side": "left",
+              "normal_min_N": 149.67859512069262,
+              "nominal_station_m": 7.5558341501491,
+              "station_span_mm": 2.051544992964338
+            },
+            {
+              "start_s": 41.508,
+              "end_s": 41.754,
+              "side": "right",
+              "normal_min_N": 128.70631213077016,
+              "nominal_station_m": 7.611180977177069,
+              "station_span_mm": 2.2137382417222184
+            },
+            {
+              "start_s": 41.886,
+              "end_s": 42.134,
+              "side": "left",
+              "normal_min_N": 146.80189666005555,
+              "nominal_station_m": 7.666987409980779,
+              "station_span_mm": 2.0145596233920315
+            },
+            {
+              "start_s": 42.266,
+              "end_s": 42.514,
+              "side": "right",
+              "normal_min_N": 111.78017593546352,
+              "nominal_station_m": 7.722322769033665,
+              "station_span_mm": 2.351650673709571
+            },
+            {
+              "start_s": 42.644,
+              "end_s": 42.894,
+              "side": "left",
+              "normal_min_N": 149.66758511050833,
+              "nominal_station_m": 7.777660551484261,
+              "station_span_mm": 2.11882519061124
+            },
+            {
+              "start_s": 43.026,
+              "end_s": 43.276,
+              "side": "right",
+              "normal_min_N": 132.37643529797566,
+              "nominal_station_m": 7.833227598635162,
+              "station_span_mm": 2.1604557219863096
+            },
+            {
+              "start_s": 43.408,
+              "end_s": 43.656,
+              "side": "left",
+              "normal_min_N": 135.7264056606061,
+              "nominal_station_m": 7.884872442509816,
+              "station_span_mm": 3.1092874599130127
+            },
+            {
+              "start_s": 43.792,
+              "end_s": 44.036,
+              "side": "right",
+              "normal_min_N": 131.49957610531695,
+              "nominal_station_m": 7.9282456724482895,
+              "station_span_mm": 2.3560618058269256
+            }
+          ],
+          "transfers": 13,
+          "alternate_step_mm": [
+            55.37647244023791,
+            55.720319543257624,
+            55.404030632606904,
+            55.53682520416725,
+            55.32002002756986,
+            55.56239587381473,
+            55.34682702796889,
+            55.80643280370978,
+            55.335359052886446,
+            55.33778245059562,
+            55.56704715090088,
+            51.64484387465418,
+            43.37322993847348
+          ],
+          "same_foot_stride_mm": [
+            111.09679198349554,
+            111.12435017586452,
+            110.94085583677415,
+            110.85684523173711,
+            110.88241590138459,
+            110.90922290178362,
+            111.15325983167867,
+            111.14179185659623,
+            110.67314150348207,
+            110.9048296014965,
+            107.21189102555506,
+            95.01807381312766
+          ]
+        }
+      },
+      "longest": {
+        "interval_s": [
+          33.998,
+          44.182
+        ],
+        "samples": 5092,
+        "actual_s": 10.184000000000001,
+        "same_face_and_loaded_samples": 5092,
+        "all_same_face_loaded": true,
+        "first_failed_s": null,
+        "contact_angle_range_deg": [
+          19.000000000392905,
+          19.00000000039292
+        ],
+        "min_ball_ground_N": 241.29604680796874,
+        "min_foot_pair_N": 101.48581039565951,
+        "min_drive_contact_N": 24.26037069484955,
+        "foot_pair_peak_N": 637.5035766941041,
+        "median_p95_peak_shear_over_normal": [
+          0.6530066454229843,
+          0.8039179174309123,
+          0.8500000000000001
+        ],
+        "fraction_soles_above_10N_at_mu_084": 0.03734974241556955,
+        "ball_station_m": [
+          7.950774499409961,
+          9.420742247915122
+        ],
+        "ball_path_m": 1.4699677485051605,
+        "palm_swaps": 26,
+        "alternation": {
+          "strong_support_bouts": [
+            {
+              "start_s": 33.998,
+              "end_s": 34.154,
+              "side": "right",
+              "normal_min_N": 142.25209194134027,
+              "nominal_station_m": 6.501216549916698,
+              "station_span_mm": 0.908812299923234
+            },
+            {
+              "start_s": 34.286,
+              "end_s": 34.534,
+              "side": "left",
+              "normal_min_N": 147.04760566045888,
+              "nominal_station_m": 6.557369922765638,
+              "station_span_mm": 2.0204150066724935
+            },
+            {
+              "start_s": 34.666000000000004,
+              "end_s": 34.914,
+              "side": "right",
+              "normal_min_N": 101.48581039565951,
+              "nominal_station_m": 6.612603558265768,
+              "station_span_mm": 2.458579927331783
+            },
+            {
+              "start_s": 35.042,
+              "end_s": 35.294000000000004,
+              "side": "left",
+              "normal_min_N": 148.22947100097036,
+              "nominal_station_m": 6.668132735502146,
+              "station_span_mm": 2.157238821310692
+            },
+            {
+              "start_s": 35.424,
+              "end_s": 35.674,
+              "side": "right",
+              "normal_min_N": 150.4284480400032,
+              "nominal_station_m": 6.723737913871826,
+              "station_span_mm": 2.2624574083067728
+            },
+            {
+              "start_s": 35.804,
+              "end_s": 36.052,
+              "side": "left",
+              "normal_min_N": 149.61010930966447,
+              "nominal_station_m": 6.779169151514504,
+              "station_span_mm": 2.075278148298665
+            },
+            {
+              "start_s": 36.186,
+              "end_s": 36.434,
+              "side": "right",
+              "normal_min_N": 127.48044356335154,
+              "nominal_station_m": 6.834510885268298,
+              "station_span_mm": 2.224443216423566
+            },
+            {
+              "start_s": 36.566,
+              "end_s": 36.814,
+              "side": "left",
+              "normal_min_N": 146.89842398944268,
+              "nominal_station_m": 6.890238474121153,
+              "station_span_mm": 2.029329839032812
+            },
+            {
+              "start_s": 36.946,
+              "end_s": 37.194,
+              "side": "right",
+              "normal_min_N": 110.87361923196906,
+              "nominal_station_m": 6.9455924612298485,
+              "station_span_mm": 2.3506376148461072
+            },
+            {
+              "start_s": 37.324,
+              "end_s": 37.574,
+              "side": "left",
+              "normal_min_N": 149.63462436615958,
+              "nominal_station_m": 7.001003958163778,
+              "station_span_mm": 2.055701576657576
+            },
+            {
+              "start_s": 37.706,
+              "end_s": 37.954,
+              "side": "right",
+              "normal_min_N": 150.53460681387006,
+              "nominal_station_m": 7.0566407804797215,
+              "station_span_mm": 2.155501715299657
+            },
+            {
+              "start_s": 38.086,
+              "end_s": 38.334,
+              "side": "left",
+              "normal_min_N": 149.63725607116436,
+              "nominal_station_m": 7.112117776063858,
+              "station_span_mm": 2.05375690992593
+            },
+            {
+              "start_s": 38.466,
+              "end_s": 38.714,
+              "side": "right",
+              "normal_min_N": 110.84064368462552,
+              "nominal_station_m": 7.167459129943511,
+              "station_span_mm": 2.3531038303827856
+            },
+            {
+              "start_s": 38.844,
+              "end_s": 39.094,
+              "side": "left",
+              "normal_min_N": 149.53338845564346,
+              "nominal_station_m": 7.222914086427446,
+              "station_span_mm": 2.082200368942466
+            },
+            {
+              "start_s": 39.226,
+              "end_s": 39.474000000000004,
+              "side": "right",
+              "normal_min_N": 133.334897865758,
+              "nominal_station_m": 7.278290558867684,
+              "station_span_mm": 2.3548225745058105
+            },
+            {
+              "start_s": 39.604,
+              "end_s": 39.854,
+              "side": "left",
+              "normal_min_N": 126.24306071062524,
+              "nominal_station_m": 7.3340108784109415,
+              "station_span_mm": 2.003239988292549
+            },
+            {
+              "start_s": 39.986000000000004,
+              "end_s": 40.234,
+              "side": "right",
+              "normal_min_N": 112.12719393389908,
+              "nominal_station_m": 7.389414909043548,
+              "station_span_mm": 2.352234500405004
+            },
+            {
+              "start_s": 40.366,
+              "end_s": 40.614000000000004,
+              "side": "left",
+              "normal_min_N": 149.519099954593,
+              "nominal_station_m": 7.444951734247716,
+              "station_span_mm": 2.065280771295974
+            },
+            {
+              "start_s": 40.746,
+              "end_s": 40.994,
+              "side": "right",
+              "normal_min_N": 136.0741702705916,
+              "nominal_station_m": 7.5002717542752855,
+              "station_span_mm": 2.437923130571562
+            },
+            {
+              "start_s": 41.124,
+              "end_s": 41.372,
+              "side": "left",
+              "normal_min_N": 149.67859512069262,
+              "nominal_station_m": 7.5558341501491,
+              "station_span_mm": 2.051544992964338
+            },
+            {
+              "start_s": 41.508,
+              "end_s": 41.754,
+              "side": "right",
+              "normal_min_N": 128.70631213077016,
+              "nominal_station_m": 7.611180977177069,
+              "station_span_mm": 2.2137382417222184
+            },
+            {
+              "start_s": 41.886,
+              "end_s": 42.134,
+              "side": "left",
+              "normal_min_N": 146.80189666005555,
+              "nominal_station_m": 7.666987409980779,
+              "station_span_mm": 2.0145596233920315
+            },
+            {
+              "start_s": 42.266,
+              "end_s": 42.514,
+              "side": "right",
+              "normal_min_N": 111.78017593546352,
+              "nominal_station_m": 7.722322769033665,
+              "station_span_mm": 2.351650673709571
+            },
+            {
+              "start_s": 42.644,
+              "end_s": 42.894,
+              "side": "left",
+              "normal_min_N": 149.66758511050833,
+              "nominal_station_m": 7.777660551484261,
+              "station_span_mm": 2.11882519061124
+            },
+            {
+              "start_s": 43.026,
+              "end_s": 43.276,
+              "side": "right",
+              "normal_min_N": 132.37643529797566,
+              "nominal_station_m": 7.833227598635162,
+              "station_span_mm": 2.1604557219863096
+            },
+            {
+              "start_s": 43.408,
+              "end_s": 43.656,
+              "side": "left",
+              "normal_min_N": 135.7264056606061,
+              "nominal_station_m": 7.884872442509816,
+              "station_span_mm": 3.1092874599130127
+            },
+            {
+              "start_s": 43.792,
+              "end_s": 44.036,
+              "side": "right",
+              "normal_min_N": 131.49957610531695,
+              "nominal_station_m": 7.9282456724482895,
+              "station_span_mm": 2.3560618058269256
+            }
+          ],
+          "alternating": [
+            {
+              "start_s": 33.998,
+              "end_s": 34.154,
+              "side": "right",
+              "normal_min_N": 142.25209194134027,
+              "nominal_station_m": 6.501216549916698,
+              "station_span_mm": 0.908812299923234
+            },
+            {
+              "start_s": 34.286,
+              "end_s": 34.534,
+              "side": "left",
+              "normal_min_N": 147.04760566045888,
+              "nominal_station_m": 6.557369922765638,
+              "station_span_mm": 2.0204150066724935
+            },
+            {
+              "start_s": 34.666000000000004,
+              "end_s": 34.914,
+              "side": "right",
+              "normal_min_N": 101.48581039565951,
+              "nominal_station_m": 6.612603558265768,
+              "station_span_mm": 2.458579927331783
+            },
+            {
+              "start_s": 35.042,
+              "end_s": 35.294000000000004,
+              "side": "left",
+              "normal_min_N": 148.22947100097036,
+              "nominal_station_m": 6.668132735502146,
+              "station_span_mm": 2.157238821310692
+            },
+            {
+              "start_s": 35.424,
+              "end_s": 35.674,
+              "side": "right",
+              "normal_min_N": 150.4284480400032,
+              "nominal_station_m": 6.723737913871826,
+              "station_span_mm": 2.2624574083067728
+            },
+            {
+              "start_s": 35.804,
+              "end_s": 36.052,
+              "side": "left",
+              "normal_min_N": 149.61010930966447,
+              "nominal_station_m": 6.779169151514504,
+              "station_span_mm": 2.075278148298665
+            },
+            {
+              "start_s": 36.186,
+              "end_s": 36.434,
+              "side": "right",
+              "normal_min_N": 127.48044356335154,
+              "nominal_station_m": 6.834510885268298,
+              "station_span_mm": 2.224443216423566
+            },
+            {
+              "start_s": 36.566,
+              "end_s": 36.814,
+              "side": "left",
+              "normal_min_N": 146.89842398944268,
+              "nominal_station_m": 6.890238474121153,
+              "station_span_mm": 2.029329839032812
+            },
+            {
+              "start_s": 36.946,
+              "end_s": 37.194,
+              "side": "right",
+              "normal_min_N": 110.87361923196906,
+              "nominal_station_m": 6.9455924612298485,
+              "station_span_mm": 2.3506376148461072
+            },
+            {
+              "start_s": 37.324,
+              "end_s": 37.574,
+              "side": "left",
+              "normal_min_N": 149.63462436615958,
+              "nominal_station_m": 7.001003958163778,
+              "station_span_mm": 2.055701576657576
+            },
+            {
+              "start_s": 37.706,
+              "end_s": 37.954,
+              "side": "right",
+              "normal_min_N": 150.53460681387006,
+              "nominal_station_m": 7.0566407804797215,
+              "station_span_mm": 2.155501715299657
+            },
+            {
+              "start_s": 38.086,
+              "end_s": 38.334,
+              "side": "left",
+              "normal_min_N": 149.63725607116436,
+              "nominal_station_m": 7.112117776063858,
+              "station_span_mm": 2.05375690992593
+            },
+            {
+              "start_s": 38.466,
+              "end_s": 38.714,
+              "side": "right",
+              "normal_min_N": 110.84064368462552,
+              "nominal_station_m": 7.167459129943511,
+              "station_span_mm": 2.3531038303827856
+            },
+            {
+              "start_s": 38.844,
+              "end_s": 39.094,
+              "side": "left",
+              "normal_min_N": 149.53338845564346,
+              "nominal_station_m": 7.222914086427446,
+              "station_span_mm": 2.082200368942466
+            },
+            {
+              "start_s": 39.226,
+              "end_s": 39.474000000000004,
+              "side": "right",
+              "normal_min_N": 133.334897865758,
+              "nominal_station_m": 7.278290558867684,
+              "station_span_mm": 2.3548225745058105
+            },
+            {
+              "start_s": 39.604,
+              "end_s": 39.854,
+              "side": "left",
+              "normal_min_N": 126.24306071062524,
+              "nominal_station_m": 7.3340108784109415,
+              "station_span_mm": 2.003239988292549
+            },
+            {
+              "start_s": 39.986000000000004,
+              "end_s": 40.234,
+              "side": "right",
+              "normal_min_N": 112.12719393389908,
+              "nominal_station_m": 7.389414909043548,
+              "station_span_mm": 2.352234500405004
+            },
+            {
+              "start_s": 40.366,
+              "end_s": 40.614000000000004,
+              "side": "left",
+              "normal_min_N": 149.519099954593,
+              "nominal_station_m": 7.444951734247716,
+              "station_span_mm": 2.065280771295974
+            },
+            {
+              "start_s": 40.746,
+              "end_s": 40.994,
+              "side": "right",
+              "normal_min_N": 136.0741702705916,
+              "nominal_station_m": 7.5002717542752855,
+              "station_span_mm": 2.437923130571562
+            },
+            {
+              "start_s": 41.124,
+              "end_s": 41.372,
+              "side": "left",
+              "normal_min_N": 149.67859512069262,
+              "nominal_station_m": 7.5558341501491,
+              "station_span_mm": 2.051544992964338
+            },
+            {
+              "start_s": 41.508,
+              "end_s": 41.754,
+              "side": "right",
+              "normal_min_N": 128.70631213077016,
+              "nominal_station_m": 7.611180977177069,
+              "station_span_mm": 2.2137382417222184
+            },
+            {
+              "start_s": 41.886,
+              "end_s": 42.134,
+              "side": "left",
+              "normal_min_N": 146.80189666005555,
+              "nominal_station_m": 7.666987409980779,
+              "station_span_mm": 2.0145596233920315
+            },
+            {
+              "start_s": 42.266,
+              "end_s": 42.514,
+              "side": "right",
+              "normal_min_N": 111.78017593546352,
+              "nominal_station_m": 7.722322769033665,
+              "station_span_mm": 2.351650673709571
+            },
+            {
+              "start_s": 42.644,
+              "end_s": 42.894,
+              "side": "left",
+              "normal_min_N": 149.66758511050833,
+              "nominal_station_m": 7.777660551484261,
+              "station_span_mm": 2.11882519061124
+            },
+            {
+              "start_s": 43.026,
+              "end_s": 43.276,
+              "side": "right",
+              "normal_min_N": 132.37643529797566,
+              "nominal_station_m": 7.833227598635162,
+              "station_span_mm": 2.1604557219863096
+            },
+            {
+              "start_s": 43.408,
+              "end_s": 43.656,
+              "side": "left",
+              "normal_min_N": 135.7264056606061,
+              "nominal_station_m": 7.884872442509816,
+              "station_span_mm": 3.1092874599130127
+            },
+            {
+              "start_s": 43.792,
+              "end_s": 44.036,
+              "side": "right",
+              "normal_min_N": 131.49957610531695,
+              "nominal_station_m": 7.9282456724482895,
+              "station_span_mm": 2.3560618058269256
+            }
+          ],
+          "transfers": 26,
+          "alternate_step_mm": [
+            56.1533728489394,
+            55.23363550013016,
+            55.5291772363784,
+            55.60517836967982,
+            55.431237642677544,
+            55.34173375379403,
+            55.72758885285545,
+            55.353987108695435,
+            55.41149693392988,
+            55.636822315943135,
+            55.476995584136546,
+            55.341353879653,
+            55.454956483934836,
+            55.37647244023791,
+            55.720319543257624,
+            55.404030632606904,
+            55.53682520416725,
+            55.32002002756986,
+            55.56239587381473,
+            55.34682702796889,
+            55.80643280370978,
+            55.335359052886446,
+            55.33778245059562,
+            55.56704715090088,
+            51.64484387465418,
+            43.37322993847348
+          ],
+          "same_foot_stride_mm": [
+            111.38700834906956,
+            110.76281273650856,
+            111.13435560605822,
+            111.03641601235736,
+            110.77297139647158,
+            111.06932260664948,
+            111.08157596155088,
+            110.76548404262532,
+            111.04831924987302,
+            111.11381790007968,
+            110.81834946378954,
+            110.79631036358784,
+            110.83142892417274,
+            111.09679198349554,
+            111.12435017586452,
+            110.94085583677415,
+            110.85684523173711,
+            110.88241590138459,
+            110.90922290178362,
+            111.15325983167867,
+            111.14179185659623,
+            110.67314150348207,
+            110.9048296014965,
+            107.21189102555506,
+            95.01807381312766
+          ]
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "notes": [
+    "Fixed interval is [12,5) complete gait cycles before scheduled withdrawal, in chronological order.",
+    "One straight only for the sphere and every loaded foot. More than 1e-8 N marks a loaded foot. A second face, even unloaded, disqualifies it.",
+    "Each loaded body normal angle within 1e-5 degrees of 19 degrees. Sphere, combined sole and driving contact loads above 10 N each.",
+    "Driving contact is the chest for relay, and the sum of palms for pure. Pure also requires zero chest load throughout.",
+    "Dominance changes require 100 ms at 75 percent of combined normal load. For hand exchanges the dominant palm must also have 10 N.",
+    "Sole force ratios use per-foot resultant above 10 N, projected into straight-face axes. The longest run is descriptive only."
+  ]
+}

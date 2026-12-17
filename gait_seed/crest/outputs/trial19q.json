@@ -1,0 +1,491 @@
+{
+  "cycles": 7,
+  "cycle_limits": [
+    50.0,
+    57.0
+  ],
+  "before_s": 14.72,
+  "same_history": {
+    "qpos": true,
+    "qvel": true,
+    "ctrl": true,
+    "tau": true,
+    "pad_N": true,
+    "sole_metrics": true,
+    "chest_N": true,
+    "w_foot": true,
+    "w_hand": true,
+    "moment_cost": true,
+    "heel_toe_gap_m": true,
+    "pad_delta": true,
+    "sole_cap_N": true
+  },
+  "matched_initial_steps": 7360,
+  "support_cap_schedule_steps": 25630,
+  "same_xml_hash": "9e21e834ac17c1e67255d459fd125f2530a49dd85225ce3990a238ffdbe3dff9",
+  "pilot": {
+    "capture": false,
+    "longitudinal": 0.0,
+    "fore_trim": 0.0,
+    "shift_x": 0.0,
+    "shift_z": 0.0,
+    "lateral": 0.0,
+    "increase": 0.0,
+    "lift": 0.0,
+    "load": 0.0,
+    "follow": 0.0
+  },
+  "landing": {
+    "kp": 1.12,
+    "kd": 0.28,
+    "tau": 0.06,
+    "cap": 0.085,
+    "use_reserve": 1.0,
+    "lead": 0.75,
+    "trim_x": 0.008,
+    "nudge": -0.45,
+    "boost": -1.0,
+    "yaw": -1.3
+  },
+  "sustained": null,
+  "loads": {
+    "relay": {
+      "name": "tower19x",
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "interval_s": [
+        38.78,
+        44.1
+      ],
+      "n": 2660,
+      "ball_mass_kg": 30.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 19.0,
+      "loaded_sole_grade_deg": [
+        19.000000000392905,
+        19.00000000039292
+      ],
+      "gravity_demand_N": 95.81470785833103,
+      "mean_hand_drive_N": 47.864318356737364,
+      "mean_chest_drive_N": 51.71864127056058,
+      "mean_ball_ground_drive_N": -3.764880615417239,
+      "mean_drive_N": 99.58295962729794,
+      "mean_direct_N": 101.51007955280242,
+      "mean_moment_over_R_N": -1.9271199255044795,
+      "mean_robot_on_sphere_slope_N": [
+        101.51007955280232,
+        -0.0035173394045153353,
+        0.03986757975209343
+      ],
+      "mean_foot_reaction_slope_N": [
+        207.99895246225074,
+        -0.011007963498603654,
+        309.3359560813136
+      ],
+      "rate_of_sphere_rolling_momentum_N": 0.0033711535496604213,
+      "rate_of_robot_linear_momentum_N": [
+        0.00020956460560809997,
+        -0.006806036876854424,
+        -0.0009431207017831818
+      ],
+      "mean_robot_force_closure_error_N": [
+        0.002937331738440755,
+        -0.0006845872172338945,
+        0.04002782981900224
+      ],
+      "mean_ball_rolling_error_N": 1.4210854715202004e-14,
+      "max_force_reciprocity_error_N": 5.684341886080802e-14,
+      "simple_central_force_ratio": 0.6541498862846922,
+      "measured_uphill_over_normal": 0.6724047055414892,
+      "mean_speed_m_s": 0.1460475799018145,
+      "pressure_tile_support_p05_p50_p95": [
+        4.11814827020452,
+        7.749842112695907,
+        8.913006737680618
+      ],
+      "single_tile_above_80pct_fraction": 0.00033046926635822867,
+      "loaded_palm_frames": 3026,
+      "broad_palm_fraction": 0.9993390614672836,
+      "strict_palm_fraction": 0.9993390614672836,
+      "peak_foot_sum_N": 621.4139595098707
+    },
+    "control": {
+      "name": "palm19Q",
+      "qhash": "d0e8f6e6bea751dc47d39af2536bf335d4eee1871fa494dfa7ea3157322eee6c",
+      "interval_s": [
+        38.78,
+        44.1
+      ],
+      "n": 2660,
+      "ball_mass_kg": 30.0,
+      "robot_mass_kg": 33.341142000000005,
+      "reference_grade_deg": 19.0,
+      "loaded_sole_grade_deg": [
+        19.000000000392905,
+        19.00000000039292
+      ],
+      "gravity_demand_N": 95.81470785833103,
+      "mean_hand_drive_N": 99.66800253614578,
+      "mean_chest_drive_N": 0.0,
+      "mean_ball_ground_drive_N": -3.7808193571973168,
+      "mean_drive_N": 99.66800253614578,
+      "mean_direct_N": 89.81621073646689,
+      "mean_moment_over_R_N": 9.851791799678871,
+      "mean_robot_on_sphere_slope_N": [
+        89.81621073646706,
+        -0.011333785324712017,
+        11.192441834054526
+      ],
+      "mean_foot_reaction_slope_N": [
+        196.29294219548862,
+        0.10712577898456023,
+        320.4885409768993
+      ],
+      "rate_of_sphere_rolling_momentum_N": 0.07247532061741431,
+      "rate_of_robot_linear_momentum_N": [
+        -0.004013791433536197,
+        0.11797734879617233,
+        0.028468963108357274
+      ],
+      "mean_robot_force_closure_error_N": [
+        -0.004980762649267833,
+        0.00048221551309991784,
+        0.010626387292072832
+      ],
+      "mean_ball_rolling_error_N": 0.0,
+      "max_force_reciprocity_error_N": 5.684341886080802e-14,
+      "simple_central_force_ratio": 0.6541498862846922,
+      "measured_uphill_over_normal": 0.6124803763565367,
+      "mean_speed_m_s": 0.14611134377204665,
+      "pressure_tile_support_p05_p50_p95": [
+        4.4555049097983375,
+        7.880427181980475,
+        8.856834850644328
+      ],
+      "single_tile_above_80pct_fraction": 0.0005141388174807198,
+      "loaded_palm_frames": 3890,
+      "broad_palm_fraction": 0.9938303341902314,
+      "strict_palm_fraction": 0.9938303341902314,
+      "peak_foot_sum_N": 713.980589150217
+    }
+  },
+  "relay": {
+    "trace": "tower19x",
+    "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+    "start_s": 38.78,
+    "stop_exclusive_s": 44.1,
+    "frames": 2660,
+    "duration_s": 5.32,
+    "grade_deg": 19.0,
+    "height_gain_m": 0.25295815261833465,
+    "speed_m_s": 0.14604757990181447,
+    "torso_angle_deg": [
+      40.37306118205919,
+      40.800440665274074,
+      41.536785629005855
+    ],
+    "foot_min_N": 124.72106595892575,
+    "foot_slip_mm_s": 11.092094644662584,
+    "palm_slip_mm_s": 51.02520907835691,
+    "chest_slip_mm_s": 187.60257990126263,
+    "minimum_contact_N": 50.69673938805285,
+    "mean_palm_N": 46.8879506494859,
+    "mean_chest_N": 57.71235108722708,
+    "chest_normal_fraction": 0.5517417266395036,
+    "chest_10N_fraction": 1.0,
+    "longest_chest_at_most_10N_ms": 0.0,
+    "time_averaged_effort_N": {
+      "left": 23.71873178935716,
+      "right": 24.145586567380175,
+      "floor": -3.764880615417238,
+      "other": 0.0,
+      "chest": 51.71864127056059
+    },
+    "mean_robot_effort_N": 99.58295962729791,
+    "chest_rolling_fraction": 0.5193523215630892,
+    "object_work_J": {
+      "left": 18.466746588786027,
+      "right": 18.73051574731755,
+      "floor": -3.13811378847272,
+      "other": 0.0,
+      "chest": 40.387581420582116
+    },
+    "chest_work_fraction": 0.5205601953294107,
+    "positive_joint_J_per_rise_m": 2875.252765642469,
+    "joint_metrics": {
+      "shoulders": {
+        "peak_abs_Nm": 18.580013177788743,
+        "peak_fraction": 0.7432005271115497,
+        "p95_abs_Nm": 10.027451324892848,
+        "rms_Nm": 5.1309359666621495,
+        "positive_J": 220.27880785506676,
+        "negative_J": -16.07626666755553,
+        "absolute_J": 236.3550745226223,
+        "net_J": 204.20254118751126
+      },
+      "elbows": {
+        "peak_abs_Nm": 16.383261054903535,
+        "peak_fraction": 0.6553304421961414,
+        "p95_abs_Nm": 14.40960304562545,
+        "rms_Nm": 8.78678256301906,
+        "positive_J": 200.2589046021203,
+        "negative_J": -0.6241645545886201,
+        "absolute_J": 200.88306915670893,
+        "net_J": 199.6347400475317
+      },
+      "all_wrists": {
+        "peak_abs_Nm": 2.176864141754993,
+        "peak_fraction": 0.43537282835099866,
+        "p95_abs_Nm": 1.54615705182893,
+        "rms_Nm": 0.7016304588158392,
+        "positive_J": 15.82606818544419,
+        "negative_J": -4.867296780660439,
+        "absolute_J": 20.693364966104628,
+        "net_J": 10.95877140478375
+      },
+      "wrist_pitch_yaw": {
+        "peak_abs_Nm": 2.176864141754993,
+        "peak_fraction": 0.43537282835099866,
+        "p95_abs_Nm": 1.5997815037925185,
+        "rms_Nm": 0.7754618206374592,
+        "positive_J": 10.265092129806709,
+        "negative_J": -4.80017237776047,
+        "absolute_J": 15.065264507567178,
+        "net_J": 5.46491975204624
+      },
+      "arms": {
+        "peak_abs_Nm": 18.580013177788743,
+        "peak_fraction": 0.7432005271115497,
+        "p95_abs_Nm": 11.554999077792953,
+        "rms_Nm": 4.745884162603452,
+        "positive_J": 436.36378064263124,
+        "negative_J": -21.567728002804586,
+        "absolute_J": 457.9315086454359,
+        "net_J": 414.7960526398267
+      },
+      "torso": {
+        "peak_abs_Nm": 31.44487965774409,
+        "peak_fraction": 0.6288975931548818,
+        "p95_abs_Nm": 22.502134170544807,
+        "rms_Nm": 11.917075102122125,
+        "positive_J": 25.84331207894774,
+        "negative_J": -11.613749843895834,
+        "absolute_J": 37.45706192284358,
+        "net_J": 14.229562235051905
+      },
+      "legs": {
+        "peak_abs_Nm": 61.62899435481003,
+        "peak_fraction": 0.632052751264376,
+        "p95_abs_Nm": 30.330357836165152,
+        "rms_Nm": 12.97267915063647,
+        "positive_J": 265.1115351860975,
+        "negative_J": -41.1944958786348,
+        "absolute_J": 306.3060310647323,
+        "net_J": 223.9170393074627
+      },
+      "all": {
+        "peak_abs_Nm": 61.62899435481003,
+        "peak_fraction": 0.7432005271115497,
+        "p95_abs_Nm": 20.629754161247078,
+        "rms_Nm": 9.757159563889939,
+        "positive_J": 727.3186279076765,
+        "negative_J": -74.37597372533521,
+        "absolute_J": 801.6946016330116,
+        "net_J": 652.9426541823414
+      }
+    },
+    "corrected_steps_whole": 205,
+    "corrected_steps_window": 0,
+    "max_position_correction_rad": 0.2341910422614033,
+    "max_torque_correction_Nm": 13.2745086581539,
+    "foot_and_ball_nominal_contact_angle_fraction": 1.0,
+    "both_foot_peak_N": 621.4139595098707
+  },
+  "control": {
+    "trace": "palm19Q",
+    "qhash": "d0e8f6e6bea751dc47d39af2536bf335d4eee1871fa494dfa7ea3157322eee6c",
+    "start_s": 38.78,
+    "stop_exclusive_s": 44.1,
+    "frames": 2660,
+    "duration_s": 5.32,
+    "grade_deg": 19.0,
+    "height_gain_m": 0.25313488156288294,
+    "speed_m_s": 0.1461113437720466,
+    "torso_angle_deg": [
+      27.303041211344773,
+      27.92744181410314,
+      28.515037605874554
+    ],
+    "foot_min_N": 77.08105978885828,
+    "foot_slip_mm_s": 11.991405061052056,
+    "palm_slip_mm_s": 38.687004978102934,
+    "chest_slip_mm_s": null,
+    "minimum_contact_N": 26.0465918892507,
+    "mean_palm_N": 91.20893942279783,
+    "mean_chest_N": 0.0,
+    "chest_normal_fraction": 0.0,
+    "chest_10N_fraction": 0.0,
+    "longest_chest_at_most_10N_ms": 5320.0,
+    "time_averaged_effort_N": {
+      "left": 49.587149155735645,
+      "right": 50.08085338041033,
+      "floor": -3.7808193571973185,
+      "other": 0.0,
+      "chest": 0.0
+    },
+    "mean_robot_effort_N": 99.66800253614578,
+    "chest_rolling_fraction": 0.0,
+    "object_work_J": {
+      "left": 39.05850272775476,
+      "right": 39.06265953408224,
+      "floor": -3.5605011219752196,
+      "other": 0.0,
+      "chest": 0.0
+    },
+    "chest_work_fraction": 0.0,
+    "positive_joint_J_per_rise_m": 2499.7943321282,
+    "joint_metrics": {
+      "shoulders": {
+        "peak_abs_Nm": 24.500001973243187,
+        "peak_fraction": 0.9800000789297275,
+        "p95_abs_Nm": 23.748820562627166,
+        "rms_Nm": 9.161983414938273,
+        "positive_J": 162.2457470511858,
+        "negative_J": -26.38771988093059,
+        "absolute_J": 188.63346693211636,
+        "net_J": 135.85802717025518
+      },
+      "elbows": {
+        "peak_abs_Nm": 13.726641260812517,
+        "peak_fraction": 0.5490656504325007,
+        "p95_abs_Nm": 10.664701712738557,
+        "rms_Nm": 6.059386282257157,
+        "positive_J": 109.27110525487636,
+        "negative_J": -1.105716972900387,
+        "absolute_J": 110.37682222777676,
+        "net_J": 108.16538828197598
+      },
+      "all_wrists": {
+        "peak_abs_Nm": 3.2101492346274343,
+        "peak_fraction": 0.6420298469254868,
+        "p95_abs_Nm": 2.5816737411415915,
+        "rms_Nm": 1.1766137362080629,
+        "positive_J": 26.1269830057277,
+        "negative_J": -11.79461266260469,
+        "absolute_J": 37.92159566833239,
+        "net_J": 14.332370343123007
+      },
+      "wrist_pitch_yaw": {
+        "peak_abs_Nm": 3.2101492346274343,
+        "peak_fraction": 0.6420298469254868,
+        "p95_abs_Nm": 2.7229705036269998,
+        "rms_Nm": 1.4072233552488662,
+        "positive_J": 19.350828112429483,
+        "negative_J": -11.31177822324364,
+        "absolute_J": 30.662606335673125,
+        "net_J": 8.039049889185842
+      },
+      "arms": {
+        "peak_abs_Nm": 24.500001973243187,
+        "peak_fraction": 0.9800000789297275,
+        "p95_abs_Nm": 15.237474428542823,
+        "rms_Nm": 6.466344099115034,
+        "positive_J": 297.64383531178987,
+        "negative_J": -39.28804951643566,
+        "absolute_J": 336.9318848282255,
+        "net_J": 258.35578579535417
+      },
+      "torso": {
+        "peak_abs_Nm": 42.41352417394124,
+        "peak_fraction": 0.8482704834788248,
+        "p95_abs_Nm": 34.371170081426776,
+        "rms_Nm": 16.89538073357984,
+        "positive_J": 14.099251668637448,
+        "negative_J": -8.210689430924905,
+        "absolute_J": 22.309941099562355,
+        "net_J": 5.888562237712545
+      },
+      "legs": {
+        "peak_abs_Nm": 88.22691617958142,
+        "peak_fraction": 0.7535926728716814,
+        "p95_abs_Nm": 32.826127180266596,
+        "rms_Nm": 14.762184138551188,
+        "positive_J": 321.0420552144106,
+        "negative_J": -57.01767728258406,
+        "absolute_J": 378.0597324969947,
+        "net_J": 264.02437793182656
+      },
+      "all": {
+        "peak_abs_Nm": 88.22691617958142,
+        "peak_fraction": 0.9800000789297275,
+        "p95_abs_Nm": 26.469789068065484,
+        "rms_Nm": 11.827520684896536,
+        "positive_J": 632.7851421948379,
+        "negative_J": -104.51641622994464,
+        "absolute_J": 737.3015584247826,
+        "net_J": 528.2687259648933
+      }
+    },
+    "corrected_steps_whole": 1,
+    "corrected_steps_window": 0,
+    "max_position_correction_rad": 0.1674222620283352,
+    "max_torque_correction_Nm": 12.55666965212514,
+    "foot_and_ball_nominal_contact_angle_fraction": 0.9590225563909774,
+    "both_foot_peak_N": 713.980589150217
+  },
+  "relative_change_relay_vs_control": {
+    "shoulders": {
+      "peak_abs_Nm": -0.2416321762716489,
+      "rms_Nm": -0.4399754142431267,
+      "positive_J": 0.3576861758081864,
+      "absolute_J": 0.2529859009996329
+    },
+    "elbows": {
+      "peak_abs_Nm": 0.19353749716438395,
+      "rms_Nm": 0.45011097720377236,
+      "positive_J": 0.8326794090259604,
+      "absolute_J": 0.8199751098302224
+    },
+    "all_wrists": {
+      "peak_abs_Nm": -0.3218807031544011,
+      "rms_Nm": -0.4036866668945903,
+      "positive_J": -0.3942634638689545,
+      "absolute_J": -0.45431186105427335
+    },
+    "wrist_pitch_yaw": {
+      "peak_abs_Nm": -0.3218807031544011,
+      "rms_Nm": -0.4489419055297591,
+      "positive_J": -0.4695269850899454,
+      "absolute_J": -0.5086763224677308
+    },
+    "arms": {
+      "peak_abs_Nm": -0.2416321762716489,
+      "rms_Nm": -0.26606377732775455,
+      "positive_J": 0.466060199720006,
+      "absolute_J": 0.3591219153357905
+    },
+    "torso": {
+      "peak_abs_Nm": -0.2586119576202597,
+      "rms_Nm": -0.29465483554112837,
+      "positive_J": 0.8329562934488166,
+      "absolute_J": 0.6789404219260067
+    },
+    "legs": {
+      "peak_abs_Nm": -0.30147173874504085,
+      "rms_Nm": -0.12122223724614412,
+      "positive_J": -0.17421555562544422,
+      "absolute_J": -0.18979461514810436
+    },
+    "all": {
+      "peak_abs_Nm": -0.30147173874504085,
+      "rms_Nm": -0.1750460790696734,
+      "positive_J": 0.14939270758625245,
+      "absolute_J": 0.08733610077510545
+    }
+  },
+  "notes": [
+    "Fixed phase from 12 complete cycles before planned withdrawal to 5 cycles before it.",
+    "Both runs share terrain, physical contacts, arm and foot geometry, actuator settings, initial history and nominal support caps.",
+    "Contact-angle fractions are per-body measured normal-load-weighted values. The independent palm_contact report additionally rejects any second geometric ground face.",
+    "Actuator work integrates signed torque times measured joint travel. Positive values exclude regeneration and electrical losses."
+  ]
+}

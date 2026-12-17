@@ -21,12 +21,20 @@ class Twin:
             meta=json.loads(str(z['meta']))
             assert meta['scene']['dt']==.002
             assert hashlib.sha256(z['qpos'].tobytes()).hexdigest()==meta['qhash']
+        metrics=json.loads(report.read_text(encoding='utf8')) if report else None
+        self.identical=float(metrics.get('before_s',15.48)) if metrics else 15.48
+        same=round(self.identical*500)
+        assert 0<same<=len(a['t'])
+        self.window=tuple(metrics['control'][k] for k in ('start_s','stop_exclusive_s')) if metrics else (19.78,25.10)
+        self.hit=np.flatnonzero(b['chest_N']>=10.)
+        self.first,self.last=b['t'][self.hit[[0,-1]]]
         for key in ('qpos','qvel','ctrl','tau','pad_N','chest_N'):
-            np.testing.assert_array_equal(a[key][:7740],b[key][:7740])
+            np.testing.assert_array_equal(a[key][:same],b[key][:same])
         xmls=[x.with_name(x.stem+'_scene.xml') for x in (p,h)]
         assert xmls[0].read_bytes()==xmls[1].read_bytes()
         assert a['chest_N'].max()==0
         assert np.array_equal(a['t'],b['t'])
+        assert .76<=start<stop<=len(a['t'])*.002
         self.k=np.arange(round(start*500),round(stop*500),10//rate)
         self.t=a['t'][self.k]
         hill=Summit(Hill(**meta['hill']))
@@ -48,16 +56,16 @@ class Twin:
         # The plotted peak is across all 500 Hz samples in the PRECEDING
         # gait period, not just the currently visible frame.
         self.peaks=np.zeros((2,len(self.t),2))
-        metrics=json.loads(report.read_text(encoding='utf8')) if report else None
+        left,right=[round(t*500) for t in self.window]
         for j,z in enumerate([a,b]):
             for i,idx in enumerate(([15,16,17,22,23,24],list(range(12)))):
                 arr=np.max(abs(z['tau'][:,idx]),axis=1)
                 self.peaks[j,:,i]=np.lib.stride_tricks.sliding_window_view(arr,380)[self.k-379].max(1)
-                peak=arr[9890:12550].max()
+                peak=arr[left:right].max()
                 if metrics:
                     row=metrics[('control','relay')[j]]
                     assert row['qhash']==json.loads(str(z['meta']))['qhash']
-                    assert (row['start_s'],row['stop_exclusive_s'])==(19.78,25.10)
+                    assert (row['start_s'],row['stop_exclusive_s'])==self.window
                     exp=row['joint_metrics'][('shoulders','legs')[i]]['peak_abs_Nm']
                     np.testing.assert_allclose(peak,exp,atol=1.e-7)
                 else:assert abs(peak-((23.5,70.83),(14.03,102.52))[j][i])<.01,peak
@@ -77,7 +85,8 @@ class Twin:
         im=self.chart.copy()
         D=ImageDraw.Draw(im)
         text(D,1885,42,f'{t:05.2f} s    /    {1/self.rate:g}×',34,WHITE,True,'rm')
-        phase='分叉前' if t<15.48 else '靠近中' if t<18.548 else '胸垫参与' if t<26.578 else '回到手推'
+        phase='相同动作' if t<self.identical else '靠近中' if t<self.first else '回到手推' if t>self.last else '胸垫参与' if self.force[1,k,1]>=10. else '胸垫卸力'
+        if self.window[0]<=t<self.window[1]:phase='对照时段'
         for j,color in enumerate([MINT,GOLD]):
             x=33+952*j
             im.paste(self.v.draw(self.q[j,k],(self.focus[k],4.30,-11.,3.,31.8)),(17+952*j,147))
@@ -95,11 +104,13 @@ if __name__=='__main__':
     p.add_argument('hands',type=Path)
     p.add_argument('chest',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--start',type=float,default=12.)
+    p.add_argument('--stop',type=float,default=32.)
     p.add_argument('--slow',type=int,default=1)
     p.add_argument('--frames',type=float,nargs='+')
     p.add_argument('--report',type=Path)
     o=p.parse_args()
-    film=Twin(o.hands,o.chest,rate=o.slow,report=o.report)
+    film=Twin(o.hands,o.chest,start=o.start,stop=o.stop,rate=o.slow,report=o.report)
     if o.frames:
         for t in o.frames:
             k=int(np.argmin(abs(film.t-t)))

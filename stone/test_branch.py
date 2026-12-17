@@ -6,7 +6,7 @@ from .model import build
 from .engine import Single
 from .task import make_task
 
-def test(summit=False,gentle=False):
+def test(summit=False,gentle=False,high=0):
     torch.set_num_threads(1)
     sc,task=pair('relay17' if summit else 'ramp16')
     alternate='summit_palm17' if summit else 'hands16'
@@ -14,14 +14,19 @@ def test(summit=False,gentle=False):
         assert summit
         sc,task=pair('soft17')
         alternate='softPalm'
+    if high:
+        assert summit and not gentle
+        sc,task=pair({18:'sharp18',19:'tower19'}[high])
+        alternate={18:'sharpPalm',19:'towerPalm'}[high]
+        task=replace(task,deck_weight=1.,contact_window=1)
     if summit:task=replace(task,landing=.75,reserve=.035,mobility=1.35)
     settings=[task,replace(task,motion=alternate),replace(task,alternate=alternate)]
     def create(t):
         return make_task(Single(build(sc),sc.dt,True),sc,t)
     a,b,mix=map(create,settings)
     print('last causal tick',mix.choice_deadline,mix.choice_deadline*.02,flush=True)
-    assert (mix.choice_deadline==763 if summit else 739<=mix.choice_deadline<750)
-    for phase in (0.,.35,.42,.65,.78,.98):
+    assert (mix.choice_deadline==(725 if high==19 else 763) if summit else 739<=mix.choice_deadline<750)
+    for phase in (0.,.35,.42,.65,.78,.865,.867,.871,.98):
         for k,src in enumerate([a,b]):
             mix.cfg.branch=k
             mix.cfg.start_phase=src.cfg.start_phase=phase
@@ -54,3 +59,5 @@ if __name__=='__main__':
     test()
     test(True)
     test(True,True)
+    test(True,high=18)
+    test(True,high=19)

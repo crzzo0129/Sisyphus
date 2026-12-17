@@ -5,6 +5,7 @@ before the costlier independent force, geometry and work audit.
 """
 from .screen import Meter,Recording,actor_for,setup
 from .model import build,Scene
+from .push_metrics import release_stats,endpoints,prefix_features
 from .hill import profile_for
 from .task import make_task,Task
 from dataclasses import replace
@@ -163,6 +164,7 @@ def metrics(m,s,q,v,f,tau,dt,done,relay=False):
                 all_other.max()<1.e-5 and f[:,27].min()>10. and feet.min()>10.)
     strict=bool(path_ok and slope.any() and hands[slope].min()>=10.)
     engaged=bool(path_ok and locked.any() and hands[locked].min()>=10. and catch*dt<=.05)
+    intervals=release_stats(pad.sum(1)+f[:,19],slope,path,dt)
     return dict(seconds=round(n*dt,5),horizon=bool(done),deck_s=ball_on,rise_m=rise,
            beyond_m=float(station[-1]),sole_beyond_m=float(rear),release_s=letgo,coast_m=after,
            rollback_horizontal_m=towards,lateral_m=lateral,min_joint_gap_rad=joint_min,knee_min_rad=knee,
@@ -174,7 +176,7 @@ def metrics(m,s,q,v,f,tau,dt,done,relay=False):
            peak_joint=m.joint(1+int(hit_j)).name,peak_s=float(hit_t*dt),
            ball_mps=ball,body_mps=body,spin_rad_s=spin,work_J=work,
            stable=stable,path=path_ok,loaded=strict,engaged=engaged,clean=bool(strict and not sat_ms),
-           checksum=sha256(q[:-1].tobytes()).hexdigest())
+           checksum=sha256(q[:-1].tobytes()).hexdigest(),**intervals)
 
 def toward_ok(rollback,lateral):
     return rollback<.02 and lateral<.1
@@ -249,6 +251,11 @@ def trial(item,inspect=None):
                worst_ground=m.geom(g.worst_shape).name if g.worst_shape>=0 else None,
                curved_impulse=g.total,pass_normals=bool(g.max_error.max()<2.),
                passed=bool(out['clean'] and g.max_error.max()<2.))
+    out.update(endpoints(out))
+    out.update(prefix_features(q,v,F,tau,decision,r.dec,test.dt))
+    out.update(shoulder_busy_s=float((abs(shoulder).max(1)>=22.5).sum()*test.dt),
+               shoulder_p95_Nm=float(np.quantile(abs(shoulder).max(1),.95)),
+               mean_sole_slip=float(F[:,24:26].sum()/max(1.,F[:,22:24].sum())))
     return dict(checkpoint=Path(name).stem,steps=record['steps'],motion=cfg.motion,mass=mass,
                 rolling_mm=resist,shoe_mu=test.shoe_mu,seed=seed,reserve=cfg.reserve,single=single,**out)
 

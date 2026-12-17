@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "name": "palm19T",
+      "reason": "complete",
+      "frames": 51130,
+      "hashes": {
+        "F": "6d72658f0f0f8c4671007de31ab0b7b2d991297d26fd5be10f4651df63fca965",
+        "F_chest_world": "fb40234d3d42f3a5ecc580f208468792087a70b2d7b1f0b237298422fd344a83",
+        "M": "f45d21ea80ce2f990029aa2cdee08b662bbb845f72f28814cddd4e001c9e72f9",
+        "M_chest_world": "fb40234d3d42f3a5ecc580f208468792087a70b2d7b1f0b237298422fd344a83",
+        "act": "414dd7eb4d63ef7ed8bdd1a651a9d4f24ade540d69354a315615c5e6818a956f",
+        "alpha": "6b5a7a7a5b1ec6575d7f0f53a542b1bf382f2cc353cb5cfb7771d626e8a3bc29",
+        "bad": "6b5a7a7a5b1ec6575d7f0f53a542b1bf382f2cc353cb5cfb7771d626e8a3bc29",
+        "ball_station": "af2dde0f5215a5901306c40b1937be30a7522a0ceb040b43dfa3eddfb83dadea",
+        "base": "ed0d8008f63fca97cf7c9e0c1cf98b22d778b9a62be7aff4557e4312e24f7bd9",
+        "blend": "6136027c99a3904842df4285cc6c5bce062f1e996237f89f5730c2dcaeee5958",
+        "bref": "8f8a381a1733d3ac1c4ecdd145c8d4ecad846bc77628808e2cb5fe2c30dd522f",
+        "chest_N": "6b5a7a7a5b1ec6575d7f0f53a542b1bf382f2cc353cb5cfb7771d626e8a3bc29",
+        "chest_ref": "6b5a7a7a5b1ec6575d7f0f53a542b1bf382f2cc353cb5cfb7771d626e8a3bc29",
+        "ctrl": "141d8f63fd26cf30a5a428da3a53dcf0a768ad05ca4b9b9c557bb82e49cc025f",
+        "eq": "931129e9db921a7ddcc9f0d9302553746fdaaf3b0ee68c1710f3998970244326",
+        "err": "86570c5a1b1e5109c5e00df2cc81cc3370f87e56fe6b69115a7c433920939ba5",
+        "gap": "ff2a398927e129e5e94945e01bfbaf71e5395eaa0e0b185dded9bbb17e82308e",
+        "gap_ref": "ff2a398927e129e5e94945e01bfbaf71e5395eaa0e0b185dded9bbb17e82308e",
+        "grade": "8d362da60c71fe13dcc17b58265acdf883632f266d81681e3407b27a93998e9f",
+        "grade_ball": "73ef4d9608798d10957e956c0873780efe8a5178cdebb706e7c279e2b16d87c7",
+        "heel_toe_gap_m": "00b704a0429f84e3c780452c5feb957a84a17fa98e72ff8e478329fad2b4fcb2",
+        "moment_cost": "cac8ceb59ffeed756870126390c01ad4e4c11e822c0aa72a9d225f796ca054fb",
+        "pad_N": "aa9317adee834753e82675abe1db9ecc3acf58d8e92f7cfb617c2212ead840fc",
+        "pad_delta": "a0ff824735704ee0c4cc1e04d7a6ebd1e952e953fd657fc8761851dca1be03bb",
+        "qpos": "ceb5724ae911c5a564cb90581f0cac7bde335b77ee84aad767dec4db1beeae61",
+        "qvel": "83a2c7dcd2e143e0ed18c6c72a4a1fcc98a3a8d09e5c0c37125c5ce3cad811bd",
+        "sol": "017cbb078dc9c118d650de37ba6e920072af2f9da1cda4eca1c5f7a761c210e3",
+        "sole_cap_N": "507a78c75fefbe9df28496df1ec17e59816b1a927f2426e6e12ad3f96465f120",
+        "sole_metrics": "0077af466dbee345c61e10a2fe523b1cabe1b4230fe36f031cc0e770a92aa700",
+        "station": "be7fb8b0e785a233893759afd0df7e70963c7138c8e1a2e5c892a606c2a92956",
+        "t": "610fc22ac74c8662e9b54de74aac4349480fabe0543e4ec140cc88eee4ea8787",
+        "tau": "249bc82190510a4458ef7e5cc6f85fe1f81bfce3804fc0522511052144d1aa97",
+        "viol": "8961818eae5f8cd3dd8153461aa35197be8642e28d8c766ada66070a60c46340",
+        "w_foot": "0628b0efe63451998998468c400ab45726ce4cd7bde1884d5f6dfd3f9aa12371",
+        "w_hand": "ddba9a10d55a0e2ba8db276f472be2f5f3973de43f64a26327d2e46fd62c3dd8"
+      },
+      "recipe": "palm19T.json",
+      "recipe_sha256": "71da08a74792d199bb15ce99b40c0c4baf13239c53f43dc25e8a1c78baa1c0e2",
+      "script_sha256": "938d17bb9c3e93ee294920478059f17be79bd2d5f063ef9b372918cfd27bba1b"
+    }
+  ]
+}

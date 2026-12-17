@@ -1,0 +1,77 @@
+{
+  "notes": [
+    "The support criterion is 10 N on both feet together and 10 N on palms and chest together whenever the ball grade is at least 5 degrees.",
+    "Positive gap means geometric separation. Negative gap means penetration under compliant contact.",
+    "The cylinder gap uses the lateral face. Coordinate checks exclude its end caps. Separating-axis bounds verify the other ground boxes are farther away."
+  ],
+  "rows": [
+    {
+      "name": "palm19M",
+      "qhash": "0ba44a5bfe8ef538ce3459610044b4adec08d087f5a10031ac9e866c9801558a",
+      "lost_hand_and_chest_frames": 0,
+      "lost_foot_frames": 1,
+      "events": [
+        {
+          "body": "foot",
+          "index": 28777,
+          "frame": {
+            "time_s": 57.554,
+            "upper_support_N": 30.90174559914553,
+            "both_feet_N": 0.0,
+            "grade_deg": 11.50317414272482,
+            "foot": "right",
+            "axis_offset_m": -0.05830927149618515,
+            "sole_center_station_m": 9.970240163962687,
+            "closest_local_sole_mm": [
+              -16.41710884049801,
+              30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": 0.0034359324274646497,
+            "other_cylinder_gap_um": 11153.303291937533,
+            "noncylinder_box_lower_bound_um": 348733.535714318,
+            "geometric_contact_count": 0
+          },
+          "previous": {
+            "time_s": 57.552,
+            "upper_support_N": 30.86864377352682,
+            "both_feet_N": 298.2269588138861,
+            "grade_deg": 11.504510881639764,
+            "foot": "right",
+            "axis_offset_m": -0.11870478149706284,
+            "sole_center_station_m": 9.97030999014124,
+            "closest_local_sole_mm": [
+              -7.040235703897132,
+              -30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": -10.832589744325105,
+            "other_cylinder_gap_um": 10737.457496110992,
+            "noncylinder_box_lower_bound_um": 347157.78572670167,
+            "geometric_contact_count": 2
+          },
+          "following": {
+            "time_s": 57.556000000000004,
+            "upper_support_N": 30.50990399317235,
+            "both_feet_N": 319.64174184263516,
+            "grade_deg": 11.501848161387421,
+            "foot": "right",
+            "axis_offset_m": -0.06115503634352303,
+            "sole_center_station_m": 9.970011974318634,
+            "closest_local_sole_mm": [
+              34.15698752030275,
+              30.0,
+              -8.0
+            ],
+            "cylinder_gap_um": -422.61094853301984,
+            "other_cylinder_gap_um": 11563.542299363406,
+            "noncylinder_box_lower_bound_um": 350333.3639779194,
+            "geometric_contact_count": 2
+          }
+        }
+      ],
+      "min_foot_N": 0.0,
+      "min_upper_while_loaded_N": 11.380418830704778
+    }
+  ]
+}

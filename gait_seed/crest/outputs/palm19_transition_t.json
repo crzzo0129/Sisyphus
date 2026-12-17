@@ -1,0 +1,96 @@
+{
+  "failed": "palm19A",
+  "accepted": "palm19T",
+  "qhash": [
+    "ea12d17abd0994348e3a01523e3030ba2eb43632089d1bdcd3063be7b779d538",
+    "ceb5724ae911c5a564cb90581f0cac7bde335b77ee84aad767dec4db1beeae61"
+  ],
+  "prefix": {
+    "qpos": {
+      "shared_samples": 22092,
+      "first_change_s": 44.184,
+      "prefix_hash": "e713d788c548b98ad90ab29c5926552e954578b61fb22898dce7d23ab5e99feb",
+      "fixed_hash": "464c481cc854abb1631a4067eda77951968f9ae7b9a3179761b70431cae4db8e"
+    },
+    "qvel": {
+      "shared_samples": 22092,
+      "first_change_s": 44.184,
+      "prefix_hash": "0c5e35b89f23e3679fe4501268b4aea16518f70a6623a8b258d5373c7a0dce3f",
+      "fixed_hash": "c3fe808b7a0414db89a877a4f8aa84c92b7b5fa09de6c7d79bbe0ea6e4dcd364"
+    },
+    "ctrl": {
+      "shared_samples": 22091,
+      "first_change_s": 44.182,
+      "prefix_hash": "3468cc02e62085e4bbfab71ec600edd700208e6792d8c2b16afd3b8b9cdf3bae",
+      "fixed_hash": "d39777ddbc83d6de653ad6a3f45f5e8b35e11129e50582cf147b73351d1bde37"
+    },
+    "tau": {
+      "shared_samples": 22091,
+      "first_change_s": 44.182,
+      "prefix_hash": "a15d70a43764a53a50fc4973d2fb5b9142d36a7d477ec23707a0cbc294b03d30",
+      "fixed_hash": "690c8ae3174e7a587ded78820bcd72caebc7ed2d06df36b33fe5981cd6d20ae2"
+    },
+    "pad_N": {
+      "shared_samples": 22091,
+      "first_change_s": 44.182,
+      "prefix_hash": "67664eb239a6dabf97d4cd66535d6ef104b3c9e203f09625d8e75f86981ae5b4",
+      "fixed_hash": "f9eca0bc15880a416db8a1062cf7f4d1cebc70672c2236b9ac87bd694391a199"
+    },
+    "sole_metrics": {
+      "shared_samples": 22091,
+      "first_change_s": 44.182,
+      "prefix_hash": "463fbbd6409e527655fff588dce7253c3baa87611575eac7166d96ae456aeb9c",
+      "fixed_hash": "faf879828d0c06fcb51c35ced63e943e39dc94f798d0974c755857308abf7c51"
+    },
+    "chest_N": {
+      "shared_samples": 26366,
+      "first_change_s": null,
+      "prefix_hash": "d2f3c2f817b96c76964f077976d1ab0b92b47935cbd62f2a4d3dcbd1b513f05e",
+      "fixed_hash": "cb7deef1448a7e17c2c200d9fb065cfb7ed78f9aeb1ce7808aab291dd5e9e52a"
+    },
+    "w_foot": {
+      "shared_samples": 26366,
+      "first_change_s": null,
+      "prefix_hash": "7fb9884e9243e461afa8ca05eef33c8883cc8732275eceefa82ac1d700e7bf8d",
+      "fixed_hash": "1c6047bc60dcf306e9087f307de31df852c72670987adddb2091c1da502fa048"
+    },
+    "w_hand": {
+      "shared_samples": 22092,
+      "first_change_s": 44.184,
+      "prefix_hash": "463535c299bfb7aa4496066ad04ff2524ad739b8a0cee79e95a62b58ec0082fd",
+      "fixed_hash": "58dec5f130c9b5a6e89b70a8dc64264fa852042ff4581865d9d5e2f679560dad"
+    },
+    "moment_cost": {
+      "shared_samples": 22108,
+      "first_change_s": 44.216,
+      "prefix_hash": "235ec11bbac2e0b159c631c72414118fe718aa4928aef39e6c40a730a98b22b3",
+      "fixed_hash": "8288392c4ebc89ebf6e480b2ae355bc96a35c8765d35f501caa68cbddf58f76b"
+    },
+    "heel_toe_gap_m": {
+      "shared_samples": 22092,
+      "first_change_s": 44.184,
+      "prefix_hash": "de41cdd29f3c9ef8f6b301eeea889744d1fa8355ebb674fc31bc02e0de29e21c",
+      "fixed_hash": "4148a00b5ba8be4c0977670d0695d68a27055f39fdae155f02807eee024599e2"
+    },
+    "pad_delta": {
+      "shared_samples": 24456,
+      "first_change_s": 48.912,
+      "prefix_hash": "5cf16895bb9c0b8c1d9d5dd55514763674fd0112d15cc9478795ad1c8dd72486",
+      "fixed_hash": "d9d87b1af7596381dc4775652c1855df50f2b76e98e6613dd00e072607cc10bb"
+    },
+    "sole_cap_N": {
+      "shared_samples": 26366,
+      "first_change_s": null,
+      "prefix_hash": "f56c55f0080646734864872c0e95616762480ce134019372393f02f435a1bf79",
+      "fixed_hash": "f1ea0e3556fdf1e89135b20536da0105154f2d4cc8ba330f9040aef814c87ff4"
+    }
+  },
+  "checks_until_s": 44.1,
+  "fixed_samples": 2660,
+  "failed_s": 52.732,
+  "failed_reason": "unstable",
+  "notes": [
+    "A single-face push can still fail the subsequent exit. The predeclared seven cycles are identical between the two runs.",
+    "A null first_change_s indicates agreement over the entire shorter recording."
+  ]
+}

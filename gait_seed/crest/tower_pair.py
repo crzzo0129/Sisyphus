@@ -62,10 +62,10 @@ def contrast(tag,relay,control):
         changes[k]={f:group[f]/other[f]-1. for f in ('peak_abs_Nm','rms_Nm','positive_J','absolute_J') if other[f]>0.}
     data=dict(cycles=7,cycle_limits=[lo,hi],before_s=before,same_history=checks,matched_initial_steps=cut,
         support_cap_schedule_steps=limit,same_xml_hash=hashlib.sha256(scene).hexdigest(),pilot=b['pilot'],
-        loads=loads,**results,relative_change_relay_vs_control=changes,
+        landing=b.get('lateral'),sustained=b.get('sustain'),loads=loads,**results,relative_change_relay_vs_control=changes,
         notes=['Fixed phase from 12 complete cycles before planned withdrawal to 5 cycles before it.',
                'Both runs share terrain, physical contacts, arm and foot geometry, actuator settings, initial history and nominal support caps.',
-               'Contact-angle fractions are per-body measured normal-load-weighted values. The independent tower_contact report additionally rejects any second geometric ground face.',
+               'Contact-angle fractions are per-body measured normal-load-weighted values. The independent palm_contact report additionally rejects any second geometric ground face.',
                'Actuator work integrates signed torque times measured joint travel. Positive values exclude regeneration and electrical losses.'])
     target.write_text(json.dumps(data,indent=2),encoding='utf8')
     print(tag,'prefix',cut,'window',t0,t1)

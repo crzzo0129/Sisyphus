@@ -1,0 +1,816 @@
+{
+  "source": "palm19M",
+  "frames": 51130,
+  "dt": 0.002,
+  "qpos_sha256": "0ba44a5bfe8ef538ce3459610044b4adec08d087f5a10031ac9e866c9801558a",
+  "original_meshes": 32,
+  "triangle_count": 285016,
+  "source_hashes": {
+    "pelvis": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+    "pelvis_contour_link": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+    "left_hip_pitch_link": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+    "left_hip_roll_link": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+    "left_hip_yaw_link": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+    "left_knee_link": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+    "left_ankle_pitch_link": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+    "left_ankle_roll_link": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+    "right_hip_pitch_link": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+    "right_hip_roll_link": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+    "right_hip_yaw_link": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+    "right_knee_link": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+    "right_ankle_pitch_link": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+    "right_ankle_roll_link": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+    "waist_yaw_link": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+    "waist_roll_link": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+    "torso_link": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+    "logo_link": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+    "left_shoulder_pitch_link": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+    "left_shoulder_roll_link": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+    "left_shoulder_yaw_link": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+    "left_elbow_link": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+    "left_wrist_roll_link": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+    "left_wrist_pitch_link": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+    "left_wrist_yaw_link": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+    "right_shoulder_pitch_link": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+    "right_shoulder_roll_link": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+    "right_shoulder_yaw_link": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+    "right_elbow_link": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+    "right_wrist_roll_link": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+    "right_wrist_pitch_link": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+    "right_wrist_yaw_link": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+  },
+  "max_xml_vertex_mismatch_m": 8.409178440995566e-09,
+  "sphere": [
+    {
+      "a": "pelvis",
+      "b": "sphere",
+      "frame": 4963,
+      "face": 20556,
+      "clearance_m": 0.3310531220263706,
+      "point_a_m": [
+        2.6949123998548004,
+        0.01275168578767114,
+        0.6709092166069349
+      ],
+      "point_b_m": [
+        3.0248101072132365,
+        0.008369961061389526,
+        0.69819424494626
+      ],
+      "triangle_queries": 36
+    },
+    {
+      "a": "pelvis_contour_link",
+      "b": "sphere",
+      "frame": 4964,
+      "face": 4393,
+      "clearance_m": 0.34080852643759996,
+      "point_a_m": [
+        2.6894052612262955,
+        0.036849676044089515,
+        0.6377535078897414
+      ],
+      "point_b_m": [
+        3.0278132817916905,
+        0.02465146019381072,
+        0.676245933633642
+      ],
+      "triangle_queries": 15
+    },
+    {
+      "a": "left_hip_pitch_link",
+      "b": "sphere",
+      "frame": 4968,
+      "face": 945,
+      "clearance_m": 0.39292757450702953,
+      "point_a_m": [
+        2.6454073025458564,
+        0.10781010319182935,
+        0.6216132575698478
+      ],
+      "point_b_m": [
+        3.0334916701350028,
+        0.06941288347069513,
+        0.6696575700178009
+      ],
+      "triangle_queries": 145
+    },
+    {
+      "a": "left_hip_roll_link",
+      "b": "sphere",
+      "frame": 44019,
+      "face": 1140,
+      "clearance_m": 0.3220138309563285,
+      "point_a_m": [
+        14.532427036517262,
+        0.08712325834780227,
+        0.9391400415788654
+      ],
+      "point_b_m": [
+        14.853610879748564,
+        0.0687061234476045,
+        0.925188148646003
+      ],
+      "triangle_queries": 15
+    },
+    {
+      "a": "left_hip_yaw_link",
+      "b": "sphere",
+      "frame": 44018,
+      "face": 861,
+      "clearance_m": 0.27585269745232555,
+      "point_a_m": [
+        14.583732907595289,
+        0.08161125200985185,
+        0.7795196336297286
+      ],
+      "point_b_m": [
+        14.857345405344415,
+        0.06662858687157704,
+        0.8112439383906401
+      ],
+      "triangle_queries": 24
+    },
+    {
+      "a": "left_knee_link",
+      "b": "sphere",
+      "frame": 44023,
+      "face": 6679,
+      "clearance_m": 0.2791711857915613,
+      "point_a_m": [
+        14.595890754998294,
+        0.08612492826467837,
+        0.6923425639212814
+      ],
+      "point_b_m": [
+        14.868839853972979,
+        0.06975752282636198,
+        0.7486226526240565
+      ],
+      "triangle_queries": 25
+    },
+    {
+      "a": "left_ankle_pitch_link",
+      "b": "sphere",
+      "frame": 44036,
+      "face": 1045,
+      "clearance_m": 0.5553024101459019,
+      "point_a_m": [
+        14.3708674669206,
+        0.07544279276882743,
+        0.47933922865550815
+      ],
+      "point_b_m": [
+        14.895727679193124,
+        0.05461587057397296,
+        0.6594746321690286
+      ],
+      "triangle_queries": 9
+    },
+    {
+      "a": "left_ankle_roll_link",
+      "b": "sphere",
+      "frame": 44034,
+      "face": 9771,
+      "clearance_m": 0.4706997077241788,
+      "point_a_m": [
+        14.489341692534834,
+        0.07698223188725518,
+        0.408260854689665
+      ],
+      "point_b_m": [
+        14.918800010559108,
+        0.05746127300887961,
+        0.5999447092415218
+      ],
+      "triangle_queries": 6
+    },
+    {
+      "a": "right_hip_pitch_link",
+      "b": "sphere",
+      "frame": 4776,
+      "face": 3460,
+      "clearance_m": 0.3931236539529466,
+      "point_a_m": [
+        2.5537411163695394,
+        -0.11863551352290977,
+        0.5967855544224897
+      ],
+      "point_b_m": [
+        2.940820963075035,
+        -0.07727014783841524,
+        0.651597105153644
+      ],
+      "triangle_queries": 63
+    },
+    {
+      "a": "right_hip_roll_link",
+      "b": "sphere",
+      "frame": 38134,
+      "face": 1115,
+      "clearance_m": 0.33022638830391604,
+      "point_a_m": [
+        12.833454168649752,
+        -0.08437066635800328,
+        1.232145516371524
+      ],
+      "point_b_m": [
+        13.16253017578172,
+        -0.05754732729306768,
+        1.238387114222798
+      ],
+      "triangle_queries": 21
+    },
+    {
+      "a": "right_hip_yaw_link",
+      "b": "sphere",
+      "frame": 43069,
+      "face": 857,
+      "clearance_m": 0.2857925866206976,
+      "point_a_m": [
+        14.313717244939632,
+        -0.07927935923596341,
+        0.8362635250188825
+      ],
+      "point_b_m": [
+        14.596078324977245,
+        -0.0492470472505651,
+        0.8686314610691381
+      ],
+      "triangle_queries": 27
+    },
+    {
+      "a": "right_knee_link",
+      "b": "sphere",
+      "frame": 43074,
+      "face": 8543,
+      "clearance_m": 0.28906975052533856,
+      "point_a_m": [
+        14.32567212872133,
+        -0.08122874786422342,
+        0.748867608322018
+      ],
+      "point_b_m": [
+        14.6072611768053,
+        -0.05038073266014223,
+        0.8064638636335697
+      ],
+      "triangle_queries": 28
+    },
+    {
+      "a": "right_ankle_pitch_link",
+      "b": "sphere",
+      "frame": 43086,
+      "face": 1057,
+      "clearance_m": 0.5644706282776626,
+      "point_a_m": [
+        14.09953639673805,
+        -0.07531078792948932,
+        0.5370004856283427
+      ],
+      "point_b_m": [
+        14.632268567246326,
+        -0.030561478561679924,
+        0.7181662219164805
+      ],
+      "triangle_queries": 6
+    },
+    {
+      "a": "right_ankle_roll_link",
+      "b": "sphere",
+      "frame": 43084,
+      "face": 9755,
+      "clearance_m": 0.47973157470293026,
+      "point_a_m": [
+        14.21764069197362,
+        -0.07400520907725897,
+        0.46634437765353004
+      ],
+      "point_b_m": [
+        14.65493037935887,
+        -0.033812241612810975,
+        0.6594884649041244
+      ],
+      "triangle_queries": 6
+    },
+    {
+      "a": "waist_yaw_link",
+      "b": "sphere",
+      "frame": 4963,
+      "face": 10493,
+      "clearance_m": 0.31609936850626963,
+      "point_a_m": [
+        2.708591555446252,
+        0.03892803892490759,
+        0.6996785533492835
+      ],
+      "point_b_m": [
+        3.0239606390383624,
+        0.02669781632386665,
+        0.7173299991672344
+      ],
+      "triangle_queries": 62
+    },
+    {
+      "a": "waist_roll_link",
+      "b": "sphere",
+      "frame": 4964,
+      "face": 1622,
+      "clearance_m": 0.3338490666985574,
+      "point_a_m": [
+        2.689424355255011,
+        0.011595906683465121,
+        0.726609414219117
+      ],
+      "point_b_m": [
+        3.0231050465122116,
+        0.007568020445314963,
+        0.7364161338575674
+      ],
+      "triangle_queries": 5
+    },
+    {
+      "a": "torso_link",
+      "b": "sphere",
+      "frame": 5344,
+      "face": 2086,
+      "clearance_m": 0.12375210589895991,
+      "point_a_m": [
+        3.094129724381744,
+        0.02692057550692302,
+        0.8907083145877952
+      ],
+      "point_b_m": [
+        3.216548796997552,
+        0.022837386891823352,
+        0.873059463490729
+      ],
+      "triangle_queries": 20
+    },
+    {
+      "a": "logo_link",
+      "b": "sphere",
+      "frame": 5154,
+      "face": 1346,
+      "clearance_m": 0.13202100822215412,
+      "point_a_m": [
+        2.988757533766473,
+        -0.022996127444991403,
+        0.8507152023125544
+      ],
+      "point_b_m": [
+        3.1200462548779555,
+        -0.01960741666654324,
+        0.8372491353230591
+      ],
+      "triangle_queries": 7
+    },
+    {
+      "a": "left_shoulder_pitch_link",
+      "b": "sphere",
+      "frame": 5722,
+      "face": 1392,
+      "clearance_m": 0.13800373072453598,
+      "point_a_m": [
+        3.2720332997054324,
+        0.13121778299566525,
+        0.902130364789751
+      ],
+      "point_b_m": [
+        3.4070674608218385,
+        0.10987549357696334,
+        0.8832806510559275
+      ],
+      "triangle_queries": 10
+    },
+    {
+      "a": "left_shoulder_roll_link",
+      "b": "sphere",
+      "frame": 5722,
+      "face": 4873,
+      "clearance_m": 0.134941506640319,
+      "point_a_m": [
+        3.2748197425794463,
+        0.13888163609572773,
+        0.8901377248088723
+      ],
+      "point_b_m": [
+        3.4068907008098797,
+        0.11672853195791481,
+        0.8735331416008061
+      ],
+      "triangle_queries": 6
+    },
+    {
+      "a": "left_shoulder_yaw_link",
+      "b": "sphere",
+      "frame": 5716,
+      "face": 2021,
+      "clearance_m": 0.19312037621712674,
+      "point_a_m": [
+        3.210602632956398,
+        0.15645563964063325,
+        0.8151083687230624
+      ],
+      "point_b_m": [
+        3.4006975515431628,
+        0.12301633808817077,
+        0.8086884972742391
+      ],
+      "triangle_queries": 7
+    },
+    {
+      "a": "left_elbow_link",
+      "b": "sphere",
+      "frame": 1398,
+      "face": 1496,
+      "clearance_m": 0.14861310775510006,
+      "point_a_m": [
+        1.0658005790679634,
+        0.18945119654132248,
+        0.8212574841974047
+      ],
+      "point_b_m": [
+        1.208743276292593,
+        0.15267576032509594,
+        0.8039136553847375
+      ],
+      "triangle_queries": 32
+    },
+    {
+      "a": "left_wrist_roll_link",
+      "b": "sphere",
+      "frame": 11395,
+      "face": 563,
+      "clearance_m": 0.11914626313931886,
+      "point_a_m": [
+        5.440109351883851,
+        0.17601580217604565,
+        0.8827394244682918
+      ],
+      "point_b_m": [
+        5.555285003157314,
+        0.1540916922417701,
+        0.9039463756255706
+      ],
+      "triangle_queries": 5
+    },
+    {
+      "a": "left_wrist_pitch_link",
+      "b": "sphere",
+      "frame": 28079,
+      "face": 319,
+      "clearance_m": 0.07374896731618574,
+      "point_a_m": [
+        10.279695366041375,
+        0.1590569503638049,
+        1.5019225602778052
+      ],
+      "point_b_m": [
+        10.351787073324077,
+        0.14362128696687726,
+        1.5037762638047667
+      ],
+      "triangle_queries": 503
+    },
+    {
+      "a": "left_wrist_yaw_link",
+      "b": "sphere",
+      "frame": 28080,
+      "face": 34,
+      "clearance_m": 0.06074563029563307,
+      "point_a_m": [
+        10.292840084115811,
+        0.15741964086156554,
+        1.5011025296723288
+      ],
+      "point_b_m": [
+        10.352200766488592,
+        0.14462396756631204,
+        1.5027186154289403
+      ],
+      "triangle_queries": 105
+    },
+    {
+      "a": "right_shoulder_pitch_link",
+      "b": "sphere",
+      "frame": 5532,
+      "face": 1396,
+      "clearance_m": 0.13736755539255452,
+      "point_a_m": [
+        3.181667449126771,
+        -0.13033743638217732,
+        0.9023761234534355
+      ],
+      "point_b_m": [
+        3.315984171702851,
+        -0.10963439399172129,
+        0.8823699407409381
+      ],
+      "triangle_queries": 10
+    },
+    {
+      "a": "right_shoulder_roll_link",
+      "b": "sphere",
+      "frame": 5532,
+      "face": 4924,
+      "clearance_m": 0.13430649490918045,
+      "point_a_m": [
+        3.184338511228924,
+        -0.138115180533862,
+        0.8904383867534561
+      ],
+      "point_b_m": [
+        3.315712781494145,
+        -0.11657820307839586,
+        0.8726846747710826
+      ],
+      "triangle_queries": 14
+    },
+    {
+      "a": "right_shoulder_yaw_link",
+      "b": "sphere",
+      "frame": 5526,
+      "face": 2014,
+      "clearance_m": 0.19241266381873934,
+      "point_a_m": [
+        3.119454381266052,
+        -0.15624891330003893,
+        0.8159198062324122
+      ],
+      "point_b_m": [
+        3.3088829814947878,
+        -0.1234890234757874,
+        0.8077817332474972
+      ],
+      "triangle_queries": 9
+    },
+    {
+      "a": "right_elbow_link",
+      "b": "sphere",
+      "frame": 444,
+      "face": 1565,
+      "clearance_m": 0.147641464463533,
+      "point_a_m": [
+        0.5912684977860779,
+        -0.18550345122238227,
+        0.8194867193579093
+      ],
+      "point_b_m": [
+        0.7341150438966934,
+        -0.152263964790755,
+        0.8025160730836444
+      ],
+      "triangle_queries": 36
+    },
+    {
+      "a": "right_wrist_roll_link",
+      "b": "sphere",
+      "frame": 27949,
+      "face": 573,
+      "clearance_m": 0.12254784110999606,
+      "point_a_m": [
+        10.190124644357326,
+        -0.15505774206556636,
+        1.5101699183072514
+      ],
+      "point_b_m": [
+        10.310746049748223,
+        -0.1334790032845699,
+        1.511845613645635
+      ],
+      "triangle_queries": 6
+    },
+    {
+      "a": "right_wrist_pitch_link",
+      "b": "sphere",
+      "frame": 27893,
+      "face": 1292,
+      "clearance_m": 0.07362100434728569,
+      "point_a_m": [
+        10.234968364888406,
+        -0.17452380685459623,
+        1.495752201914428
+      ],
+      "point_b_m": [
+        10.306826029740622,
+        -0.1586879126222948,
+        1.498150688302341
+      ],
+      "triangle_queries": 266
+    },
+    {
+      "a": "right_wrist_yaw_link",
+      "b": "sphere",
+      "frame": 27893,
+      "face": 6792,
+      "clearance_m": 0.060611811992347775,
+      "point_a_m": [
+        10.247890847513156,
+        -0.1727156683273923,
+        1.4959969474016515
+      ],
+      "point_b_m": [
+        10.30703344950963,
+        -0.1596011731553597,
+        1.4979855143392156
+      ],
+      "triangle_queries": 78
+    }
+  ],
+  "sphere_min_mm": {
+    "torso": 123.75210589895991,
+    "shoulder": 134.30649490918046,
+    "elbow": 147.641464463533,
+    "wrist": 60.611811992347775,
+    "hip": 275.8526974523256,
+    "knee": 279.1711857915613,
+    "ankle": 470.6997077241788
+  },
+  "self": {
+    "arm_trunk": {
+      "a": "right_shoulder_yaw_link",
+      "b": "torso_link",
+      "frame": 44419,
+      "clearance_m": 0.01203586700572415,
+      "point_a_m": [
+        14.65094148708455,
+        -0.12199188624477643,
+        1.2885306630625524
+      ],
+      "point_b_m": [
+        14.648617904498709,
+        -0.11032828149567331,
+        1.2903809016425611
+      ],
+      "face_a": 813,
+      "face_b": 2637,
+      "pairs": 60,
+      "pair_frames": 3067800,
+      "post_sphere": 170373,
+      "post_support_plane": 10,
+      "triangle_queries": 515,
+      "lower_bound_m": 0.01203002175059835
+    },
+    "arm_leg": {
+      "a": "left_wrist_pitch_link",
+      "b": "left_hip_roll_link",
+      "frame": 45654,
+      "clearance_m": 0.061159952483953915,
+      "point_a_m": [
+        14.614732961008997,
+        0.21586590481413867,
+        1.0513245099742934
+      ],
+      "point_b_m": [
+        14.609656487371605,
+        0.15864332937231423,
+        1.030340085677852
+      ],
+      "face_a": 255,
+      "face_b": 67,
+      "pairs": 120,
+      "pair_frames": 6135600,
+      "post_sphere": 68215,
+      "post_support_plane": 1,
+      "triangle_queries": 24,
+      "lower_bound_m": 0.061159952483953846
+    },
+    "leg_leg": {
+      "a": "left_ankle_roll_link",
+      "b": "right_ankle_roll_link",
+      "frame": 1185,
+      "clearance_m": 0.0582168692313801,
+      "point_a_m": [
+        0.3709377333570895,
+        0.04005932137654129,
+        0.002312323679948977
+      ],
+      "point_b_m": [
+        0.3610531716987363,
+        -0.017312241646330977,
+        0.0023676431017221125
+      ],
+      "face_a": 12332,
+      "face_b": 12293,
+      "pairs": 36,
+      "pair_frames": 1840680,
+      "post_sphere": 717918,
+      "post_support_plane": 4,
+      "triangle_queries": 132,
+      "lower_bound_m": 0.05821686923138015
+    },
+    "knee_knee": {
+      "a": "left_knee_link",
+      "b": "right_knee_link",
+      "frame": 1052,
+      "clearance_m": 0.09136326855509977,
+      "point_a_m": [
+        0.4395504795029887,
+        0.04227638087021767,
+        0.161633352162994
+      ],
+      "point_b_m": [
+        0.44113221786998075,
+        -0.0489936100345328,
+        0.1578210424882122
+      ],
+      "face_a": 6252,
+      "face_b": 16452,
+      "pairs": 1,
+      "pair_frames": 51130,
+      "post_sphere": 51130,
+      "post_support_plane": 1,
+      "triangle_queries": 28,
+      "lower_bound_m": 0.09136326837173275
+    },
+    "arm_arm": {
+      "a": "left_shoulder_yaw_link",
+      "b": "right_shoulder_yaw_link",
+      "frame": 42568,
+      "clearance_m": 0.19716606291339134,
+      "point_a_m": [
+        14.284758166125918,
+        0.12534450088046167,
+        1.3726789007972706
+      ],
+      "point_b_m": [
+        14.307855046566758,
+        -0.06721989371832211,
+        1.4081745964725616
+      ],
+      "face_a": 3367,
+      "face_b": 3360,
+      "pairs": 25,
+      "pair_frames": 1278250,
+      "post_sphere": 37978,
+      "post_support_plane": 14,
+      "triangle_queries": 27578,
+      "lower_bound_m": 0.196986732043159
+    },
+    "distal_leg_trunk": {
+      "a": "right_knee_link",
+      "b": "pelvis",
+      "frame": 7471,
+      "clearance_m": 0.25440591364879556,
+      "point_a_m": [
+        3.683786234345679,
+        -0.13336972390968113,
+        0.3346787378450025
+      ],
+      "point_b_m": [
+        3.7140905486463716,
+        -0.09409292593711871,
+        0.5842009824951855
+      ],
+      "face_a": 12147,
+      "face_b": 16115,
+      "pairs": 36,
+      "pair_frames": 1840680,
+      "post_sphere": 204520,
+      "post_support_plane": 4,
+      "triangle_queries": 221,
+      "lower_bound_m": 0.2544059136487956
+    }
+  },
+  "self_min_mm": {
+    "arm_trunk": 12.035867005724151,
+    "arm_leg": 61.159952483953916,
+    "leg_leg": 58.2168692313801,
+    "knee_knee": 91.36326855509976,
+    "arm_arm": 197.16606291339133,
+    "distal_leg_trunk": 254.40591364879555
+  },
+  "shoe": [
+    {
+      "mesh": "left_ankle_roll_link",
+      "lower_bound_mm": -0.4722176399779565,
+      "frame_of_bound": 30000,
+      "witness_distance_mm": -0.4686799349276072,
+      "frame_of_witness": 30000,
+      "point": [
+        10.415661407033554,
+        0.06989544244743284,
+        0.7837324245681037
+      ],
+      "bound_interval_mm": 0.003537705050349338,
+      "convention": "Signed tangent projection lower bound and a raw-vertex upper witness. Negative means visual penetration."
+    },
+    {
+      "mesh": "right_ankle_roll_link",
+      "lower_bound_mm": -0.7768967438302812,
+      "frame_of_bound": 30190,
+      "witness_distance_mm": -0.773451172916495,
+      "frame_of_witness": 30190,
+      "point": [
+        10.470584416522067,
+        -0.06971836388047926,
+        0.7861514119314499
+      ],
+      "bound_interval_mm": 0.0034455709137862223,
+      "convention": "Signed tangent projection lower bound and a raw-vertex upper witness. Negative means visual penetration."
+    }
+  ],
+  "passed": true,
+  "wall_s": 58.62395191192627
+}

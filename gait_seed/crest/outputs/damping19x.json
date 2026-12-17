@@ -1,0 +1,596 @@
+{
+  "rows": {
+    "relay": {
+      "name": "tower19x",
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "groups": {
+        "shoulder": {
+          "damping_work_lost_J": 201.84391990859777,
+          "peak_abs_velocity_rad_s": 6.914377896663428,
+          "rms_velocity_rad_s": 1.7781207159853054,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.00020811523105058023
+        },
+        "elbow": {
+          "damping_work_lost_J": 155.7421993500395,
+          "peak_abs_velocity_rad_s": 8.033019983782514,
+          "rms_velocity_rad_s": 2.705312067504066,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0001173901849399844
+        },
+        "wrist": {
+          "damping_work_lost_J": 13.837651995391028,
+          "peak_abs_velocity_rad_s": 4.818245849498123,
+          "rms_velocity_rad_s": 1.472260857689938,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0011985301261814092
+        },
+        "arms": {
+          "damping_work_lost_J": 371.4237712540283,
+          "peak_abs_velocity_rad_s": 8.033019983782514,
+          "rms_velocity_rad_s": 1.8246921197713308,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0002069717838543813
+        },
+        "trunk": {
+          "damping_work_lost_J": 3.779552857800987,
+          "peak_abs_velocity_rad_s": 1.1286533158886258,
+          "rms_velocity_rad_s": 0.3441034601694265,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.002522838202941212
+        },
+        "legs": {
+          "damping_work_lost_J": 70.92615662605262,
+          "peak_abs_velocity_rad_s": 2.6397079809282697,
+          "rms_velocity_rad_s": 0.7658056112627857,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.004183670797893121
+        },
+        "all": {
+          "damping_work_lost_J": 446.1294807378819,
+          "peak_abs_velocity_rad_s": 8.033019983782514,
+          "rms_velocity_rad_s": 1.3646489889999482,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0008588118361649356
+        }
+      },
+      "joints": {
+        "left_hip_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 10.384368571864695,
+          "peak_abs_velocity_rad_s": 2.487802904801922,
+          "rms_velocity_rad_s": 0.987914317975656,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00033662462672945083
+        },
+        "left_hip_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 6.425685342453801,
+          "peak_abs_velocity_rad_s": 1.696236474454539,
+          "rms_velocity_rad_s": 0.7771215763750714,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0013520249402837333
+        },
+        "left_hip_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 1.1837572717625835,
+          "peak_abs_velocity_rad_s": 0.8745306361471495,
+          "rms_velocity_rad_s": 0.33354985873438847,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.010501248358619012
+        },
+        "left_knee_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 16.35227681144194,
+          "peak_abs_velocity_rad_s": 2.6397079809282697,
+          "rms_velocity_rad_s": 1.2397049616862474,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0019194534927523589
+        },
+        "left_ankle_pitch_joint": {
+          "damping_Nms_rad": 1.0,
+          "damping_work_lost_J": 1.010871487389382,
+          "peak_abs_velocity_rad_s": 2.1238296662436325,
+          "rms_velocity_rad_s": 0.4359056721821065,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.08696447404736117
+        },
+        "left_ankle_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 0.10527791826390805,
+          "peak_abs_velocity_rad_s": 1.3841097387889603,
+          "rms_velocity_rad_s": 0.31455177107621396,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.03563184639664654
+        },
+        "right_hip_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 10.426504885004027,
+          "peak_abs_velocity_rad_s": 2.5104798822975676,
+          "rms_velocity_rad_s": 0.9899165955084528,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00032711330095805126
+        },
+        "right_hip_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 6.423822039693484,
+          "peak_abs_velocity_rad_s": 1.7489588147816022,
+          "rms_velocity_rad_s": 0.7770085488891239,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001401064631025987
+        },
+        "right_hip_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 1.1927449779563497,
+          "peak_abs_velocity_rad_s": 0.8176320907585295,
+          "rms_velocity_rad_s": 0.3348131793834258,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.009886866829903555
+        },
+        "right_knee_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 16.29271458870435,
+          "peak_abs_velocity_rad_s": 2.6327939397488747,
+          "rms_velocity_rad_s": 1.2374449100231892,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0017500945141687898
+        },
+        "right_ankle_pitch_joint": {
+          "damping_Nms_rad": 1.0,
+          "damping_work_lost_J": 1.019844992474105,
+          "peak_abs_velocity_rad_s": 2.125866990742873,
+          "rms_velocity_rad_s": 0.43783944302088945,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.08976186413170538
+        },
+        "right_ankle_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 0.10828773904399536,
+          "peak_abs_velocity_rad_s": 1.6021572111587712,
+          "rms_velocity_rad_s": 0.3190225624389096,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.04439082032238253
+        },
+        "waist_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 1.3252584891703247,
+          "peak_abs_velocity_rad_s": 0.78676151020331,
+          "rms_velocity_rad_s": 0.3529229678595757,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0006583609876261437
+        },
+        "waist_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 2.183651202894538,
+          "peak_abs_velocity_rad_s": 1.1286533158886258,
+          "rms_velocity_rad_s": 0.45302381467482883,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 0.0029243098233705644
+        },
+        "waist_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.27064316573612446,
+          "peak_abs_velocity_rad_s": 0.3908610205658594,
+          "rms_velocity_rad_s": 0.1594878553256376,
+          "dominant_velocity_Hz": 5.263157894736842,
+          "damping_weighted_fraction_above_25Hz": 0.008413417946550742
+        },
+        "left_shoulder_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 46.12224176537173,
+          "peak_abs_velocity_rad_s": 6.594344053949267,
+          "rms_velocity_rad_s": 2.0820167436318937,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.0002230327827367205
+        },
+        "left_shoulder_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 21.01308777624427,
+          "peak_abs_velocity_rad_s": 2.6461945868413155,
+          "rms_velocity_rad_s": 1.4053165020603546,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00030536822308466986
+        },
+        "left_shoulder_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 33.622434794670575,
+          "peak_abs_velocity_rad_s": 5.608659498340163,
+          "rms_velocity_rad_s": 1.7776398190903928,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.0001338525324964647
+        },
+        "left_elbow_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 76.1971718535456,
+          "peak_abs_velocity_rad_s": 8.003105173919462,
+          "rms_velocity_rad_s": 2.6760773973868295,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00011665539920186376
+        },
+        "left_wrist_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 1.832309139000504,
+          "peak_abs_velocity_rad_s": 3.5738022540772247,
+          "rms_velocity_rad_s": 1.3122857115522732,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.0005710024335511351
+        },
+        "left_wrist_pitch_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 2.744106699180593,
+          "peak_abs_velocity_rad_s": 4.607569375422232,
+          "rms_velocity_rad_s": 1.6059420543382867,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0012157644019124122
+        },
+        "left_wrist_yaw_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 2.42195238316336,
+          "peak_abs_velocity_rad_s": 3.4756573043736974,
+          "rms_velocity_rad_s": 1.508730603257899,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001586478241523064
+        },
+        "right_shoulder_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 46.84132672321863,
+          "peak_abs_velocity_rad_s": 6.914377896663428,
+          "rms_velocity_rad_s": 2.098183868803114,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.00029125105295453845
+        },
+        "right_shoulder_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 17.887261127742892,
+          "peak_abs_velocity_rad_s": 2.5064586925630348,
+          "rms_velocity_rad_s": 1.2965840257239227,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0002600512055987452
+        },
+        "right_shoulder_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 36.357567721349646,
+          "peak_abs_velocity_rad_s": 6.016979751928333,
+          "rms_velocity_rad_s": 1.8485298164990707,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 6.899962515635643e-05
+        },
+        "right_elbow_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 79.5450274964939,
+          "peak_abs_velocity_rad_s": 8.033019983782514,
+          "rms_velocity_rad_s": 2.7342341758455113,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00011809404552054175
+        },
+        "right_wrist_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 1.8131690071002098,
+          "peak_abs_velocity_rad_s": 3.607332028985286,
+          "rms_velocity_rad_s": 1.3054155423853335,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0003382335082991164
+        },
+        "right_wrist_pitch_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 3.254627936610364,
+          "peak_abs_velocity_rad_s": 4.818245849498123,
+          "rms_velocity_rad_s": 1.7489596370534135,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001597075971884001
+        },
+        "right_wrist_yaw_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 1.7714868303359972,
+          "peak_abs_velocity_rad_s": 3.019273843931633,
+          "rms_velocity_rad_s": 1.290322031249872,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001438830522127328
+        }
+      }
+    },
+    "control": {
+      "name": "palm19S",
+      "qhash": "e775ee72300c7b86a3628c52ff9edd710e2586110293756c95f2c560146c5760",
+      "groups": {
+        "shoulder": {
+          "damping_work_lost_J": 108.3469167582958,
+          "peak_abs_velocity_rad_s": 2.891842148369121,
+          "rms_velocity_rad_s": 1.3027409978236395,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.000807210795718624
+        },
+        "elbow": {
+          "damping_work_lost_J": 94.07909192794233,
+          "peak_abs_velocity_rad_s": 6.1357799666272514,
+          "rms_velocity_rad_s": 2.102632653489844,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.00024670334803408655
+        },
+        "wrist": {
+          "damping_work_lost_J": 21.38059294517596,
+          "peak_abs_velocity_rad_s": 6.409000189319834,
+          "rms_velocity_rad_s": 1.8300421975346022,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0004166621512846657
+        },
+        "arms": {
+          "damping_work_lost_J": 223.8066016314141,
+          "peak_abs_velocity_rad_s": 6.409000189319834,
+          "rms_velocity_rad_s": 1.6715958898192884,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0005342831480348855
+        },
+        "trunk": {
+          "damping_work_lost_J": 1.2233315643501523,
+          "peak_abs_velocity_rad_s": 0.582766678727465,
+          "rms_velocity_rad_s": 0.19576160585011548,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00567366040737708
+        },
+        "legs": {
+          "damping_work_lost_J": 97.89817543329046,
+          "peak_abs_velocity_rad_s": 5.409902198558926,
+          "rms_velocity_rad_s": 0.9117600815440323,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.003159555916987126
+        },
+        "all": {
+          "damping_work_lost_J": 322.92810862905475,
+          "peak_abs_velocity_rad_s": 6.409000189319834,
+          "rms_velocity_rad_s": 1.3026485571326245,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001349622714693584
+        }
+      },
+      "joints": {
+        "left_hip_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 13.124672056933763,
+          "peak_abs_velocity_rad_s": 3.138308908533433,
+          "rms_velocity_rad_s": 1.1106409816550367,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0001792727233477808
+        },
+        "left_hip_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 1.9058158141349997,
+          "peak_abs_velocity_rad_s": 1.0522389021060956,
+          "rms_velocity_rad_s": 0.4232115913343437,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 0.006875687333616009
+        },
+        "left_hip_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.8121906627556519,
+          "peak_abs_velocity_rad_s": 0.9100550566283816,
+          "rms_velocity_rad_s": 0.2762882196241363,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.020963049656346364
+        },
+        "left_knee_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 31.232499235941876,
+          "peak_abs_velocity_rad_s": 5.409902198558926,
+          "rms_velocity_rad_s": 1.7132935296454577,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0003372713645468003
+        },
+        "left_ankle_pitch_joint": {
+          "damping_Nms_rad": 1.0,
+          "damping_work_lost_J": 2.769263524129525,
+          "peak_abs_velocity_rad_s": 2.3172536983567307,
+          "rms_velocity_rad_s": 0.7214837713800535,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.036349201899321594
+        },
+        "left_ankle_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 0.16592411209756122,
+          "peak_abs_velocity_rad_s": 1.8917323023300128,
+          "rms_velocity_rad_s": 0.3948904183600797,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.04507123562235306
+        },
+        "right_hip_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 12.755237100939153,
+          "peak_abs_velocity_rad_s": 3.0563896927753573,
+          "rms_velocity_rad_s": 1.0948976796097165,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00022639744914267762
+        },
+        "right_hip_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 1.8782008594928163,
+          "peak_abs_velocity_rad_s": 1.0310402317520582,
+          "rms_velocity_rad_s": 0.4201204654575614,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 0.008981597998137789
+        },
+        "right_hip_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.8401568408351693,
+          "peak_abs_velocity_rad_s": 0.744211738899254,
+          "rms_velocity_rad_s": 0.2809998547084268,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.024112107806584477
+        },
+        "right_knee_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 29.742103145037607,
+          "peak_abs_velocity_rad_s": 5.179912830196408,
+          "rms_velocity_rad_s": 1.6719166771621408,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0004953361199299601
+        },
+        "right_ankle_pitch_joint": {
+          "damping_Nms_rad": 1.0,
+          "damping_work_lost_J": 2.5084453099516346,
+          "peak_abs_velocity_rad_s": 2.2593654946469144,
+          "rms_velocity_rad_s": 0.6866657261646679,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.038290125768900035
+        },
+        "right_ankle_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 0.16366677104071453,
+          "peak_abs_velocity_rad_s": 1.5085380641793604,
+          "rms_velocity_rad_s": 0.39214855982138214,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.04501286889065957
+        },
+        "waist_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.6481828775431622,
+          "peak_abs_velocity_rad_s": 0.4270545285337801,
+          "rms_velocity_rad_s": 0.24681973972256097,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.001966609012041528
+        },
+        "waist_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.46073787383631354,
+          "peak_abs_velocity_rad_s": 0.582766678727465,
+          "rms_velocity_rad_s": 0.20807725017051187,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.009794077023692758
+        },
+        "waist_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 0.1144108129706767,
+          "peak_abs_velocity_rad_s": 0.23813760783358331,
+          "rms_velocity_rad_s": 0.103690370911736,
+          "dominant_velocity_Hz": 5.263157894736842,
+          "damping_weighted_fraction_above_25Hz": 0.010085557977086854
+        },
+        "left_shoulder_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 9.355754023928943,
+          "peak_abs_velocity_rad_s": 2.2461135195341173,
+          "rms_velocity_rad_s": 0.9377136553288855,
+          "dominant_velocity_Hz": 5.263157894736842,
+          "damping_weighted_fraction_above_25Hz": 0.0031308236389861166
+        },
+        "left_shoulder_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 28.510848491209405,
+          "peak_abs_velocity_rad_s": 2.7792115421530674,
+          "rms_velocity_rad_s": 1.6369649627163414,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00046631941766499973
+        },
+        "left_shoulder_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 15.110383616762348,
+          "peak_abs_velocity_rad_s": 2.446956047173317,
+          "rms_velocity_rad_s": 1.1916506308294708,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 0.00033903493052048135
+        },
+        "left_elbow_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 46.00300919161544,
+          "peak_abs_velocity_rad_s": 5.796438480751286,
+          "rms_velocity_rad_s": 2.07934417213663,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.00025748544598929953
+        },
+        "left_wrist_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 3.683460775399899,
+          "peak_abs_velocity_rad_s": 4.37364159600107,
+          "rms_velocity_rad_s": 1.8606202306192139,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00015730535301637316
+        },
+        "left_wrist_pitch_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 5.643957256374552,
+          "peak_abs_velocity_rad_s": 6.409000189319834,
+          "rms_velocity_rad_s": 2.3031375289230764,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.000512296837688378
+        },
+        "left_wrist_yaw_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 1.385043746252069,
+          "peak_abs_velocity_rad_s": 2.7250844765958715,
+          "rms_velocity_rad_s": 1.1408967001277586,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0009339288916368655
+        },
+        "right_shoulder_pitch_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 10.00447243265756,
+          "peak_abs_velocity_rad_s": 2.322162345535766,
+          "rms_velocity_rad_s": 0.9696739748553316,
+          "dominant_velocity_Hz": 5.263157894736842,
+          "damping_weighted_fraction_above_25Hz": 0.002983669077153053
+        },
+        "right_shoulder_roll_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 28.500704523556617,
+          "peak_abs_velocity_rad_s": 2.891842148369121,
+          "rms_velocity_rad_s": 1.6366556338772063,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.000246780856640165
+        },
+        "right_shoulder_yaw_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 16.86475367018094,
+          "peak_abs_velocity_rad_s": 2.60087459362303,
+          "rms_velocity_rad_s": 1.2589292865534607,
+          "dominant_velocity_Hz": 3.9473684210526314,
+          "damping_weighted_fraction_above_25Hz": 0.00016986219796961166
+        },
+        "right_elbow_joint": {
+          "damping_Nms_rad": 2.0,
+          "damping_work_lost_J": 48.076082736326896,
+          "peak_abs_velocity_rad_s": 6.1357799666272514,
+          "rms_velocity_rad_s": 2.1256660050075875,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.00023638604995692715
+        },
+        "right_wrist_roll_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 3.707662959046436,
+          "peak_abs_velocity_rad_s": 4.3537290646682205,
+          "rms_velocity_rad_s": 1.8666932386222361,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.00013692563954643012
+        },
+        "right_wrist_pitch_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 5.600817597038424,
+          "peak_abs_velocity_rad_s": 6.19503399631134,
+          "rms_velocity_rad_s": 2.2943231982562615,
+          "dominant_velocity_Hz": 2.631578947368421,
+          "damping_weighted_fraction_above_25Hz": 0.000506310074835771
+        },
+        "right_wrist_yaw_joint": {
+          "damping_Nms_rad": 0.2,
+          "damping_work_lost_J": 1.3596506110645779,
+          "peak_abs_velocity_rad_s": 2.3884896973713863,
+          "rms_velocity_rad_s": 1.1304285396623015,
+          "dominant_velocity_Hz": 1.3157894736842104,
+          "damping_weighted_fraction_above_25Hz": 0.0005889313861078671
+        }
+      }
+    }
+  },
+  "mechanical": "cost19x",
+  "change_relay_minus_control_J": {
+    "net_actuator": 130.79716852083675,
+    "viscous_loss": 123.20137210882547,
+    "all_constraints_loss": 5.214077761691513
+  },
+  "notes": [
+    "Damping loss is minus the work of the simulated viscous torque using midpoint generalized rates.",
+    "The full sum must equal the passive work magnitude in the separate dynamic replay.",
+    "Spectral fractions use squared midpoint joint velocities weighted by damping. Parseval equality checked per DoF.",
+    "Seven exact gait cycles at 500 Hz. Frequencies above 25 Hz exceed the Nyquist frequency of the 50 Hz training index.",
+    "No trajectory is resampled and no frequency-dependent threshold enters acceptance.",
+    "The simulated damping does not identify real actuator friction or electrical consumption."
+  ]
+}

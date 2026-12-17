@@ -46,6 +46,7 @@ class Task:
     touchdown: float=0.
     handover: float=0.
     exchange: float=0.
+    contact_window: int=0
     balance_gain: float=0.
     servo_gain: float=0.
 

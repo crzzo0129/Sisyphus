@@ -58,6 +58,7 @@ class Transfer:
             assert all(m.geom(side+'_foot').quat[0]==1. for side in ('left','right'))
         self.offset=torch.zeros(n,device=dev,dtype=torch.long)
         self.choice_deadline=0
+        self.release_offset=0
         if cfg.alternate:
             # Two full references with identical start and scene. A decision may
             # change *only* reference indices. No simulator states are copied.
@@ -65,6 +66,13 @@ class Transfer:
             for k in ('mode','head','vest','grade','seconds','mass','slope','period'):
                 if z['meta'].get(k)!=other['meta'].get(k):
                     raise ValueError('Incompatible alternatives: '+k)
+            if self.deck:
+                alt_force=np.asarray(other['loads'])
+                alt_relax=int(np.flatnonzero(alt_force[:,:2].sum(1)>2.)[-1])+1
+                alt_both=int(np.flatnonzero(alt_force[:,3:5].min(1)<50.)[-1])+1
+                if alt_both!=self.both or alt_relax>alt_both:
+                    raise ValueError('Incompatible final stance clocks')
+                self.release_offset=alt_relax-self.relax
             first=self.frames
             for field,key in (('refq','q'),('refv','v'),('refu','u'),('loads','loads')):
                 a=getattr(self,field)
@@ -256,7 +264,10 @@ class Transfer:
         if self.deck:
             # Fade sphere tracking after reference release. This avoids chasing
             # an object that a successful controller should have left alone.
-            mix=((clock-self.relax).float()/34.).clamp(0.,1.)
+            delta=clock-self.relax
+            if self.release_offset:
+                delta=delta-(self.offset>0).long()*self.release_offset
+            mix=(delta.float()/34.).clamp(0.,1.)
             retain=1.-mix
             off=off*retain[:,None]
             ball_v=ball_v*retain[:,None]
@@ -313,7 +324,10 @@ class Transfer:
         want=expected/target[:,None].clamp(min=5.)
         share=torch.exp(-3.2*norm2(ratio-want))
         match=torch.exp(-.00068*norm2(mean-expected))
-        sustain=(load.min(1).values/target.clamp(min=15.)*1.8).clamp(0.,1.)
+        # A step lasts 20 ms. Limit the contribution of an impulse before
+        # averaging. Flight and recontact within a step are not hard failures.
+        measured=(load.clamp(max=100.).mean(1) if self.cfg.contact_window else load.amin(1))
+        sustain=(measured/target.clamp(min=15.)*1.8).clamp(0.,1.)
         peak=(load.max(1).values-167.).clamp(0.,250.)/95.
         spread=(1.-portions.square().sum(-1))*(palm/18.).clamp(max=1.)
         patch=(spread*palm).sum((1,2))/palm.sum((1,2)).clamp(min=25.)
@@ -321,26 +335,26 @@ class Transfer:
         slide=f[:,:,24:26].sum((1,2))/f[:,:,22:24].sum((1,2)).clamp(min=75.)
         support=0.
         if self.cfg.assurance:
-            # Worst substep within each 20 ms policy interval, including handoffs.
-            low=load.amin(1)
+            # The foot-support criterion is independent of hand release.
+            low=measured
             feet=f[:,:,22:24].sum(-1).amin(1)
             support=self.cfg.assurance*(.68*((low-10.)/14.).clamp(0.,1.)
                      -1.8*((18.-low)/18.).clamp(0.,1.)-.65*((60.-feet)/60.).clamp(0.,1.))
         if self.cfg.handover:
             # Concentrate pressure redistribution on the planned vest interval.
-            # Keep the hands active, penalize support loss at every substep.
+            # Keep hands active and measure the load on the selected time scale.
             active=((expected[:,2]-8.)/24.).clamp(0.,1.)
             fraction=ratio[:,2]
             shape=torch.exp(-19.*(fraction-.635).square())
             low_chest=((28.-mean[:,2])/28.).clamp(0.,1.)
             absent=((12.-palm.sum(-1).mean(1))/12.).clamp(0.,1.)
-            drop=((19.-load.amin(1))/19.).clamp(0.,1.)
+            drop=((19.-measured)/19.).clamp(0.,1.)
             support+=self.cfg.handover*(active*(1.3*shape-.85*low_chest-.48*absent)-.84*drop)
         if self.cfg.exchange:
             # Penalize weak peaks as well as missed contact at any one of the
             # ten solver steps. Weight by reference, so release remains free.
             need=((target-9.)/23.).clamp(0.,1.)
-            low=((31.-load.amin(1))/23.).clamp(0.,1.35)
+            low=((31.-measured)/23.).clamp(0.,1.35)
             ripple=(load.amax(1)-load.amin(1)-34.).clamp(0.,160.)/55.
             span=(self.phase-self.exit).abs()
             near=((span<115)|((self.phase-self.engage).abs()<85)).float()
@@ -348,7 +362,8 @@ class Transfer:
         if self.cfg.mobility and self.summit:
             # At least one hand should still carry load in the inclination phase.
             # A heel strike must not leave the other foot unloaded too early.
-            peak_hand=palm.amax(2).amin(1)
+            peak_hand=palm.amax(2)
+            peak_hand=(peak_hand.clamp(max=65.).mean(1) if self.cfg.contact_window else peak_hand.amin(1))
             strong_foot=f[:,:,22:24].sum(-1).amin(1)
             support-=self.cfg.mobility*(.34*((18.-peak_hand)/18.).clamp(0.,1.)*((target>30.) & (expected[:,2]<4.)).float()
                                        +.23*((50.-strong_foot)/50.).clamp(0.,1.))

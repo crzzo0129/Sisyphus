@@ -1,0 +1,195 @@
+{
+  "approach_interval": [
+    0.0,
+    14.719999999999999
+  ],
+  "shared_steps": 7360,
+  "same_scene": true,
+  "same_prefix_hashes": {
+    "qpos": "b47df1fd5fb0b939a46f4fc3f24e06333434a00e4d826be60dfbac1303eef462",
+    "qvel": "a58da5e01b88ce2572d761cd9afb5e24a1288083f0d6fdc398c70f1cbc52b03b",
+    "ctrl": "bed96dedc6077058edf796725ecd5f7c7dc4a2ff078e59548628ea763bba5343",
+    "tau": "39d118e0db377ddf20e76564291c5df65ba33a9c9a83aef296019eb62f56cb01",
+    "pad_N": "d7278d465cda30a5bdee0c81b9bdc3668bedb5b54a85b6c84b6b1decebee1ea8",
+    "sole_metrics": "bc62025473bf2b0cfa1fd268f6abbc6e1581efd65f757f4ca4076b7759f67358",
+    "chest_N": "6fb9d2d2de05751a90e70a2973a51a1cf38939075c6849b650b5f00b07183532",
+    "w_foot": "ba20ada09dee773b3f5002a87d95208736ce080b44384136ed9b16727169cad9",
+    "w_hand": "f1b79e4bb21ffced6d5b6c0cfb3ab04c45f26dfeaa1935cbf85f76afe03a0a2e",
+    "moment_cost": "624688df13fad116cf771d798f748c83e0dcd7061d78670a3b1f60e6016ec1e8",
+    "heel_toe_gap_m": "7bc2d2bac99705a8c65d6988a021ef42b135c26d2bac3d6d62ea8bc8112fd369",
+    "pad_delta": "95ea4265906a415cc3b50d647cec86014e093f698f2d99c09b9ddeb7ef2bc9eb",
+    "sole_cap_N": "08cef63f562990b6dc58756e502678e1855a0fe5be5c636d7fe762892421c0fe"
+  },
+  "cases": {
+    "tower19x": {
+      "reason": "complete",
+      "audit_passed": true,
+      "audit_failed": [],
+      "endpoint_s": 102.26,
+      "path_m": 14.640618746121683,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.02078862063164999,
+      "max_gear_fraction": 0.9800135663074587,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 168.44481577421433,
+      "palm_capture": false,
+      "palms_only": false,
+      "qhash": "8bc13322e5c25b01a8e1534ff0fc8e0b518dc2011ba64ac43e8901d6b0119aef",
+      "flags": {}
+    },
+    "plain19x": {
+      "reason": "unstable",
+      "audit_passed": false,
+      "audit_failed": [
+        "intended_duration",
+        "upper_plane_and_deck",
+        "crown_and_level_contact",
+        "sole_support",
+        "only_planned_contacts",
+        "no_stationary_roll",
+        "stance",
+        "joint_margin",
+        "before_after_palm_handoffs"
+      ],
+      "endpoint_s": 17.764,
+      "path_m": 3.9980134646706063,
+      "peak_unintended_N": 60.48881825066922,
+      "collision_pairs": {
+        "chest_pad/shell_left_wrist_pitch_link": 60.48881825066922
+      },
+      "min_joint_rad": -0.027479319803931923,
+      "max_gear_fraction": 0.9800095318410905,
+      "terminal_angle_deg": 19.0,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "d986ac0caa3d5eaf94fe7109f0a1f3d1d3e96f61eac71e26cf4c88168c92e0f3",
+      "flags": {
+        "other_contact": {
+          "time_s": 17.752,
+          "ball_x_m": 5.390709496816188,
+          "lateral_base_mm": 253.06390968072472
+        },
+        "joint_limit": {
+          "time_s": 17.572,
+          "ball_x_m": 5.380938868882382,
+          "lateral_base_mm": 167.38262600650603
+        },
+        "base_over_80mm": {
+          "time_s": 17.38,
+          "ball_x_m": 5.372174593319059,
+          "lateral_base_mm": 80.49095326728813
+        }
+      }
+    },
+    "palm19M": {
+      "reason": "complete",
+      "audit_passed": false,
+      "audit_failed": [
+        "sole_support"
+      ],
+      "endpoint_s": 102.26,
+      "path_m": 14.641391524020557,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.029124588131390072,
+      "max_gear_fraction": 0.9800132046273751,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "0ba44a5bfe8ef538ce3459610044b4adec08d087f5a10031ac9e866c9801558a",
+      "flags": {}
+    },
+    "palm19Q": {
+      "reason": "complete",
+      "audit_passed": true,
+      "audit_failed": [],
+      "endpoint_s": 102.26,
+      "path_m": 14.643517989897786,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.030015707447644258,
+      "max_gear_fraction": 0.9800134565288972,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "d0e8f6e6bea751dc47d39af2536bf335d4eee1871fa494dfa7ea3157322eee6c",
+      "flags": {}
+    },
+    "palm19A": {
+      "reason": "unstable",
+      "audit_passed": false,
+      "audit_failed": [
+        "intended_duration",
+        "upper_plane_and_deck",
+        "crown_and_level_contact",
+        "sphere_ground",
+        "sole_support",
+        "no_stationary_roll",
+        "stance",
+        "no_rollback",
+        "joint_margin",
+        "continuous_loading"
+      ],
+      "endpoint_s": 52.732,
+      "path_m": 8.701230822780552,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": -0.037477471431137444,
+      "max_gear_fraction": 0.9800346348965229,
+      "terminal_angle_deg": 16.234113978468645,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "ea12d17abd0994348e3a01523e3030ba2eb43632089d1bdcd3063be7b779d538",
+      "flags": {
+        "joint_limit": {
+          "time_s": 52.620000000000005,
+          "ball_x_m": 10.139792264442356,
+          "lateral_base_mm": 3.398610875932115
+        },
+        "base_over_80mm": {
+          "time_s": 50.598,
+          "ball_x_m": 10.19036323410013,
+          "lateral_base_mm": -80.28719769911461
+        },
+        "sphere_over_100mm": {
+          "time_s": 52.474000000000004,
+          "ball_x_m": 10.212101048144143,
+          "lateral_base_mm": -48.376091518599736
+        },
+        "below_10N_while_loaded": {
+          "time_s": 51.86,
+          "ball_x_m": 10.307782606585219,
+          "lateral_base_mm": -84.93473204140108
+        }
+      }
+    },
+    "palm19S": {
+      "reason": "complete",
+      "audit_passed": true,
+      "audit_failed": [],
+      "endpoint_s": 102.26,
+      "path_m": 14.615543293934534,
+      "peak_unintended_N": 0.0,
+      "collision_pairs": {},
+      "min_joint_rad": 0.027200802036716043,
+      "max_gear_fraction": 0.9800138791344375,
+      "terminal_angle_deg": -1.7763568394002505e-15,
+      "peak_chest_N": 0.0,
+      "palm_capture": true,
+      "palms_only": true,
+      "qhash": "e775ee72300c7b86a3628c52ff9edd710e2586110293756c95f2c560146c5760",
+      "flags": {}
+    }
+  },
+  "caveats": [
+    "The exchange changes upper-body posture, motion and load allocation. The palm comparator keeps the hardware and stops using the chest control mode.",
+    "The added lateral-capture comparator mirrors the exchange landing correction schedule while keeping its own palm targets.",
+    "An unstable endpoint is censored. Endpoint times and path lengths are not matched speed or efficiency comparisons.",
+    "Audit fields refer to the physics replay. Only completed trajectories with separate full validation count as successes."
+  ]
+}
