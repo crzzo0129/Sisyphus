@@ -182,7 +182,7 @@ def toward_ok(rollback,lateral):
     return rollback<.02 and lateral<.1
 
 @torch.inference_mode()
-def trial(item,inspect=None):
+def trial(item,inspect=None,*,action_hook=None):
     name,mass,resist,seed,reserve,single,branch,gate,*opt=item
     gain,minimum=opt[:2] or (0.,0.)
     hull=opt[2] if len(opt)>2 else 0
@@ -222,7 +222,9 @@ def trial(item,inspect=None):
         sup=ShoulderWindow(p,gate)
     for t in range(cfg.horizon):
         if sup:sup.observe(p,change=branch==-1)
-        _,stop,end,_=p.step(net(p.observe()),reset=False)
+        act=net(p.observe())
+        if action_hook is not None:act=action_hook(t,act)
+        _,stop,end,_=p.step(act,reset=False)
         if stop.item():break
     done=bool(end.item() and t+1==cfg.horizon)
     base=int(p.offset.item())

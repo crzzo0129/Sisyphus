@@ -2,6 +2,8 @@
 
 A floating-base G1 pushes a 1.44 m sphere uphill. Both bodies have free joints. The only control input is a vector of 29 position targets. Gravity is fixed throughout every rollout. A variable-grade course uses the upper envelope of adjacent incline planes in the lower slope frame.
 
+[Stage 3 results and controls (中文)](stone/CHOICE.md) · [19° matched comparison](gait_seed/crest/PALM19.md) · [Loaded turn and encoder bias](brace/pivot/BIAS.md)
+
 ## Reproduce a result without a GPU
 
 Commands below use PowerShell from the repository root. The CPU experiments used Python 3.12.1. The asset manifest refers to public G1 files from [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) and [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). Review the upstream licenses for those assets. The fetcher checks each file against a SHA-256 digest and leaves conflicting files untouched. You can also point it at a local copy and omit `--fetch`.

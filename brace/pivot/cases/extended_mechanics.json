@@ -1,0 +1,608 @@
+[
+  {
+    "case": "high_load_extended",
+    "slope_deg": 12.15,
+    "mass_kg": 31.0,
+    "radius_m": 0.72,
+    "dt": 0.002,
+    "qpos_sha256": "9313f4abe1b26287f1120385edd4e689f9aee2a99fe692b18ef3e53110280a08",
+    "tau_sha256": "bf2a6d58b8026918f372125a39786b6429a9340f26c75dcb65658a17cefc2916",
+    "replay_max_tau_error_Nm": 0.0,
+    "total": {
+      "begin_s": 0.0,
+      "end_s": 69.5,
+      "ball_translation_mm": [
+        3620.8422636608025,
+        -40.6175247206072
+      ],
+      "ball_path_mm": 3869.138170119168,
+      "integrated_rolling_mm": [
+        3617.03380207093,
+        -40.65444087443902
+      ],
+      "net_discrepancy_mm": [
+        3.8084615898724223,
+        0.03691615383181812
+      ],
+      "integrated_slip_mm": 4.518530595388165,
+      "slip_speed_mm_s": [
+        0.0035145670065032035,
+        0.32061725352638865,
+        0.7234593482021693
+      ],
+      "positive_motor_work_J": 1501.3213850103384,
+      "negative_motor_work_J": -535.0464334219587,
+      "net_motor_work_J": 966.2749515883797,
+      "midpoint_net_motor_work_J": 951.5225727523056,
+      "positive_work_by_group_J": {
+        "legs": 1202.8773557967806,
+        "waist": 130.7229884110376,
+        "arms": 167.72104080252012
+      },
+      "sphere_gravity_J": 231.74780388673742,
+      "robot_gravity_J": 237.1938709031109,
+      "elastic_J": -1.7053025658242404e-13,
+      "kinetic_J": 0.0005272821774340627,
+      "mechanical_increase_J": 468.94220207202557,
+      "net_minus_mechanical_increase_J": 497.33274951635417
+    },
+    "intervals": {
+      "opening": {
+        "begin_s": 0.0,
+        "end_s": 10.76,
+        "ball_translation_mm": [
+          455.1966388891554,
+          -0.9215522650478877
+        ],
+        "ball_path_mm": 470.3941623707554,
+        "integrated_rolling_mm": [
+          454.3029970972535,
+          -0.9301478985893533
+        ],
+        "net_discrepancy_mm": [
+          0.8936417919018709,
+          0.008595633541465642
+        ],
+        "integrated_slip_mm": 0.9101947171530457,
+        "slip_speed_mm_s": [
+          0.05365659070684543,
+          0.24322907384874007,
+          0.32960219619830156
+        ],
+        "positive_motor_work_J": 229.14501720750928,
+        "negative_motor_work_J": -81.26721117743583,
+        "net_motor_work_J": 147.87780603007346,
+        "midpoint_net_motor_work_J": 147.03453076233302,
+        "positive_work_by_group_J": {
+          "legs": 129.5867118268319,
+          "waist": 17.85552093153246,
+          "arms": 81.70278444914489
+        },
+        "sphere_gravity_J": 29.126177660833775,
+        "robot_gravity_J": 30.65305774517907,
+        "elastic_J": -1.1368683772161603e-13,
+        "kinetic_J": 0.00044833840465382206,
+        "mechanical_increase_J": 59.77968374441738,
+        "net_minus_mechanical_increase_J": 88.09812228565607
+      },
+      "support_transfer": {
+        "begin_s": 10.76,
+        "end_s": 43.62,
+        "ball_translation_mm": [
+          -5.569775334878235,
+          9.792777276460859
+        ],
+        "ball_path_mm": 181.31359181985414,
+        "integrated_rolling_mm": [
+          -5.551206978423617,
+          9.792476995702279
+        ],
+        "net_discrepancy_mm": [
+          -0.018568356454617962,
+          0.00030028075858012926
+        ],
+        "integrated_slip_mm": 0.130828983731791,
+        "slip_speed_mm_s": [
+          0.0010994958472100682,
+          0.022285466694138542,
+          0.07209353584151684
+        ],
+        "positive_motor_work_J": 194.68988946936463,
+        "negative_motor_work_J": -152.777299375426,
+        "net_motor_work_J": 41.912590093938604,
+        "midpoint_net_motor_work_J": 41.12306021881419,
+        "positive_work_by_group_J": {
+          "legs": 96.66199764153575,
+          "waist": 34.909931081668205,
+          "arms": 63.117960746160634
+        },
+        "sphere_gravity_J": -0.3568863371359612,
+        "robot_gravity_J": -11.289266562822831,
+        "elastic_J": 5.684341886080802e-14,
+        "kinetic_J": 0.006267773900784966,
+        "mechanical_increase_J": -11.639885126057951,
+        "net_minus_mechanical_increase_J": 53.55247521999655
+      },
+      "rear_alignment": {
+        "begin_s": 43.62,
+        "end_s": 47.96,
+        "ball_translation_mm": [
+          139.1355291164702,
+          -34.7665814137292
+        ],
+        "ball_path_mm": 166.96809796126269,
+        "integrated_rolling_mm": [
+          139.0802364412268,
+          -34.73863627415851
+        ],
+        "net_discrepancy_mm": [
+          0.05529267524340753,
+          -0.027945139570690003
+        ],
+        "integrated_slip_mm": 0.1565289166323401,
+        "slip_speed_mm_s": [
+          0.0036269804631402567,
+          0.20719145205148887,
+          0.44399587384528383
+        ],
+        "positive_motor_work_J": 121.73722904204861,
+        "negative_motor_work_J": -30.255284844598666,
+        "net_motor_work_J": 91.48194419744993,
+        "midpoint_net_motor_work_J": 90.52485926949709,
+        "positive_work_by_group_J": {
+          "legs": 98.58133991178164,
+          "waist": 20.09187990978705,
+          "arms": 3.064009220479918
+        },
+        "sphere_gravity_J": 8.905268141244221,
+        "robot_gravity_J": 26.181311096736408,
+        "elastic_J": -5.684341886080802e-14,
+        "kinetic_J": -0.005176995899597388,
+        "mechanical_increase_J": 35.081402242080976,
+        "net_minus_mechanical_increase_J": 56.40054195536896
+      },
+      "backward_walk": {
+        "begin_s": 47.96,
+        "end_s": 69.5,
+        "ball_translation_mm": [
+          3032.079870990055,
+          -14.72216831829097
+        ],
+        "ball_path_mm": 3050.462317967296,
+        "integrated_rolling_mm": [
+          3029.2017755108764,
+          -14.77813369739329
+        ],
+        "net_discrepancy_mm": [
+          2.8780954791786826,
+          0.0559653791023198
+        ],
+        "integrated_slip_mm": 3.320977977870988,
+        "slip_speed_mm_s": [
+          0.12244809067977808,
+          0.3959450665288479,
+          0.7234593482021693
+        ],
+        "positive_motor_work_J": 955.749249291416,
+        "negative_motor_work_J": -270.7466380244982,
+        "net_motor_work_J": 685.0026112669177,
+        "midpoint_net_motor_work_J": 672.8401225016612,
+        "positive_work_by_group_J": {
+          "legs": 878.0473064166324,
+          "waist": 57.86565648804935,
+          "arms": 19.836286386734745
+        },
+        "sphere_gravity_J": 194.07324442179538,
+        "robot_gravity_J": 191.64876862401826,
+        "elastic_J": -5.684341886080802e-14,
+        "kinetic_J": -0.0010118342284073372,
+        "mechanical_increase_J": 385.7210012115852,
+        "net_minus_mechanical_increase_J": 299.2816100553325
+      }
+    }
+  },
+  {
+    "case": "high_edge_extended",
+    "slope_deg": 12.14011724097725,
+    "mass_kg": 30.891947396611105,
+    "radius_m": 0.72,
+    "dt": 0.002,
+    "qpos_sha256": "1114f47b5da245bd679baa5aebcc40872011f5a5f98bce1473ca0e6ca2a72e1d",
+    "tau_sha256": "63c821177dca2791390f07161ca93130a14852e9b98eeceec5ada368b422f625",
+    "replay_max_tau_error_Nm": 0.0,
+    "total": {
+      "begin_s": 0.0,
+      "end_s": 69.5,
+      "ball_translation_mm": [
+        3620.881519877664,
+        -41.00748993606129
+      ],
+      "ball_path_mm": 3869.981964801615,
+      "integrated_rolling_mm": [
+        3617.0256433305503,
+        -41.0459284104922
+      ],
+      "net_discrepancy_mm": [
+        3.8558765471134393,
+        0.03843847443091164
+      ],
+      "integrated_slip_mm": 4.559583845373597,
+      "slip_speed_mm_s": [
+        0.0033864776877388573,
+        0.32133114218513953,
+        0.7143007419835158
+      ],
+      "positive_motor_work_J": 1488.0530575483426,
+      "negative_motor_work_J": -528.7511705006851,
+      "net_motor_work_J": 959.3018870476577,
+      "midpoint_net_motor_work_J": 944.8003371683959,
+      "positive_work_by_group_J": {
+        "legs": 1192.131755356773,
+        "waist": 129.0897990561272,
+        "arms": 166.83150313544135
+      },
+      "sphere_gravity_J": 230.75749210396572,
+      "robot_gravity_J": 236.9950463280346,
+      "elastic_J": -1.9895196601282805e-13,
+      "kinetic_J": 0.0005114887860440287,
+      "mechanical_increase_J": 467.7530499207861,
+      "net_minus_mechanical_increase_J": 491.5488371268716
+    },
+    "intervals": {
+      "opening": {
+        "begin_s": 0.0,
+        "end_s": 10.76,
+        "ball_translation_mm": [
+          455.23519703282756,
+          -1.2258431103140237
+        ],
+        "ball_path_mm": 469.9637359020036,
+        "integrated_rolling_mm": [
+          454.33180811609697,
+          -1.2343385369940578
+        ],
+        "net_discrepancy_mm": [
+          0.9033889167305915,
+          0.008495426680034113
+        ],
+        "integrated_slip_mm": 0.9190463736467707,
+        "slip_speed_mm_s": [
+          0.055064659212345095,
+          0.24333008562688238,
+          0.3298241610417028
+        ],
+        "positive_motor_work_J": 228.6855471502255,
+        "negative_motor_work_J": -81.12305975455263,
+        "net_motor_work_J": 147.56248739567286,
+        "midpoint_net_motor_work_J": 146.72359379505042,
+        "positive_work_by_group_J": {
+          "legs": 129.433697944114,
+          "waist": 17.75141546462052,
+          "arms": 81.50043374149085
+        },
+        "sphere_gravity_J": 29.003843938289037,
+        "robot_gravity_J": 30.62264558374048,
+        "elastic_J": -8.526512829121202e-14,
+        "kinetic_J": 0.00045665560525692686,
+        "mechanical_increase_J": 59.626946177634686,
+        "net_minus_mechanical_increase_J": 87.93554121803817
+      },
+      "support_transfer": {
+        "begin_s": 10.76,
+        "end_s": 43.62,
+        "ball_translation_mm": [
+          -5.012236917829371,
+          11.191800305883033
+        ],
+        "ball_path_mm": 182.75567898007503,
+        "integrated_rolling_mm": [
+          -4.993039932418684,
+          11.190642465191628
+        ],
+        "net_discrepancy_mm": [
+          -0.01919698541068726,
+          0.001157840691405454
+        ],
+        "integrated_slip_mm": 0.1315789706792223,
+        "slip_speed_mm_s": [
+          0.0010586318165987391,
+          0.023666455264174675,
+          0.07061505385280932
+        ],
+        "positive_motor_work_J": 192.32393431282514,
+        "negative_motor_work_J": -150.83930481512712,
+        "net_motor_work_J": 41.484629497698016,
+        "midpoint_net_motor_work_J": 40.71377770853873,
+        "positive_work_by_group_J": {
+          "legs": 94.94557944161602,
+          "waist": 34.517111903300815,
+          "arms": 62.86124296790825
+        },
+        "sphere_gravity_J": -0.31980715257930115,
+        "robot_gravity_J": -11.051825877887836,
+        "elastic_J": 0.0,
+        "kinetic_J": 0.00403872889897379,
+        "mechanical_increase_J": -11.367594301568163,
+        "net_minus_mechanical_increase_J": 52.85222379926618
+      },
+      "rear_alignment": {
+        "begin_s": 43.62,
+        "end_s": 47.96,
+        "ball_translation_mm": [
+          140.22283621291143,
+          -36.26075759772188
+        ],
+        "ball_path_mm": 167.7123076037688,
+        "integrated_rolling_mm": [
+          140.16607638850053,
+          -36.23192955889296
+        ],
+        "net_discrepancy_mm": [
+          0.05675982441090355,
+          -0.02882803882891949
+        ],
+        "integrated_slip_mm": 0.15846339418771085,
+        "slip_speed_mm_s": [
+          0.003403915457373528,
+          0.20778022616022762,
+          0.4419025974319107
+        ],
+        "positive_motor_work_J": 121.42097837211529,
+        "negative_motor_work_J": -30.271945756159543,
+        "net_motor_work_J": 91.14903261595575,
+        "midpoint_net_motor_work_J": 90.19689201802291,
+        "positive_work_by_group_J": {
+          "legs": 98.32462458279383,
+          "waist": 20.107302799265526,
+          "arms": 2.9890509900559565
+        },
+        "sphere_gravity_J": 8.93638484209879,
+        "robot_gravity_J": 25.857941013397806,
+        "elastic_J": 1.1368683772161603e-13,
+        "kinetic_J": -0.003100777702920873,
+        "mechanical_increase_J": 34.79122507779379,
+        "net_minus_mechanical_increase_J": 56.35780753816196
+      },
+      "backward_walk": {
+        "begin_s": 47.96,
+        "end_s": 69.5,
+        "ball_translation_mm": [
+          3030.435723549754,
+          -14.71268953390843
+        ],
+        "ball_path_mm": 3049.5502423157673,
+        "integrated_rolling_mm": [
+          3027.5207987583753,
+          -14.770302779796728
+        ],
+        "net_discrepancy_mm": [
+          2.9149247913787804,
+          0.05761324588829808
+        ],
+        "integrated_slip_mm": 3.350495106859893,
+        "slip_speed_mm_s": [
+          0.1303078793382763,
+          0.39692402543802474,
+          0.7143007419835158
+        ],
+        "positive_motor_work_J": 945.6225977131769,
+        "negative_motor_work_J": -266.51686017484576,
+        "net_motor_work_J": 679.105737538331,
+        "midpoint_net_motor_work_J": 667.1660736467841,
+        "positive_work_by_group_J": {
+          "legs": 869.4278533882501,
+          "waist": 56.7139688889402,
+          "arms": 19.480775435986484
+        },
+        "sphere_gravity_J": 193.1370704761572,
+        "robot_gravity_J": 191.56628560878414,
+        "elastic_J": -2.2737367544323206e-13,
+        "kinetic_J": -0.0008831180152658144,
+        "mechanical_increase_J": 384.7024729669258,
+        "net_minus_mechanical_increase_J": 294.4032645714052
+      }
+    }
+  },
+  {
+    "case": "high_case0_extended",
+    "slope_deg": 12.174538625414378,
+    "mass_kg": 30.86859046395438,
+    "radius_m": 0.72,
+    "dt": 0.002,
+    "qpos_sha256": "f1b6106374d0c47136310193031bbff06457293c4c995ebd566d733594ec605c",
+    "tau_sha256": "068503d9eff652a3a26bad9230b5e9756f13e1e9e4655f821343fa17b3892e6a",
+    "replay_max_tau_error_Nm": 0.0,
+    "total": {
+      "begin_s": 0.0,
+      "end_s": 69.5,
+      "ball_translation_mm": [
+        3620.8217832563573,
+        -43.50139820443028
+      ],
+      "ball_path_mm": 3870.2697744808397,
+      "integrated_rolling_mm": [
+        3617.0023272977046,
+        -43.536974176141584
+      ],
+      "net_discrepancy_mm": [
+        3.819455958652725,
+        0.03557597171130311
+      ],
+      "integrated_slip_mm": 4.53359041889539,
+      "slip_speed_mm_s": [
+        0.003447051964612795,
+        0.32022892474709125,
+        0.7271463355168477
+      ],
+      "positive_motor_work_J": 1500.2714476359183,
+      "negative_motor_work_J": -534.5917327724964,
+      "net_motor_work_J": 965.6797148634221,
+      "midpoint_net_motor_work_J": 950.9759159810471,
+      "positive_work_by_group_J": {
+        "legs": 1202.4428560599579,
+        "waist": 130.32069421073322,
+        "arms": 167.50789736522768
+      },
+      "sphere_gravity_J": 231.22316758760945,
+      "robot_gravity_J": 237.69293714107783,
+      "elastic_J": -1.1368683772161603e-13,
+      "kinetic_J": 0.0005304396805386537,
+      "mechanical_increase_J": 468.9166351683677,
+      "net_minus_mechanical_increase_J": 496.7630796950544
+    },
+    "intervals": {
+      "opening": {
+        "begin_s": 0.0,
+        "end_s": 10.76,
+        "ball_translation_mm": [
+          455.1351281583765,
+          -3.8403988349647937
+        ],
+        "ball_path_mm": 470.39701267431946,
+        "integrated_rolling_mm": [
+          454.2372163363856,
+          -3.847439591769597
+        ],
+        "net_discrepancy_mm": [
+          0.897911821990931,
+          0.007040756804803205
+        ],
+        "integrated_slip_mm": 0.9143974462538547,
+        "slip_speed_mm_s": [
+          0.05423506888969738,
+          0.24315488197604407,
+          0.33009586819546194
+        ],
+        "positive_motor_work_J": 229.221833565171,
+        "negative_motor_work_J": -81.35407399734373,
+        "net_motor_work_J": 147.8677595678273,
+        "midpoint_net_motor_work_J": 147.02263983465065,
+        "positive_work_by_group_J": {
+          "legs": 129.58669177766222,
+          "waist": 17.891122903011343,
+          "arms": 81.74401888449741
+        },
+        "sphere_gravity_J": 29.056497457905834,
+        "robot_gravity_J": 30.707710115685643,
+        "elastic_J": -5.684341886080802e-14,
+        "kinetic_J": 0.0004572760248913931,
+        "mechanical_increase_J": 59.76466484961631,
+        "net_minus_mechanical_increase_J": 88.103094718211
+      },
+      "support_transfer": {
+        "begin_s": 10.76,
+        "end_s": 43.62,
+        "ball_translation_mm": [
+          -5.553968931762077,
+          9.061716813071765
+        ],
+        "ball_path_mm": 181.9636376389772,
+        "integrated_rolling_mm": [
+          -5.535738889949056,
+          9.061859732449355
+        ],
+        "net_discrepancy_mm": [
+          -0.01823004181302057,
+          -0.0001429193775894788
+        ],
+        "integrated_slip_mm": 0.13143599347007373,
+        "slip_speed_mm_s": [
+          0.0011009775757148637,
+          0.0224994504292184,
+          0.07494157083495456
+        ],
+        "positive_motor_work_J": 194.5184859591971,
+        "negative_motor_work_J": -152.55767879143448,
+        "net_motor_work_J": 41.96080716776264,
+        "midpoint_net_motor_work_J": 41.16988766239541,
+        "positive_work_by_group_J": {
+          "legs": 96.56344327083465,
+          "waist": 34.90074762520587,
+          "arms": 63.05429506315667
+        },
+        "sphere_gravity_J": -0.35506917587758835,
+        "robot_gravity_J": -11.217134470478186,
+        "elastic_J": 0.0,
+        "kinetic_J": 0.005806995730274694,
+        "mechanical_increase_J": -11.5663966506255,
+        "net_minus_mechanical_increase_J": 53.52720381838814
+      },
+      "rear_alignment": {
+        "begin_s": 43.62,
+        "end_s": 47.96,
+        "ball_translation_mm": [
+          140.8464179757163,
+          -34.58705141584047
+        ],
+        "ball_path_mm": 168.00940736511555,
+        "integrated_rolling_mm": [
+          140.79129031103886,
+          -34.55916144788787
+        ],
+        "net_discrepancy_mm": [
+          0.055127664677428356,
+          -0.027889967952603456
+        ],
+        "integrated_slip_mm": 0.1575309174536062,
+        "slip_speed_mm_s": [
+          0.003518061509892279,
+          0.2091999692849478,
+          0.4569825464823606
+        ],
+        "positive_motor_work_J": 121.41337754673141,
+        "negative_motor_work_J": -30.07807045842649,
+        "net_motor_work_J": 91.33530708830492,
+        "midpoint_net_motor_work_J": 90.39822051681224,
+        "positive_work_by_group_J": {
+          "legs": 98.52163096149602,
+          "waist": 19.939964071624058,
+          "arms": 2.9517825136114113
+        },
+        "sphere_gravity_J": 8.994410619335952,
+        "robot_gravity_J": 26.113011482426856,
+        "elastic_J": 2.842170943040401e-14,
+        "kinetic_J": -0.00472015807349852,
+        "mechanical_increase_J": 35.10270194368934,
+        "net_minus_mechanical_increase_J": 56.232605144615576
+      },
+      "backward_walk": {
+        "begin_s": 47.96,
+        "end_s": 69.5,
+        "ball_translation_mm": [
+          3030.3942060540267,
+          -14.135664766696785
+        ],
+        "ball_path_mm": 3049.899716802428,
+        "integrated_rolling_mm": [
+          3027.5095595402304,
+          -14.19223286893311
+        ],
+        "net_discrepancy_mm": [
+          2.8846465137962696,
+          0.05656810223632469
+        ],
+        "integrated_slip_mm": 3.3302260617178554,
+        "slip_speed_mm_s": [
+          0.12342609275092749,
+          0.3968669433783214,
+          0.7271463355168477
+        ],
+        "positive_motor_work_J": 955.1177505648187,
+        "negative_motor_work_J": -270.6019095252916,
+        "net_motor_work_J": 684.5158410395271,
+        "midpoint_net_motor_work_J": 672.385167967189,
+        "positive_work_by_group_J": {
+          "legs": 877.7710900499651,
+          "waist": 57.58885961089179,
+          "arms": 19.7578009039623
+        },
+        "sphere_gravity_J": 193.52732868624526,
+        "robot_gravity_J": 192.08935001344352,
+        "elastic_J": -8.526512829121202e-14,
+        "kinetic_J": -0.001013674001128913,
+        "mechanical_increase_J": 385.6156650256876,
+        "net_minus_mechanical_increase_J": 298.90017601383954
+      }
+    }
+  }
+]
